@@ -82,8 +82,8 @@ El coach no respondía desde el 15-jun-2026: `claude-sonnet-4-20250514` fue reti
 ## 📬 CAPTURA DE EMAIL EN GUÍAS (27 noviembre 2026) — motor B del plan de ventas
 - **Tabla `suscriptores_plan`** (migración 015, YA aplicada; tabla nueva, RLS sin políticas: solo la service key). Estados `pendiente` → `confirmado` → `baja`; índice único sobre `lower(email)`. Quien está de baja no se reactiva, ni con un enlace viejo ni volviendo a dejar su email.
 - **Flujo**: formulario en la guía → `suscribir-plan` (público, CORS, campo trampa `website`, respuesta siempre `ok`, reenvío mínimo cada 10 min) → email de confirmación (`force`, es transaccional) → `suscripcion?a=confirmar|baja` (GET enseña botón, POST aplica). Enlaces firmados con HMAC de `INTERNAL_API_SECRET` (`lib/suscripcion.js`), distintos de la baja de usuarios (`lib/baja.js`).
-- **Formulario**: de momento solo en `plan-entrenamiento-10k` y `preparar-primer-triatlon` (bloque `.sub-box`); evento GA4 `suscripcion_solicitada`.
-- **Pendiente**: la secuencia de emails a `confirmado` (usa `secuencia_n` / `secuencia_ultimo_at`). Esta lista NO la toca ningún cron actual; al crear la secuencia, filtrar `estado=eq.confirmado` y poner enlace de baja `urlAccion('baja', id)`.
+- **Formulario** (`.sub-box`, evento GA4 `suscripcion_solicitada`): en todas las guías (no en herramientas `calculadora-*` ni `/precios`), salvo `bici-para-triatlon`, `entrenamiento-zona-2` y `recuperacion-entrenamiento` (estructura distinta, pendiente). Las guías nuevas lo llevan de serie si se generan desde la plantilla de `cadencia-al-correr`.
+- **Secuencia (1-dic-2026)**: cron `secuencia-guias` (diario 10:07 UTC, `guardScheduled`, respeta `EMAILS_ENABLED`). 4 emails a `estado=confirmado`: día 0, 3, 6 y 10 desde `confirmado_at` (`lib/emails-secuencia.js`; solo cita páginas propias y lo que el producto hace). Nunca dos el mismo día. Cada envío se reserva antes (`PATCH … secuencia_n=eq.N` con retorno) y se devuelve si Resend falla. Baja: `urlAccion('baja', id)` pasada a `sendEmail(..., { bajaUrl })` (cabeceras `List-Unsubscribe`). No usa `cuentasActivas`: son personas sin cuenta; solo reciben los 4 emails tras confirmar. Máx. 50 por ejecución. Test: `secuencia-guias.test.js`. Al 1-dic la lista estaba vacía (0 suscriptores).
 
 ## 🔕 RECORDATORIO SOLO A CUENTAS ACTIVAS (16 noviembre 2026)
 - **Qué pasó**: el email de recuperación dio 7 días de prueba a 27 cuentas dormidas; `auto-plans` (que incluye cuentas en prueba) les generó plan el lunes, y con plan pasaban a recibir `session-reminder` cada día sin haber vuelto a la app.
@@ -110,7 +110,7 @@ El coach sabe lo que entrena el usuario por el check-in de la sesión (hecho, es
 - Frontend: React + Vite (JavaScript, NO TypeScript)
 - Auth + DB: Supabase (URL: https://luqpjgzpydquqturgjmt.supabase.co) — RLS activado
 - Backend: Netlify Functions (CommonJS — require/exports.handler, NUNCA import/export)
-- Tests: Vitest — **436 tests pasando** (44 archivos, cargan sin .env) + Playwright E2E (3 specs)
+- Tests: Vitest — **451 tests pasando** (44 archivos, cargan sin .env) + Playwright E2E (3 specs)
 - Deploy: Netlify (producción: https://getricoach.com — la app vive en `/app`; `tricoach-v2.netlify.app` sigue como alias)
 - Pagos: Stripe (checkout + webhooks)
 - Email: Resend (coach@getricoach.com)
@@ -219,7 +219,7 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
 
 ### Tests
 - Ejecutar `npm test` al terminar SIEMPRE
-- **436 tests deben pasar** (46 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
+- **451 tests deben pasar** (46 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
 - No borrar ni modificar tests existentes sin motivo explícito
 
 ## Estado del proyecto — Fases completadas
