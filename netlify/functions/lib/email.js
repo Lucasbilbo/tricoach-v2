@@ -14,9 +14,10 @@ const MAILTO_BAJA = 'mailto:coach@getricoach.com?subject=Baja';
 
 // bajaUserId → el pie lleva el enlace de baja firmado y el email lleva las cabeceras List-Unsubscribe.
 // Sin él (o sin INTERNAL_API_SECRET) el enlace cae a un mailto, nunca queda el marcador sin sustituir.
-function sendEmail(to, subject, html, { force = false, bajaUserId = null } = {}) {
+function sendEmail(to, subject, html, { force = false, bajaUserId = null, bajaUrl = null } = {}) {
   if (!force && !emailsEnabled()) return Promise.resolve({ status: 200, body: 'emails pausados' });
-  const url = bajaUserId ? urlBaja(bajaUserId) : null;
+  // bajaUrl: enlace de baja ya firmado (lista de suscriptores de guías, lib/suscripcion.js).
+  const url = bajaUrl || (bajaUserId ? urlBaja(bajaUserId) : null);
   const payload = {
     from: 'TriCoach <coach@getricoach.com>',
     to: [to],
