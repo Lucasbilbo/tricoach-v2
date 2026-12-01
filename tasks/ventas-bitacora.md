@@ -2,6 +2,28 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-01 (martes) — secuencia de emails, 3 guías, conversor y formulario en más guías
+**Hecho**
+- #34 (fusionado): motor B completo. Cron `secuencia-guias` (diario 10:07 UTC): 4 emails a `confirmado` en los días 0, 3, 6 y 10 desde la confirmación, baja firmada en cada uno (`sendEmail` admite `bajaUrl`), reserva atómica por `secuencia_n`, nunca dos el mismo día, respeta `EMAILS_ENABLED`. Al empezar la lista tenía 0 suscriptores, así que hoy no llega a nadie. Contenido solo con páginas propias y funciones reales del producto.
+- #34: 3 guías evergreen (`dormir-y-rendimiento-deportivo`, `entrenar-con-frio-y-lluvia`, `como-elegir-zapatillas-running`, 1.500+ palabras, FAQ y JSON-LD) y herramienta `calculadora-conversor-ritmo-velocidad` (probada en navegador: 5:30/km = 10,9 km/h; 12 km/h = 5:00/km). Redirects, sitemap, `llms.txt` y landing al día.
+- #34: formulario de captura de email en 18 guías más (ahora en todas salvo `bici-para-triatlon`, `entrenamiento-zona-2` y `recuperacion-entrenamiento`, que tienen otra estructura).
+- 451 tests y build en verde. Sin PRs abiertos al empezar.
+
+**A medias**
+- Referidos y envío a clubes: sin empezar (semana 3 del plan). Los clubes necesitan lista revisada en el repo y códigos de Pro; los referidos, cambio de producto con código de un mes.
+- Motor C (activación): sin cambios; con 1 alta/semana no hay base estadística, el cuello de botella es el tráfico.
+- Formulario en las 3 guías con estructura distinta.
+- Valencia y Madrid sin fecha verificada; IndexNow sin hacer.
+- `recuperacion-altas` sigue desplegada (su ventana caducó el 20-nov): borrar función, bloque de `netlify.toml` y tests.
+
+**Despliegue**: PR #34 fusionado; el deploy de producción visible en Netlify al cerrar la sesión seguía siendo el de 45b0351 (27-nov), a la espera de que terminara el build del merge. Comprobar al inicio de la próxima sesión.
+
+**Siguiente (jueves 3-dic)**
+- Comprobar el deploy de #34 y que `secuencia-guias` aparece en las funciones programadas.
+- Borrar `recuperacion-altas`.
+- Referidos: diseño mínimo (código de un mes de Pro, sin tocar precios) o primer bloque del envío a clubes (lista revisada, máx. 15 por semana).
+- 3 guías + 1 herramienta (ideas: entrenar con pulsómetro o sin él, fuerza en casa para corredores, hidratación diaria; herramienta: calculadora de calorías de una sesión o de ritmo de bici).
+
 ## 2026-11-27 (viernes; sesión del jueves) — captura de email y 4 páginas nuevas
 **Hecho**
 - #32: motor B (captura de email). Migración `015` (`suscriptores_plan`, tabla nueva con RLS sin políticas; ya aplicada, no toca datos existentes), functions `suscribir-plan` (público, campo trampa, doble confirmación) y `suscripcion` (confirmar y baja con enlaces firmados), formulario en `plan-entrenamiento-10k` y `preparar-primer-triatlon`, evento GA4 `suscripcion_solicitada`. Tests y sección en `CLAUDE.md`. Ningún cron actual escribe a esta lista.
