@@ -82,7 +82,7 @@ Sin presupuesto, el SEO tarda 6-10 semanas en notarse. Enero es el pico en Espa�
 - [ ] 20-nov: borrar `recuperacion-altas`.
 
 **Semana 2 (23-29 nov)**
-- [x] Captura de email en guías (motor B, #32, 27-nov). [ ] Falta la secuencia de emails.
+- [x] Captura de email en guías (motor B, #32, 27-nov) y secuencia de emails (1-dic).
 - [ ] Revisión del recorrido de activación y primer arreglo (motor C).
 - [x] `auto-plans` solo a cuentas en prueba activas (#29, 24-nov).
 - [x] 3 guías (taper, estrategia de ritmo, calentamiento) + calculadora de cuenta atrás (#29, 24-nov).
@@ -90,9 +90,10 @@ Sin presupuesto, el SEO tarda 6-10 semanas en notarse. Enero es el pico en Espa�
 - [x] 3 guías (calor, RPE, cadencia) + calculadora de hidratos (#33, 27-nov).
 
 **Semana 3 (30 nov-6 dic)**
-- Referidos en producción.
-- Envío a clubes construido, lista y primeros 15 emails.
-- 3 guías + 1 herramienta.
+- [ ] Referidos en producción.
+- [ ] Envío a clubes construido, lista y primeros 15 emails.
+- [x] 3 guías (sueño, frío y lluvia, zapatillas) + conversor de ritmo y velocidad (1-dic).
+- [x] Motor B: secuencia de 4 emails a confirmados y formulario en casi todas las guías (1-dic).
 
 **Semana 4 (7-13 dic)**
 - Email automático de testimonios.

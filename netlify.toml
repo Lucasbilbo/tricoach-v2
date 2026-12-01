@@ -62,6 +62,10 @@
 [functions."trial-dia3"]
   schedule = "12 9 * * *"
 
+# Secuencia de 4 emails a quien confirmó su email en una guía (suscriptores_plan, migración 015). Solo estado confirmado.
+[functions."secuencia-guias"]
+  schedule = "7 10 * * *"
+
 # Email único tras caducar la prueba Pro, a los 3-4 días (profiles.trial_reactivacion_enviada_at, migración 011).
 [functions."trial-reactivacion"]
   schedule = "42 9 * * *"
@@ -314,6 +318,50 @@
 [[redirects]]
   from = "/calculadora-hidratos-carrera"
   to = "/calculadora-hidratos-carrera.html"
+  status = 200
+
+[[redirects]]
+  from = "/dormir-y-rendimiento-deportivo.html"
+  to = "/dormir-y-rendimiento-deportivo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dormir-y-rendimiento-deportivo"
+  to = "/dormir-y-rendimiento-deportivo.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrenar-con-frio-y-lluvia.html"
+  to = "/entrenar-con-frio-y-lluvia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenar-con-frio-y-lluvia"
+  to = "/entrenar-con-frio-y-lluvia.html"
+  status = 200
+
+[[redirects]]
+  from = "/como-elegir-zapatillas-running.html"
+  to = "/como-elegir-zapatillas-running"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/como-elegir-zapatillas-running"
+  to = "/como-elegir-zapatillas-running.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-conversor-ritmo-velocidad.html"
+  to = "/calculadora-conversor-ritmo-velocidad"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-conversor-ritmo-velocidad"
+  to = "/calculadora-conversor-ritmo-velocidad.html"
   status = 200
 
 [[redirects]]
