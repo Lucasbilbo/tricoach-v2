@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de ritmo y velocidad: min/km, km/h y min/milla | TriCoach AI</title>
+  <meta name="description" content="Calculadora gratuita para convertir ritmo por kilómetro en velocidad (km/h) y ritmo por milla, y ver tu tiempo en 5K, 10K, media maratón y maratón a ritmo constante." />
+  <meta name="keywords" content="conversor ritmo velocidad, min/km a km/h, km/h a min/km, ritmo por milla, calculadora ritmo carrera, ritmo cinta de correr" />
+  <link rel="canonical" href="https://getricoach.com/calculadora-conversor-ritmo-velocidad" />
+  <link rel="alternate" hreflang="es" href="https://getricoach.com/calculadora-conversor-ritmo-velocidad" />
+  <link rel="alternate" hreflang="x-default" href="https://getricoach.com/calculadora-conversor-ritmo-velocidad" />
+  <meta property="og:title" content="Conversor de ritmo y velocidad: min/km, km/h y min/milla" />
+  <meta property="og:description" content="Calculadora gratuita para convertir ritmo por kilómetro en velocidad (km/h) y ritmo por milla, y ver tu tiempo en 5K, 10K, media maratón y maratón a ritmo constante." />
+  <meta property="og:url" content="https://getricoach.com/calculadora-conversor-ritmo-velocidad" />
+  <meta property="og:image" content="https://getricoach.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://getricoach.com/og-image.png" />
+  <meta property="og:type" content="article" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKG9V6M7KF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HKG9V6M7KF');
+  </script>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "Conversor de ritmo y velocidad: min/km, km/h y min/milla", "description": "Calculadora gratuita para convertir ritmo por kilómetro en velocidad (km/h) y ritmo por milla, y ver tu tiempo en 5K, 10K, media maratón y maratón a ritmo constante.", "inLanguage": "es", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "TriCoach AI"}, "publisher": {"@type": "Organization", "name": "TriCoach AI", "url": "https://getricoach.com"}, "mainEntityOfPage": "https://getricoach.com/calculadora-conversor-ritmo-velocidad"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TriCoach AI", "item": "https://getricoach.com/"}, {"@type": "ListItem", "position": 2, "name": "Guías de entrenamiento", "item": "https://getricoach.com/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de ritmo y velocidad: min/km, km/h y min/milla", "item": "https://getricoach.com/calculadora-conversor-ritmo-velocidad"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo paso de min/km a km/h?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 60 entre tu ritmo expresado en minutos. Un ritmo de 5:00 por kilómetro son 5 minutos, y 60 ÷ 5 = 12 km/h. La herramienta lo hace por ti, con los segundos incluidos."}}, {"@type": "Question", "name": "¿Cómo paso de km/h a min/km?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 60 entre tu velocidad. A 10 km/h, 60 ÷ 10 = 6 minutos por kilómetro, es decir, 6:00/km. El resultado decimal se pasa a minutos y segundos."}}, {"@type": "Question", "name": "¿Cuál es la equivalencia entre min/km y min/milla?", "acceptedAnswer": {"@type": "Answer", "text": "Una milla son 1,609344 kilómetros, así que multiplica el ritmo por kilómetro por 1,609344 para obtener el ritmo por milla. Un ritmo de 5:00/km equivale a unos 8:03 por milla."}}, {"@type": "Question", "name": "¿Para qué sirve configurar la cinta con km/h si pienso en min/km?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la mayoría de cintas se programan en km/h y los planes de entrenamiento se escriben en min/km. Con esta conversión sabes qué velocidad poner para hacer el ritmo que te pide cada sesión."}}, {"@type": "Question", "name": "¿Qué tiempo haré en 10K a mi ritmo?", "acceptedAnswer": {"@type": "Answer", "text": "La herramienta multiplica tu ritmo por la distancia y te da el tiempo de 5K, 10K, media maratón y maratón. Es un cálculo a ritmo constante: no tiene en cuenta la fatiga ni el desnivel."}}, {"@type": "Question", "name": "¿Guarda la herramienta mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. El cálculo se hace en tu navegador y no se envía ni se guarda ningún dato."}}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080808; --bg-2: #0d0d0d; --bg-3: #131313; --bg-4: #191919;
+      --orange: #FF6B2B; --orange-dim: rgba(255,107,43,0.12); --orange-border: rgba(255,107,43,0.25);
+      --white: #fff; --white-80: rgba(255,255,255,0.8); --white-60: rgba(255,255,255,0.6);
+      --white-40: rgba(255,255,255,0.4); --white-20: rgba(255,255,255,0.2);
+      --border: rgba(255,255,255,0.08); --border-2: rgba(255,255,255,0.12);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px,5vw,80px); height: 64px;
+      background: rgba(8,8,8,0.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.35); } }
+    .nav-cta { padding: 8px 20px; background: var(--orange); color: white; border-radius: 6px; font-size: .86rem; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+    .nav-cta:hover { opacity: .88; }
+
+    .hero-article {
+      padding: clamp(60px,8vw,100px) clamp(20px,5vw,80px) clamp(48px,6vw,72px);
+      max-width: 860px; margin: 0 auto; text-align: center;
+    }
+    .breadcrumb { font-size: .78rem; color: var(--white-40); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--orange); text-decoration: none; }
+    .label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--orange); }
+
+    .hero-article p { font-size: 1.1rem; color: var(--white-60); line-height: 1.75; max-width: 640px; margin: 0 auto 36px; }
+
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: .8rem; color: var(--white-40); flex-wrap: wrap; }
+    .meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--white-20); }
+
+    .content { max-width: 760px; margin: 0 auto; padding: 0 clamp(20px,5vw,80px) clamp(72px,10vw,120px); }
+
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin: 56px 0 16px; }
+    h2 em { font-style: italic; color: var(--orange); }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin: 32px 0 10px; }
+
+    p { font-size: 1rem; color: var(--white-60); line-height: 1.8; margin-bottom: 18px; }
+    strong { color: var(--white-80); font-weight: 600; }
+
+    .info-box {
+      border: 1px solid var(--orange-border); border-radius: 12px;
+      background: var(--orange-dim); padding: 24px 28px; margin: 32px 0;
+    }
+    .info-box-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+    .info-box p { color: var(--white-80); margin: 0; font-size: .95rem; }
+
+    .zones-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 28px 0; }
+    .zones-table th { padding: 13px 18px; background: var(--bg-4); font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--white-40); text-align: left; }
+    .zones-table td { padding: 13px 18px; font-size: .9rem; color: var(--white-60); border-top: 1px solid var(--border); }
+    .zones-table tr.highlight td { background: var(--orange-dim); color: var(--white-80); font-weight: 500; }
+    .zone-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: .75rem; font-weight: 700; }
+    .z1 { background: rgba(34,197,94,.15); color: #22c55e; }
+    .z2 { background: var(--orange-dim); color: var(--orange); }
+    .z3 { background: rgba(234,179,8,.15); color: #eab308; }
+    .z4 { background: rgba(239,68,68,.15); color: #ef4444; }
+    .z5 { background: rgba(168,85,247,.15); color: #a855f7; }
+
+    .calculator {
+      border: 1px solid var(--border-2); border-radius: 16px;
+      background: var(--bg-2); padding: 32px; margin: 36px 0;
+    }
+    .calculator h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin: 0 0 8px; }
+    .calc-sub { font-size: .88rem; color: var(--white-40); margin-bottom: 24px !important; }
+
+    .calc-row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px; }
+    .calc-field { flex: 1; min-width: 140px; }
+    .calc-field label { display: block; font-size: .8rem; font-weight: 600; color: var(--white-40); margin-bottom: 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .calc-field input {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 1rem;
+      outline: none; transition: border-color .2s;
+    }
+    .calc-field input:focus { border-color: var(--orange); }
+    .calc-field select {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 1rem;
+      outline: none; cursor: pointer;
+    }
+
+    .btn-calc {
+      padding: 12px 28px; background: var(--orange); color: white;
+      border: none; border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: opacity .2s; white-space: nowrap;
+    }
+    .btn-calc:hover { opacity: .88; }
+
+    .calc-results { display: none; margin-top: 20px; }
+    .calc-results.show { display: block; }
+    .result-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+    @media (max-width: 600px) { .result-grid { grid-template-columns: repeat(2,1fr); } }
+    .result-zone {
+      padding: 14px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-3);
+      text-align: center;
+    }
+    .result-zone.active { border-color: var(--orange); background: var(--orange-dim); }
+    .result-zone-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--white-40); margin-bottom: 6px; }
+    .result-zone-range { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .result-zone-name { font-size: .72rem; color: var(--white-40); margin-top: 4px; }
+    .result-zone.active .result-zone-label { color: var(--orange); }
+    .result-zone.active .result-zone-range { color: var(--white); }
+
+    .week-example {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-2); overflow: hidden; margin: 28px 0;
+    }
+    .week-header { padding: 14px 20px; background: var(--bg-4); border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--white-40); }
+    .week-row { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--border); }
+    .week-row:first-of-type { border-top: none; }
+    .week-day { font-size: .82rem; font-weight: 600; color: var(--white-40); width: 80px; flex-shrink: 0; }
+    .week-session { flex: 1; }
+    .week-session-name { font-size: .9rem; font-weight: 500; margin-bottom: 2px; }
+    .week-session-desc { font-size: .78rem; color: var(--white-40); }
+    .week-badge { padding: 3px 9px; border-radius: 4px; font-size: .72rem; font-weight: 600; }
+
+    .cta-box {
+      border: 1px solid var(--orange-border); border-radius: 16px;
+      background: var(--orange-dim); padding: 36px; margin: 48px 0;
+      text-align: center;
+    }
+    .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+    .cta-box p { font-size: .95rem; color: var(--white-60); margin-bottom: 24px; line-height: 1.65; }
+    .btn-primary { padding: 14px 32px; background: var(--orange); color: white; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; box-shadow: 0 0 32px rgba(255,107,43,.28); transition: all .2s; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(255,107,43,.4); }
+    .cta-note { font-size: .78rem; color: var(--white-40); margin-top: 12px !important; }
+
+    .related { border-top: 1px solid var(--border); padding: clamp(48px,8vw,80px) clamp(20px,5vw,80px); }
+    .related-inner { max-width: 760px; margin: 0 auto; }
+    .related h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card { padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2); text-decoration: none; transition: border-color .2s, transform .2s; }
+    .related-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+    .related-card-label { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+    .related-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px clamp(20px,5vw,80px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--bg); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 7px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-link { font-size: .78rem; color: var(--white-40); text-decoration: none; transition: color .2s; }
+    .footer-link:hover { color: var(--white-60); }
+    .footer-note { font-size: .74rem; color: var(--white-40); }
+
+    #beta-badge { position: fixed; bottom: 80px; right: 20px; z-index: 9999; background: rgba(255,107,43,.12); border: 1px solid rgba(255,107,43,.35); color: var(--orange); padding: 8px 14px; border-radius: 100px; font-size: .74rem; font-weight: 600; letter-spacing: .07em; cursor: pointer; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 6px; transition: all .2s; font-family: 'Source Sans 3', sans-serif; }
+    #beta-badge:hover { background: rgba(255,107,43,.22); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  
+    ul.lista { margin: 0 0 18px 22px; color: var(--white-60); line-height: 1.8; } ul.lista li { margin-bottom: 6px; } ul.lista strong { color: var(--white-80); }
+    .calc-note { font-size: .8rem; color: var(--white-40); margin-top: 14px; line-height: 1.6; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"><span class="logo-dot"></span>TriCoach AI</a>
+  <a href="https://getricoach.com/app" class="nav-cta">Empezar gratis →</a>
+</nav>
+
+<div class="hero-article">
+  <div class="breadcrumb"><a href="/">TriCoach AI</a> → Guías de entrenamiento</div>
+  <div class="label">Herramienta gratuita</div>
+  <h1>Conversor de <em>ritmo</em> y velocidad</h1>
+  <p>Pasa de min/km a km/h y min/milla, y mira tu tiempo en las distancias clásicas. Gratis, sin registro, en tu navegador.</p>
+  <div class="article-meta">
+    <span>TriCoach AI</span>
+    <span class="meta-sep"></span>
+    <span>Actualizado 2026</span>
+    <span class="meta-sep"></span>
+    <span>5 min de lectura</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="calculator reveal">
+    <h3>Conversor de ritmo y velocidad</h3>
+    <p class="calc-sub">Elige desde qué dato quieres convertir. Todo se calcula en tu navegador.</p>
+    <div class="calc-row">
+      <div class="calc-field"><label for="cv-modo">Quiero convertir desde</label>
+        <select id="cv-modo">
+          <option value="ritmo" selected>Ritmo (min/km)</option>
+          <option value="vel">Velocidad (km/h)</option>
+        </select>
+      </div>
+      <div class="calc-field" id="cv-f-min"><label for="cv-min">Minutos</label><input id="cv-min" type="number" min="1" max="20" step="1" placeholder="5" inputmode="numeric" /></div>
+      <div class="calc-field" id="cv-f-seg"><label for="cv-seg">Segundos</label><input id="cv-seg" type="number" min="0" max="59" step="1" placeholder="30" inputmode="numeric" /></div>
+      <div class="calc-field" id="cv-f-vel" style="display:none"><label for="cv-vel">km/h</label><input id="cv-vel" type="number" min="3" max="30" step="0.1" placeholder="11" inputmode="decimal" /></div>
+      <button class="btn-calc" id="cv-btn" type="button">Convertir</button>
+    </div>
+    <div class="calc-results" id="cv-res" aria-live="polite">
+      <p id="cv-resumen" style="color:var(--white-80);margin-bottom:16px"></p>
+      <div class="result-grid" id="cv-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+      <p id="cv-nota" class="calc-note"></p>
+    </div>
+  </div>
+
+  <div class="info-box reveal">
+    <div class="info-box-label">Resumen rápido</div>
+    <p>El ritmo (minutos por kilómetro) y la velocidad (kilómetros por hora) son dos formas de decir lo mismo. Se pasa de una a otra dividiendo 60 entre el dato. La herramienta además te da el ritmo por milla y el tiempo a ritmo constante en 5K, 10K, media maratón y maratón.</p>
+  </div>
+
+  <h2>La fórmula, <em>por si quieres hacerla a mano</em></h2>
+  <p>Conviene saber qué hace la herramienta por dentro, porque la cuenta es sencilla y a veces te sirve para hacerla de cabeza en plena sesión.</p>
+  <ul class="lista">
+    <li><strong>De min/km a km/h:</strong> velocidad = 60 ÷ ritmo en minutos. Si corres a 5:30 por kilómetro, son 5,5 minutos y 60 ÷ 5,5 = 10,9 km/h.</li>
+    <li><strong>De km/h a min/km:</strong> ritmo = 60 ÷ velocidad. A 12 km/h, 60 ÷ 12 = 5 minutos por kilómetro, es decir, 5:00/km.</li>
+    <li><strong>De min/km a min/milla:</strong> multiplica por 1,609344, que es lo que mide una milla en kilómetros. 5:00/km son unos 8:03 por milla.</li>
+    <li><strong>Del ritmo al tiempo:</strong> tiempo = ritmo × distancia. A 5:30/km, un 10K son 55:00.</li>
+  </ul>
+  <p>Recuerda que los segundos no son decimales: 5:30 es 5,5 minutos, no 5,3. Es el error más común al hacerlo a mano.</p>
+
+  <h2>Tabla de <em>equivalencias</em> habituales</h2>
+  <table class="zones-table">
+    <tr><th>Ritmo (min/km)</th><th>Velocidad (km/h)</th><th>10K</th><th>Media maratón</th></tr>
+    <tr><td>7:00</td><td>8,6</td><td>1:10:00</td><td>2:27:41</td></tr>
+    <tr><td>6:30</td><td>9,2</td><td>1:05:00</td><td>2:17:08</td></tr>
+    <tr><td>6:00</td><td>10,0</td><td>1:00:00</td><td>2:06:35</td></tr>
+    <tr><td>5:30</td><td>10,9</td><td>55:00</td><td>1:56:02</td></tr>
+    <tr><td>5:00</td><td>12,0</td><td>50:00</td><td>1:45:29</td></tr>
+    <tr><td>4:30</td><td>13,3</td><td>45:00</td><td>1:34:56</td></tr>
+    <tr><td>4:00</td><td>15,0</td><td>40:00</td><td>1:24:23</td></tr>
+  </table>
+  <p>Son tiempos a ritmo constante. En una carrera real hay salida, curvas, avituallamientos y cansancio: los tiempos reales suelen ser algo peores, sobre todo en distancias largas.</p>
+
+  <h2>Cuándo te sirve <em>cada unidad</em></h2>
+  <ul class="lista">
+    <li><strong>Cinta de correr:</strong> casi todas se programan en km/h. Si tu sesión pide 5:15/km, la herramienta te dice qué velocidad poner. Muchas cintas permiten inclinación: con 1 % de pendiente se compensa en parte la ausencia de viento, pero es una referencia aproximada.</li>
+    <li><strong>Planes de entrenamiento:</strong> se escriben casi siempre en min/km, y es la unidad que usan los relojes. Si tu plan viene en otra unidad, conviértelo antes de salir.</li>
+    <li><strong>Ciclismo:</strong> allí se habla de km/h, pero no se debe trasladar esta lógica a la bici sin más: el ritmo en bici depende mucho del viento, la pendiente y el drafting.</li>
+    <li><strong>Países con millas:</strong> si sigues planes o carreras en millas, el ritmo por milla te permite compararlo con tus referencias por kilómetro.</li>
+  </ul>
+
+  <h2>Qué hacer con <em>el resultado</em></h2>
+  <ul class="lista">
+    <li><strong>No te cases con el reloj.</strong> Los ritmos son una guía; el esfuerzo manda. Mira la <a href="/escala-rpe-entrenamiento" style="color:var(--orange)">escala RPE</a> para ajustar según cómo te encuentres.</li>
+    <li><strong>Saca tus zonas.</strong> Para pasar de ritmos a pulso, usa la <a href="/calculadora-zonas-pulso" style="color:var(--orange)">calculadora de zonas de pulso</a>.</li>
+    <li><strong>Estima tu objetivo.</strong> Si no sabes qué ritmo pedirte en una carrera, el <a href="/calculadora-predictor-tiempos-carrera" style="color:var(--orange)">predictor de tiempos</a> te da una referencia a partir de un resultado reciente.</li>
+    <li><strong>Reparte el esfuerzo.</strong> La <a href="/estrategia-ritmo-carrera" style="color:var(--orange)">estrategia de ritmo en carrera</a> explica cómo salir y cómo gestionar los kilómetros finales.</li>
+    <li><strong>Ritmos por tramos.</strong> La <a href="/calculadora-ritmo-maraton" style="color:var(--orange)">calculadora de ritmo de maratón</a> te da los parciales cada 5 kilómetros.</li>
+  </ul>
+
+  <script>
+  (function(){
+    var $=function(id){return document.getElementById(id)};
+    var KM_MILLA=1.609344;
+    var DIST=[['5K',5],['10K',10],['Media maratón',21.0975],['Maratón',42.195]];
+    function pad(n){return (n<10?'0':'')+n}
+    function mmss(seg){seg=Math.round(seg);return Math.floor(seg/60)+':'+pad(seg%60)}
+    function hms(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor((seg%3600)/60),s=seg%60;return (h>0?h+':'+pad(m):m)+':'+pad(s)}
+    // ritmoSeg: segundos por kilómetro.
+    function resultados(ritmoSeg){
+      return {vel:3600/ritmoSeg,milla:ritmoSeg*KM_MILLA,tiempos:DIST.map(function(d){return [d[0],ritmoSeg*d[1]]})};
+    }
+    function cambiarModo(){
+      var vel=$('cv-modo').value==='vel';
+      $('cv-f-min').style.display=vel?'none':'';
+      $('cv-f-seg').style.display=vel?'none':'';
+      $('cv-f-vel').style.display=vel?'':'none';
+    }
+    function convertir(){
+      var res=$('cv-res'),resumen=$('cv-resumen'),grid=$('cv-grid'),nota=$('cv-nota');
+      res.classList.add('show');grid.innerHTML='';nota.textContent='';
+      var ritmoSeg;
+      if($('cv-modo').value==='vel'){
+        var v=parseFloat(String($('cv-vel').value).replace(',','.'));
+        if(isNaN(v)||v<3||v>30){resumen.textContent='Introduce una velocidad entre 3 y 30 km/h.';return;}
+        ritmoSeg=3600/v;
+      }else{
+        var m=parseInt($('cv-min').value||'0',10),s=parseInt($('cv-seg').value||'0',10);
+        if(isNaN(m)||isNaN(s)||m<1||m>20||s<0||s>59){resumen.textContent='Revisa el ritmo: minutos entre 1 y 20 y segundos entre 0 y 59.';return;}
+        ritmoSeg=m*60+s;
+      }
+      var r=resultados(ritmoSeg);
+      resumen.textContent='Ritmo de '+mmss(ritmoSeg)+' por kilómetro:';
+      var html='<div class="result-zone active"><div class="result-zone-label">Velocidad</div><div class="result-zone-range">'+r.vel.toFixed(1).replace('.',',')+' km/h</div><div class="result-zone-name">cinta de correr</div></div>';
+      html+='<div class="result-zone"><div class="result-zone-label">Ritmo por milla</div><div class="result-zone-range">'+mmss(r.milla)+'</div><div class="result-zone-name">min/milla</div></div>';
+      r.tiempos.forEach(function(t){html+='<div class="result-zone"><div class="result-zone-label">'+t[0]+'</div><div class="result-zone-range">'+hms(t[1])+'</div><div class="result-zone-name">a ritmo constante</div></div>';});
+      grid.innerHTML=html;
+      nota.textContent='Los tiempos suponen el mismo ritmo de principio a fin; en una carrera real suelen ser algo peores, sobre todo en distancias largas.';
+      if(typeof gtag==='function'){try{gtag('event','herramienta_usada',{herramienta:'conversor_ritmo_velocidad'});}catch(e){}}
+    }
+    $('cv-modo').addEventListener('change',cambiarModo);
+    $('cv-btn').addEventListener('click',convertir);
+    ['cv-min','cv-seg','cv-vel'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')convertir();});});
+    window.__cvResultados=resultados;
+  })();
+  </script>
+
+
+  <div class="cta-box reveal">
+    <h3>¿Quieres un plan que se adapte a ti?</h3>
+    <p>TriCoach AI arma tu semana según tu nivel y tu disponibilidad, la ajusta con lo que vas haciendo y el coach resuelve tus dudas por chat.</p>
+    <a href="https://getricoach.com/app" class="btn-primary">Empezar gratis →</a>
+    <p class="cta-note">7 días de prueba Pro sin tarjeta · Después, plan gratuito · 100% en español</p>
+  </div>
+
+  <h2>Preguntas <em>frecuentes</em></h2>
+  <h3>¿Cómo paso de min/km a km/h?</h3>
+  <p>Divide 60 entre tu ritmo expresado en minutos. Un ritmo de 5:00 por kilómetro son 5 minutos, y 60 ÷ 5 = 12 km/h. La herramienta lo hace por ti, con los segundos incluidos.</p>
+  <h3>¿Cómo paso de km/h a min/km?</h3>
+  <p>Divide 60 entre tu velocidad. A 10 km/h, 60 ÷ 10 = 6 minutos por kilómetro, es decir, 6:00/km. El resultado decimal se pasa a minutos y segundos.</p>
+  <h3>¿Cuál es la equivalencia entre min/km y min/milla?</h3>
+  <p>Una milla son 1,609344 kilómetros, así que multiplica el ritmo por kilómetro por 1,609344 para obtener el ritmo por milla. Un ritmo de 5:00/km equivale a unos 8:03 por milla.</p>
+  <h3>¿Para qué sirve configurar la cinta con km/h si pienso en min/km?</h3>
+  <p>Porque la mayoría de cintas se programan en km/h y los planes de entrenamiento se escriben en min/km. Con esta conversión sabes qué velocidad poner para hacer el ritmo que te pide cada sesión.</p>
+  <h3>¿Qué tiempo haré en 10K a mi ritmo?</h3>
+  <p>La herramienta multiplica tu ritmo por la distancia y te da el tiempo de 5K, 10K, media maratón y maratón. Es un cálculo a ritmo constante: no tiene en cuenta la fatiga ni el desnivel.</p>
+  <h3>¿Guarda la herramienta mis datos?</h3>
+  <p>No. El cálculo se hace en tu navegador y no se envía ni se guarda ningún dato.</p>
+
+</div>
+
+<div class="related">
+  <div class="related-inner">
+    <h3>Guías relacionadas</h3>
+    <div class="related-grid">
+      <a href="/calculadora-predictor-tiempos-carrera" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Predictor de tiempos de carrera</h4>
+      </a>
+      <a href="/calculadora-zonas-pulso" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Calculadora de zonas de pulso</h4>
+      </a>
+      <a href="/estrategia-ritmo-carrera" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Estrategia de ritmo en carrera</h4>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><span style="width:7px;height:7px;border-radius:50%;background:var(--orange)"></span>TriCoach AI</div>
+  <div class="footer-links">
+    <a href="/" class="footer-link">Inicio</a>
+    <a href="/plan-entrenamiento-triatlon" class="footer-link">Triatlón</a>
+    <a href="mailto:coach@getricoach.com" class="footer-link">Contacto</a>
+    <a href="https://tally.so/r/VL8pyl" target="_blank" class="footer-link">Reportar problema</a>
+  </div>
+  <nav aria-label="Guías de entrenamiento" style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:900px;margin:0 auto 14px"><a href="/plan-entrenamiento-triatlon" class="footer-link">Plan de entrenamiento de triatlón</a><a href="/preparar-primer-triatlon" class="footer-link">Triatlón para principiantes</a><a href="/plan-media-maraton" class="footer-link">Plan de entrenamiento media maratón</a><a href="/plan-entrenamiento-hyrox" class="footer-link">Plan de entrenamiento Hyrox</a><a href="/maraton-valencia" class="footer-link">Maratón Valencia</a><a href="/maraton-madrid" class="footer-link">Maratón Madrid</a><a href="/maraton-barcelona" class="footer-link">Maratón Barcelona</a><a href="/plan-entrenamiento-10k" class="footer-link">Plan de entrenamiento 10K</a><a href="/plan-primer-maraton" class="footer-link">Maratón para principiantes</a><a href="/calculadora-ritmo-maraton" class="footer-link">Calculadora de ritmo de maratón</a><a href="/natacion-para-triatlon" class="footer-link">Natación para triatlón</a><a href="/plan-entrenamiento-5k" class="footer-link">Plan de entrenamiento 5K</a><a href="/bici-para-triatlon" class="footer-link">Bici para triatlón</a><a href="/recuperacion-entrenamiento" class="footer-link">Recuperación entre entrenamientos</a><a href="/entrenamiento-fuerza-corredores" class="footer-link">Fuerza para corredores</a><a href="/nutricion-carrera-larga" class="footer-link">Nutrición en carreras largas</a><a href="/volver-a-entrenar-tras-parar" class="footer-link">Volver a entrenar tras un parón</a><a href="/calculadora-zonas-pulso" class="footer-link">Calculadora de zonas de pulso</a></nav>
+  <p class="footer-note">© 2026 TriCoach AI</p>
+</footer>
+
+<div id="beta-badge" onclick="window.open('https://tally.so/r/VL8pyl','_blank')">
+  <span style="width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;display:inline-block"></span>
+  BETA · Reportar problema
+</div>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

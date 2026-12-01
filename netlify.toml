@@ -321,6 +321,50 @@
   status = 200
 
 [[redirects]]
+  from = "/dormir-y-rendimiento-deportivo.html"
+  to = "/dormir-y-rendimiento-deportivo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dormir-y-rendimiento-deportivo"
+  to = "/dormir-y-rendimiento-deportivo.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrenar-con-frio-y-lluvia.html"
+  to = "/entrenar-con-frio-y-lluvia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenar-con-frio-y-lluvia"
+  to = "/entrenar-con-frio-y-lluvia.html"
+  status = 200
+
+[[redirects]]
+  from = "/como-elegir-zapatillas-running.html"
+  to = "/como-elegir-zapatillas-running"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/como-elegir-zapatillas-running"
+  to = "/como-elegir-zapatillas-running.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-conversor-ritmo-velocidad.html"
+  to = "/calculadora-conversor-ritmo-velocidad"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-conversor-ritmo-velocidad"
+  to = "/calculadora-conversor-ritmo-velocidad.html"
+  status = 200
+
+[[redirects]]
   from = "/precios.html"
   to = "/precios"
   status = 301
