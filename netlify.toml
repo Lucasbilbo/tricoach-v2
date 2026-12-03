@@ -360,6 +360,17 @@
   status = 200
 
 [[redirects]]
+  from = "/clubes.html"
+  to = "/clubes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/clubes"
+  to = "/clubes.html"
+  status = 200
+
+[[redirects]]
   from = "/precios.html"
   to = "/precios"
   status = 301
