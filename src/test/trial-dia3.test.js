@@ -24,6 +24,7 @@ describe('selección y consulta', () => {
     expect(q).toContain('deleted_at=is.null')
     expect(q).toContain('trial_ends_at=gt.2026-11-17T09:12:00.000Z')
     expect(q).toContain('trial_ends_at=lt.2026-11-18T09:12:00.000Z')
+    expect(q).toContain('created_at=gt.2026-11-08T09:12:00.000Z') // solo altas recientes
   })
   it('la consulta de planes descarta ids que no son UUID', () => {
     const q = td.consultaPlanes([ID1, "x') or (1=1"], '2026-11-09')
