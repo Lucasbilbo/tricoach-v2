@@ -2,7 +2,7 @@ export default function Terminos() {
   return (
     <div style={{ maxWidth: 700, margin: '0 auto', padding: '40px 24px' }}>
       <h1>Términos de Uso</h1>
-      <p><em>Última actualización: 12 de noviembre de 2026</em></p>
+      <p><em>Última actualización: 3 de diciembre de 2026</em></p>
 
       <h2>1. Descripción del servicio</h2>
       <p>TriCoach AI es un asistente de coaching deportivo basado en inteligencia artificial. No sustituye el consejo médico ni de un entrenador profesional certificado.</p>
@@ -21,6 +21,8 @@ export default function Terminos() {
         <li>Pro (de pago o en prueba): 20 mensajes diarios con un modelo de IA más avanzado, capturas de entreno sin tope semanal, plan nuevo cada lunes y revisión semanal por correo.</li>
       </ul>
       <p>La suscripción y los pagos se gestionan a través de Stripe. Puedes cambiar tu tarjeta, ver tus facturas y cancelar cuando quieras desde tu perfil, en &laquo;Gestionar suscripción&raquo;.</p>
+
+      <p>Invitaciones: una cuenta nueva (14 días como máximo) que se registre con el enlace de invitación de otra persona y complete la configuración recibe 30 días de Pro además de su prueba. Quien invita, si no tiene Pro de pago, gana 30 días por cada una de las 3 primeras personas. Cada enlace admite 30 registros. No incluye Intervals.icu, no es canjeable por dinero y podemos anularlo si se usa con cuentas falsas.</p>
 
       <h2>4. Capturas de entreno y Strava</h2>
       <p>Puedes subir la captura de pantalla de un entreno para que el coach lea la duración, la distancia y el pulso. La imagen se envía a Anthropic (Claude) para leerla y no se almacena; solo se guardan los datos leídos que confirmas. Strava solo está disponible para las cuentas que ya estaban conectadas: no se admiten conexiones nuevas.</p>

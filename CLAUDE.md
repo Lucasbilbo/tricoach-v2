@@ -30,8 +30,8 @@ El coach no respondía desde el 15-jun-2026: `claude-sonnet-4-20250514` fue reti
 
 ## ✉️ EMAILS, CRONS Y PORTAL (12 noviembre 2026)
 - **Variables necesarias en Netlify**: `EMAILS_ENABLED=true` (emails a usuarios) y `CRONS_ENABLED=true` (crons). Sin ellas las functions programadas no hacen nada. **Migración 007** obligatoria (marcas de envío + `trial_ends_at` protegido en el trigger `profiles_proteger_campos`); sin ella `trial-reminder` y `recuperacion-altas` fallan sin enviar nada.
-- **Crons activos**: `auto-plans` (lunes 03:00 UTC; ahora Pro de pago **y cuentas en prueba**, `filtroPlan()`), `trial-reminder` (diario 08:23 UTC; un email por cuenta cuando quedan <48 h de prueba; marca `trial_aviso_enviado_at`), `recuperacion-altas` (envío ÚNICO el 13-nov-2026; caduca el 20-nov; después borrar la función y su bloque en `netlify.toml`). `weekly-report` y `thursday-reminder` siguen pausados.
-- **Plantillas** de bienvenida Pro, fin de prueba y recuperación: `netlify/functions/lib/emails-usuario.js` (enlace siempre a `https://getricoach.com/app`, nombre escapado, pie con baja).
+- **Crons activos**: `auto-plans` (lunes 03:00 UTC; ahora Pro de pago **y cuentas en prueba**, `filtroPlan()`), `trial-reminder` (diario 08:23 UTC; un email por cuenta cuando quedan <48 h de prueba; marca `trial_aviso_enviado_at`), (`recuperacion-altas`, el envío único del 13-nov, se borró el 3-dic; la columna `recuperacion_enviada_at` se conserva). `weekly-report` y `thursday-reminder` siguen pausados.
+- **Plantillas** de bienvenida Pro y de la prueba: `netlify/functions/lib/emails-usuario.js` (enlace siempre a `https://getricoach.com/app`, nombre escapado, pie con baja).
 - **Portal de Stripe**: `create-portal.js` + botón "Gestionar suscripción" en EditProfile (solo `plan === 'pro'` con `stripe_customer_id`). Requiere activar el portal de clientes en Stripe.
 - **`lib/supa.js`**: cliente REST mínimo de Supabase para functions nuevas (`supa(method, path, body)` → `{ ok, status, data }`).
 
@@ -79,10 +79,19 @@ El coach no respondía desde el 15-jun-2026: `claude-sonnet-4-20250514` fue reti
 - **Informes**: solo agregados, nunca emails ni nombres.
 - **`/precios`** (`precios.html`, 26-nov): Free vs Pro, mensual/anual y prueba; si cambia lo que incluye cada plan, actualizarla también (mismo criterio que la landing).
 
+## 🤝 REFERIDOS (3 diciembre 2026) — motor F
+- **Premio**: cuenta nueva (≤14 días, con onboarding) que llega con `/app?inv=<código>` → +30 días de prueba Pro (`trial_ends_at`, sin tarjeta, sin tocar precios ni Stripe). Quien invita, si no es Pro de pago, +30 días por cada una de las 3 primeras. Máx. 30 canjes por enlace. No incluye Intervals.icu (sigue exigiendo Pro de pago).
+- **Piezas**: `lib/invitacion.js` (código = userId + HMAC de `INTERNAL_API_SECRET`; topes), function `invitacion.js` (`enlace` / `canjear`, userId del token), RPC atómica `canjear_invitacion` y tabla `invitaciones` (**migración 016, aplicada el 3-dic**; RLS sin políticas; `invitado_id` queda NULL si borra la cuenta y sigue contando). Frontend: `src/lib/invitacion.js` (localStorage `tricoach_inv`), `InvitarCard` en Perfil, aviso en Login. GA4 `invitacion_compartida`, `invitacion_canjeada`.
+- Si cambian los topes, actualizar Términos (§3), `/clubes` y el test `invitaciones.test.js`.
+- No manda ningún email. `trial-dia3` solo escribe a altas de <6 días (una prueba alargada volvía a caer en su ventana).
+
+## ✉️ CLUBES (3 diciembre 2026): sin email en frío
+- El art. 21 de la LSSI prohíbe el email comercial no solicitado ni autorizado, también a direcciones profesionales. **No se construye ni se envía el correo a clubes del plan.** El canal es entrante: página `/clubes` (cuenta propia → enlace de invitación → compartirlo con el club). Solo se escribe a un club que lo haya pedido.
+
 ## 📬 CAPTURA DE EMAIL EN GUÍAS (27 noviembre 2026) — motor B del plan de ventas
 - **Tabla `suscriptores_plan`** (migración 015, YA aplicada; tabla nueva, RLS sin políticas: solo la service key). Estados `pendiente` → `confirmado` → `baja`; índice único sobre `lower(email)`. Quien está de baja no se reactiva, ni con un enlace viejo ni volviendo a dejar su email.
 - **Flujo**: formulario en la guía → `suscribir-plan` (público, CORS, campo trampa `website`, respuesta siempre `ok`, reenvío mínimo cada 10 min) → email de confirmación (`force`, es transaccional) → `suscripcion?a=confirmar|baja` (GET enseña botón, POST aplica). Enlaces firmados con HMAC de `INTERNAL_API_SECRET` (`lib/suscripcion.js`), distintos de la baja de usuarios (`lib/baja.js`).
-- **Formulario** (`.sub-box`, evento GA4 `suscripcion_solicitada`): en todas las guías (no en herramientas `calculadora-*` ni `/precios`), salvo `bici-para-triatlon`, `entrenamiento-zona-2` y `recuperacion-entrenamiento` (estructura distinta, pendiente). Las guías nuevas lo llevan de serie si se generan desde la plantilla de `cadencia-al-correr`.
+- **Formulario** (`.sub-box`, evento GA4 `suscripcion_solicitada`): en todas las guías (no en herramientas `calculadora-*` ni `/precios`), (las tres que faltaban, desde el 3-dic). Las guías nuevas lo llevan de serie si se generan desde la plantilla de `cadencia-al-correr`.
 - **Secuencia (1-dic-2026)**: cron `secuencia-guias` (diario 10:07 UTC, `guardScheduled`, respeta `EMAILS_ENABLED`). 4 emails a `estado=confirmado`: día 0, 3, 6 y 10 desde `confirmado_at` (`lib/emails-secuencia.js`; solo cita páginas propias y lo que el producto hace). Nunca dos el mismo día. Cada envío se reserva antes (`PATCH … secuencia_n=eq.N` con retorno) y se devuelve si Resend falla. Baja: `urlAccion('baja', id)` pasada a `sendEmail(..., { bajaUrl })` (cabeceras `List-Unsubscribe`). No usa `cuentasActivas`: son personas sin cuenta; solo reciben los 4 emails tras confirmar. Máx. 50 por ejecución. Test: `secuencia-guias.test.js`. Al 1-dic la lista estaba vacía (0 suscriptores).
 
 ## 🔕 RECORDATORIO SOLO A CUENTAS ACTIVAS (16 noviembre 2026)
@@ -327,7 +336,7 @@ tricoach-v2/
 ├── supabase/
 │   └── migrations/            — 001_training_cycles, 002_strava_user_credentials (obsoleta), 003_unique_plan_semana,
 │                                004_contexto_proxima_semana, 005_trial_pro, 006_contexto_null, 007_emails_usuario,
-│                                008_capturas_semana, 009_recordatorio_sesion, 010_trial_dia3, 011_trial_reactivacion, 012_baja_emails, 013_intervals_event_ids, 014_intervals_athlete_unico, 015_suscriptores_plan. Las ejecuta Lucas a mano en Supabase (la 013 y la 014 ya están aplicadas).
+│                                008_capturas_semana, 009_recordatorio_sesion, 010_trial_dia3, 011_trial_reactivacion, 012_baja_emails, 013_intervals_event_ids, 014_intervals_athlete_unico, 015_suscriptores_plan, 016_invitaciones. Las ejecuta Lucas a mano en Supabase (la 013 y la 014 ya están aplicadas).
 ├── src/
 │   ├── components/
 │   │   ├── Login.jsx, Onboarding.jsx (3 pantallas), WelcomeGuide.jsx
@@ -374,6 +383,7 @@ tricoach-v2/
 │       │                              emails-usuario.js (plantillas), fechas.js, plan-efectivo.js, planes.js, captura.js, duraciones.js,
 │       │                              salud.js, stripe-eventos.js, volumen.js, wellness.js
 │       ├── baja-emails.js           — baja de emails con enlace firmado (GET botón, POST aplica)
+│       ├── invitacion.js            — referidos: mi enlace y canje (RPC canjear_invitacion)
 │       ├── claude.js                — chat Claude, rate limiting atómico (RPC)
 │       ├── analizar-captura.js      — lee la captura del entreno con Claude (imagen no guardada; cuenta como mensaje; tope semanal en Free)
 │       ├── generate-plan.js         — genera plan semanal (estructura real, macrociclo, idempotente + forzar)
@@ -387,7 +397,6 @@ tricoach-v2/
 │       ├── trial-dia3.js            — email del día 3 de la prueba Pro, un envío por cuenta [SCHEDULED: diario 09:12 UTC — ACTIVO tras aplicar migración 010]
 │       ├── trial-reactivacion.js    — email único 3-4 días tras caducar la prueba [SCHEDULED: diario 09:42 UTC — ACTIVO tras aplicar migración 011]
 │       ├── session-reminder.js      — recordatorio el día de la sesión pendiente, Free y Pro [SCHEDULED: diario 18:30 UTC — ACTIVO]
-│       ├── recuperacion-altas.js    — email ÚNICO de recuperación [SCHEDULED: 13-nov-2026; caduca el 20-nov, luego borrar]
 │       ├── health-check.js          — prueba los modelos y avisa a ALERT_EMAIL [SCHEDULED: diario 07:13 UTC — ACTIVO]
 │       ├── thursday-reminder.js     — recordatorio semanal [jueves 17:00 UTC — PAUSADO, no activar]
 │       ├── claude-status.js         — prueba manual del coach (con x-internal-secret)

@@ -1,5 +1,5 @@
 // Plantillas de los emails a usuarios que no dependen de un plan semanal (CJS):
-// bienvenida Pro, aviso de fin de prueba, recuperación de altas sin plan y recordatorio de sesión.
+// bienvenida Pro, avisos de la prueba y recordatorio de sesión.
 // El envío va por lib/email.js (respeta EMAILS_ENABLED).
 
 const APP_URL = 'https://getricoach.com/app';
@@ -56,19 +56,6 @@ function buildFinPruebaHtml(nombre, dias) {
     ],
     boton: 'Seguir en Pro →',
     pie: PIE_BAJA,
-  });
-}
-
-function buildRecuperacionHtml(nombre) {
-  return layout({
-    titulo: `${esc(nombre) || 'Hola'}, tu coach ya responde`,
-    parrafos: [
-      'Te registraste en TriCoach AI y no llegaste a recibir tu plan de entrenamiento.',
-      'Parte fue culpa nuestra: durante unos meses el coach tuvo un fallo y no respondía. Ya está arreglado.',
-      'Para compensarlo te hemos activado <strong>7 días de Pro, sin tarjeta</strong>. Entra, pulsa "Generar mi plan" y tendrás tu semana en un par de minutos.',
-    ],
-    boton: 'Crear mi plan →',
-    pie: `Te escribimos una sola vez por este motivo. ${PIE_BAJA}`,
   });
 }
 
@@ -139,4 +126,4 @@ function buildRecordatorioSesionHtml(nombre, sesion) {
   });
 }
 
-module.exports = { APP_URL, buildBienvenidaProHtml, buildFinPruebaHtml, buildRecuperacionHtml, buildDia3PruebaHtml, buildReactivacionPruebaHtml, buildRecordatorioSesionHtml, asuntoRecordatorioSesion, descripcionSesion };
+module.exports = { APP_URL, buildBienvenidaProHtml, buildFinPruebaHtml, buildDia3PruebaHtml, buildReactivacionPruebaHtml, buildRecordatorioSesionHtml, asuntoRecordatorioSesion, descripcionSesion };

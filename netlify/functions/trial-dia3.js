@@ -18,10 +18,13 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 // Cuentas en prueba a las que les quedan entre 3 y 4 días. Pura — testeada.
 function consultaPerfiles(ahora = Date.now()) {
+  // Solo altas de hace menos de 6 días: una prueba alargada por invitación (lib/invitacion.js) o
+  // concedida a una cuenta antigua volvería a caer en la ventana y el texto "llevas 3 días" sería falso.
+  const alta = encodeURIComponent(new Date(ahora - 144 * HORA_MS).toISOString());
   const desde = encodeURIComponent(new Date(ahora + 72 * HORA_MS).toISOString());
   const hasta = encodeURIComponent(new Date(ahora + 96 * HORA_MS).toISOString());
   return `profiles?plan=neq.pro&deleted_at=is.null&trial_dia3_enviado_at=is.null&emails_baja_at=is.null&email=not.is.null`
-    + `&trial_ends_at=gt.${desde}&trial_ends_at=lt.${hasta}&select=id,email,nombre,created_at&limit=200`;
+    + `&created_at=gt.${alta}&trial_ends_at=gt.${desde}&trial_ends_at=lt.${hasta}&select=id,email,nombre,created_at&limit=200`;
 }
 
 function consultaPlanes(ids, lunes) {

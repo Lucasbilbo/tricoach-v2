@@ -51,4 +51,5 @@
 - [Cómo elegir zapatillas de running](https://getricoach.com/como-elegir-zapatillas-running): Cómo elegir zapatillas de running: ajuste, comodidad, tipos, drop, rotación, cuándo cambiarlas y por qué nada nuevo el día de la carrera.
 - [Conversor de ritmo y velocidad](https://getricoach.com/calculadora-conversor-ritmo-velocidad): Calculadora gratuita: convierte min/km en km/h y min/milla, y mira tu tiempo en 5K, 10K, media maratón y maratón a ritmo constante.
 - [Predictor de tiempos de carrera](https://getricoach.com/calculadora-predictor-tiempos-carrera): estima tu tiempo en 5K, 10K, media maratón y maratón a partir de un resultado reciente con la fórmula de Riegel.
+- [Para clubes](https://getricoach.com/clubes): cómo compartir TriCoach AI con un club; cada cuenta nueva que se registre con el enlace de invitación tiene 30 días de Pro además de la prueba, hasta 30 registros por enlace.
 - [Precios](https://getricoach.com/precios): plan Free sin límite de tiempo, Pro por 14,99 € al mes o 119 € al año, 7 días de prueba Pro sin tarjeta y cancelación sin permanencia.
