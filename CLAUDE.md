@@ -30,8 +30,8 @@ El coach no respondía desde el 15-jun-2026: `claude-sonnet-4-20250514` fue reti
 
 ## ✉️ EMAILS, CRONS Y PORTAL (12 noviembre 2026)
 - **Variables necesarias en Netlify**: `EMAILS_ENABLED=true` (emails a usuarios) y `CRONS_ENABLED=true` (crons). Sin ellas las functions programadas no hacen nada. **Migración 007** obligatoria (marcas de envío + `trial_ends_at` protegido en el trigger `profiles_proteger_campos`); sin ella `trial-reminder` y `recuperacion-altas` fallan sin enviar nada.
-- **Crons activos**: `auto-plans` (lunes 03:00 UTC; ahora Pro de pago **y cuentas en prueba**, `filtroPlan()`), `trial-reminder` (diario 08:23 UTC; un email por cuenta cuando quedan <48 h de prueba; marca `trial_aviso_enviado_at`), `recuperacion-altas` (envío ÚNICO el 13-nov-2026; caduca el 20-nov; después borrar la función y su bloque en `netlify.toml`). `weekly-report` y `thursday-reminder` siguen pausados.
-- **Plantillas** de bienvenida Pro, fin de prueba y recuperación: `netlify/functions/lib/emails-usuario.js` (enlace siempre a `https://getricoach.com/app`, nombre escapado, pie con baja).
+- **Crons activos**: `auto-plans` (lunes 03:00 UTC; ahora Pro de pago **y cuentas en prueba**, `filtroPlan()`), `trial-reminder` (diario 08:23 UTC; un email por cuenta cuando quedan <48 h de prueba; marca `trial_aviso_enviado_at`), (`recuperacion-altas`, el envío único del 13-nov, se borró el 3-dic; la columna `recuperacion_enviada_at` se conserva). `weekly-report` y `thursday-reminder` siguen pausados.
+- **Plantillas** de bienvenida Pro y de la prueba: `netlify/functions/lib/emails-usuario.js` (enlace siempre a `https://getricoach.com/app`, nombre escapado, pie con baja).
 - **Portal de Stripe**: `create-portal.js` + botón "Gestionar suscripción" en EditProfile (solo `plan === 'pro'` con `stripe_customer_id`). Requiere activar el portal de clientes en Stripe.
 - **`lib/supa.js`**: cliente REST mínimo de Supabase para functions nuevas (`supa(method, path, body)` → `{ ok, status, data }`).
 
@@ -387,7 +387,6 @@ tricoach-v2/
 │       ├── trial-dia3.js            — email del día 3 de la prueba Pro, un envío por cuenta [SCHEDULED: diario 09:12 UTC — ACTIVO tras aplicar migración 010]
 │       ├── trial-reactivacion.js    — email único 3-4 días tras caducar la prueba [SCHEDULED: diario 09:42 UTC — ACTIVO tras aplicar migración 011]
 │       ├── session-reminder.js      — recordatorio el día de la sesión pendiente, Free y Pro [SCHEDULED: diario 18:30 UTC — ACTIVO]
-│       ├── recuperacion-altas.js    — email ÚNICO de recuperación [SCHEDULED: 13-nov-2026; caduca el 20-nov, luego borrar]
 │       ├── health-check.js          — prueba los modelos y avisa a ALERT_EMAIL [SCHEDULED: diario 07:13 UTC — ACTIVO]
 │       ├── thursday-reminder.js     — recordatorio semanal [jueves 17:00 UTC — PAUSADO, no activar]
 │       ├── claude-status.js         — prueba manual del coach (con x-internal-secret)

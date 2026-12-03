@@ -70,11 +70,6 @@
 [functions."trial-reactivacion"]
   schedule = "42 9 * * *"
 
-# Email ÚNICO de recuperación a las altas sin plan: 13-nov-2026, 09:30 y 10:30 UTC.
-# La función caduca sola el 20-nov-2026; después se pueden borrar ella y este bloque.
-[functions."recuperacion-altas"]
-  schedule = "30 9,10 13 11 *"
-
 # Revisión semanal por email: domingos 19:00 UTC. Solo Pro y prueba Pro.
 [functions."weekly-report"]
   schedule = "0 19 * * 0"
