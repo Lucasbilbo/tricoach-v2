@@ -2,6 +2,27 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-03 (jueves) — referidos, /clubes y limpieza
+**Hecho**
+- #35 (fusionado): **referidos en producción**. Cuenta nueva que llega con `/app?inv=` y hace el onboarding: +30 días de Pro; quien invita (si no es Pro de pago) +30 por cada una de las 3 primeras; máx. 30 canjes por enlace. Tarjeta en Perfil, aviso en Login, Términos y Privacidad al día. Migración `016` aplicada (tabla y función nuevas, sin tocar datos; probada en Postgres local y en producción con transacción deshecha; 0 filas).
+- **Decisión: no se envía email en frío a clubes.** El art. 21 de la LSSI prohíbe el email comercial no solicitado ni autorizado, también a direcciones profesionales (resumen revisado: https://blog.iqlex.es/correo-comercial-sin-consentimiento-asi-sanciona-la-aepd/; multas de hasta 30.000 € la infracción leve y 150.000 € la grave). No se ha escrito a nadie. Sustituto: página `/clubes` (entrante, autoservicio con el enlace de invitación).
+- #35: formulario de captura en las 3 guías que faltaban; tablas de 7 páginas sin desbordar en móvil; borrada `recuperacion-altas` (función, cron, plantilla y tests); `trial-dia3` solo escribe a altas de menos de 6 días (una prueba alargada volvía a caer en su ventana).
+- Contenido: la cuota semanal (3 guías + 1 herramienta) ya se publicó el martes; hoy solo `/clubes`.
+- 461 tests y build en verde. Sin PRs abiertos al empezar. Deploy de #34 comprobado (`ready`, `secuencia-guias` programada).
+- Datos (agregados): 53 perfiles; 1 alta por semana desde el 26-oct; 0 suscriptores en la lista de las guías.
+
+**A medias**
+- Referidos: no probado de extremo a extremo con dos cuentas reales de Google. La tarjeta solo está en Perfil (poco visible).
+- Desborde en móvil de `landing.html` (515 px a 390) sin revisar.
+- Motor C (activación): sin empezar. Testimonios: semana 4.
+- Valencia y Madrid sin fecha verificada; IndexNow sin hacer.
+
+**Siguiente (martes 8-dic)**
+- 3 guías + 1 herramienta, orientadas a «empezar en enero» (primer 5K/10K ya existen: pensar en caminar-correr, volver en enero con fuerza, calendario de temporada; herramienta: planificador de semanas o ritmo de bici).
+- Motor C: primer plan directo tras onboarding y quitar un paso para marcar sesión; enseñar la invitación fuera del Perfil.
+- Email de testimonios (contar destinatarios, `cuentasActivas`, baja).
+- Revisar el desborde de la landing.
+
 ## 2026-12-01 (martes) — secuencia de emails, 3 guías, conversor y formulario en más guías
 **Hecho**
 - #34 (fusionado): motor B completo. Cron `secuencia-guias` (diario 10:07 UTC): 4 emails a `confirmado` en los días 0, 3, 6 y 10 desde la confirmación, baja firmada en cada uno (`sendEmail` admite `bajaUrl`), reserva atómica por `secuencia_n`, nunca dos el mismo día, respeta `EMAILS_ENABLED`. Al empezar la lista tenía 0 suscriptores, así que hoy no llega a nadie. Contenido solo con páginas propias y funciones reales del producto.

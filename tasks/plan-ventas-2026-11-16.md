@@ -62,8 +62,8 @@ Sin presupuesto, el SEO tarda 6-10 semanas en notarse. Enero es el pico en Espa�
 
 ### E. Clubes y entrenadores (España)
 - Lista de clubes de triatlón y running a partir de fuentes públicas.
-- 15 emails personalizados por semana desde `coach@getricoach.com` con un mes de Pro para sus socios mediante código. Un solo seguimiento; baja inmediata si la piden.
-- Requiere construir antes el envío (función programada que lee una lista revisada del repo) y los códigos de Pro.
+- ~~15 emails personalizados por semana desde `coach@getricoach.com` con un mes de Pro para sus socios mediante código.~~
+- **Descartado el 3-dic:** el art. 21 de la LSSI prohíbe el email comercial no solicitado. No se envía. Canal actual: `/clubes` (el club crea cuenta y comparte su enlace de invitación). Solo se escribe a un club que lo haya pedido.
 
 ### F. Referidos y testimonios
 - Referidos: "invita a un compañero y los dos tenéis un mes de Pro".
@@ -79,7 +79,7 @@ Sin presupuesto, el SEO tarda 6-10 semanas en notarse. Enero es el pico en Espa�
 - [x] 3 guías evergreen + calculadora de zonas en página propia (#27, 17-nov).
 - [x] Calendario de carreras españolas verificado (parcial: Sevilla y Barcelona; Valencia y Madrid pendientes, `tasks/carreras-espana.md`).
 - [x] 3 guías (brick, series, descarga) + calculadora de ritmo de natación (#28, 19-nov).
-- [ ] 20-nov: borrar `recuperacion-altas`.
+- [x] Borrar `recuperacion-altas` (#35, 3-dic).
 
 **Semana 2 (23-29 nov)**
 - [x] Captura de email en guías (motor B, #32, 27-nov) y secuencia de emails (1-dic).
@@ -90,8 +90,8 @@ Sin presupuesto, el SEO tarda 6-10 semanas en notarse. Enero es el pico en Espa�
 - [x] 3 guías (calor, RPE, cadencia) + calculadora de hidratos (#33, 27-nov).
 
 **Semana 3 (30 nov-6 dic)**
-- [ ] Referidos en producción.
-- [ ] Envío a clubes construido, lista y primeros 15 emails.
+- [x] Referidos en producción (#35, 3-dic).
+- [x] Clubes: sustituido por canal entrante `/clubes` (#35). El envío en frío queda descartado (art. 21 LSSI).
 - [x] 3 guías (sueño, frío y lluvia, zapatillas) + conversor de ritmo y velocidad (1-dic).
 - [x] Motor B: secuencia de 4 emails a confirmados y formulario en casi todas las guías (1-dic).
 
@@ -105,7 +105,7 @@ Sin presupuesto, el SEO tarda 6-10 semanas en notarse. Enero es el pico en Espa�
 - Email a la lista y a Free: oferta anual.
 - Landing con testimonios reales si los hay.
 
-**Enero — pico.** Ritmo máximo de contenido; segunda ronda a clubes; con más de 50 altas/mes, pruebas de conversión. Decidir México según datos.
+**Enero — pico.** Ritmo máximo de contenido; difusión de `/clubes`; con más de 50 altas/mes, pruebas de conversión. Decidir México según datos.
 
 **Febrero — decidir.** Revisión contra objetivos y criterio de corte.
 
