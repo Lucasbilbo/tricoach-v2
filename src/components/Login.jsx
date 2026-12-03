@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { invitacionPendiente } from '../lib/invitacion'
 
 const GoogleSVG = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" style={{ flexShrink: 0 }}>
@@ -142,7 +143,7 @@ export default function Login() {
           maxWidth: 280,
           lineHeight: 1.5,
         }}>
-          7 días de prueba Pro, sin tarjeta
+          {invitacionPendiente() ? 'Invitación: 7 días de prueba Pro y 30 más, sin tarjeta' : '7 días de prueba Pro, sin tarjeta'}
         </p>
         <p style={{
           color: 'var(--muted-foreground)',

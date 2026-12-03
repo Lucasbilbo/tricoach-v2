@@ -20,6 +20,8 @@ import WelcomeGuide from './components/WelcomeGuide'
 import { enPrueba, diasPruebaRestantes } from './lib/planEfectivo'
 import TrialBanner from './components/TrialBanner'
 import { track } from './lib/analytics'
+import InvitarCard from './components/InvitarCard'
+import { guardarInvitacion, canjearPendiente } from './lib/invitacion'
 
 function App() {
   const [session, setSession] = useState(null)
@@ -42,6 +44,8 @@ function App() {
   const [renovandoCiclo, setRenovandoCiclo] = useState(false)
   const [cuentaEliminada, setCuentaEliminada] = useState(false)
   const stravaSyncedRef = useRef(false)
+  const invitacionRef = useRef(false)
+  const [avisoInvitacion, setAvisoInvitacion] = useState(null)
   const [stravaSyncToast, setStravaSyncToast] = useState(null)
   const [stravaCallbackCode, setStravaCallbackCode] = useState(null)
 
@@ -192,6 +196,11 @@ function App() {
       window.history.replaceState({}, '', window.location.pathname)
       setTimeout(() => setUpgradeSuccess(false), 4000)
     }
+    // Enlace de invitación: guardar el código antes del login (Google recarga la página)
+    if (params.get('inv')) {
+      guardarInvitacion(params.get('inv'))
+      window.history.replaceState({}, '', window.location.pathname)
+    }
     // Detectar callback OAuth de Strava — limpiar URL inmediatamente
     const code = params.get('code')
     const state = params.get('state')
@@ -200,6 +209,19 @@ function App() {
       window.history.replaceState({}, '', window.location.pathname)
     }
   }, [])
+
+  // Canjear la invitación cuando la cuenta ya ha terminado la configuración
+  useEffect(() => {
+    if (!session?.user?.id || !profile?.deporte || invitacionRef.current) return
+    invitacionRef.current = true
+    canjearPendiente(session.user.id).then(r => {
+      if (r?.resultado !== 'ok') return
+      track('invitacion_canjeada')
+      loadOrCreateProfile(session.user)
+      setAvisoInvitacion(`Invitación activada: ${r.dias} días más de Pro`)
+      setTimeout(() => setAvisoInvitacion(null), 6000)
+    })
+  }, [session?.user?.id, profile?.deporte]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Procesar callback de Strava en cuanto la sesión esté disponible
   useEffect(() => {
@@ -339,6 +361,12 @@ function App() {
           boxShadow: '0 4px 20px oklch(0 0 0 / 0.3)',
         }}>
           🏆 ¡Ya eres Pro! Bienvenido/a al plan completo.
+        </div>
+      )}
+
+      {avisoInvitacion && (
+        <div role="status" style={{ position: 'fixed', top: 16, left: '50%', transform: 'translateX(-50%)', background: 'var(--success)', color: 'oklch(0.13 0.01 60)', borderRadius: 'var(--radius)', padding: '10px 20px', fontWeight: 600, fontSize: 14, zIndex: 200, width: 'max-content', maxWidth: 'calc(100% - 32px)', fontFamily: 'var(--font-sans)' }}>
+          {avisoInvitacion}
         </div>
       )}
 
@@ -564,6 +592,8 @@ function App() {
               </div>
             </div>
             )}
+
+            <InvitarCard userId={session.user.id} esProDePago={profile?.plan === 'pro'} />
           </div>
 
           <EditProfile

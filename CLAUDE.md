@@ -79,6 +79,15 @@ El coach no respondía desde el 15-jun-2026: `claude-sonnet-4-20250514` fue reti
 - **Informes**: solo agregados, nunca emails ni nombres.
 - **`/precios`** (`precios.html`, 26-nov): Free vs Pro, mensual/anual y prueba; si cambia lo que incluye cada plan, actualizarla también (mismo criterio que la landing).
 
+## 🤝 REFERIDOS (3 diciembre 2026) — motor F
+- **Premio**: cuenta nueva (≤14 días, con onboarding) que llega con `/app?inv=<código>` → +30 días de prueba Pro (`trial_ends_at`, sin tarjeta, sin tocar precios ni Stripe). Quien invita, si no es Pro de pago, +30 días por cada una de las 3 primeras. Máx. 30 canjes por enlace. No incluye Intervals.icu (sigue exigiendo Pro de pago).
+- **Piezas**: `lib/invitacion.js` (código = userId + HMAC de `INTERNAL_API_SECRET`; topes), function `invitacion.js` (`enlace` / `canjear`, userId del token), RPC atómica `canjear_invitacion` y tabla `invitaciones` (**migración 016, aplicada el 3-dic**; RLS sin políticas; `invitado_id` queda NULL si borra la cuenta y sigue contando). Frontend: `src/lib/invitacion.js` (localStorage `tricoach_inv`), `InvitarCard` en Perfil, aviso en Login. GA4 `invitacion_compartida`, `invitacion_canjeada`.
+- Si cambian los topes, actualizar Términos (§3), `/clubes` y el test `invitaciones.test.js`.
+- No manda ningún email. `trial-dia3` solo escribe a altas de <6 días (una prueba alargada volvía a caer en su ventana).
+
+## ✉️ CLUBES (3 diciembre 2026): sin email en frío
+- El art. 21 de la LSSI prohíbe el email comercial no solicitado ni autorizado, también a direcciones profesionales. **No se construye ni se envía el correo a clubes del plan.** El canal es entrante: página `/clubes` (cuenta propia → enlace de invitación → compartirlo con el club). Solo se escribe a un club que lo haya pedido.
+
 ## 📬 CAPTURA DE EMAIL EN GUÍAS (27 noviembre 2026) — motor B del plan de ventas
 - **Tabla `suscriptores_plan`** (migración 015, YA aplicada; tabla nueva, RLS sin políticas: solo la service key). Estados `pendiente` → `confirmado` → `baja`; índice único sobre `lower(email)`. Quien está de baja no se reactiva, ni con un enlace viejo ni volviendo a dejar su email.
 - **Flujo**: formulario en la guía → `suscribir-plan` (público, CORS, campo trampa `website`, respuesta siempre `ok`, reenvío mínimo cada 10 min) → email de confirmación (`force`, es transaccional) → `suscripcion?a=confirmar|baja` (GET enseña botón, POST aplica). Enlaces firmados con HMAC de `INTERNAL_API_SECRET` (`lib/suscripcion.js`), distintos de la baja de usuarios (`lib/baja.js`).
@@ -327,7 +336,7 @@ tricoach-v2/
 ├── supabase/
 │   └── migrations/            — 001_training_cycles, 002_strava_user_credentials (obsoleta), 003_unique_plan_semana,
 │                                004_contexto_proxima_semana, 005_trial_pro, 006_contexto_null, 007_emails_usuario,
-│                                008_capturas_semana, 009_recordatorio_sesion, 010_trial_dia3, 011_trial_reactivacion, 012_baja_emails, 013_intervals_event_ids, 014_intervals_athlete_unico, 015_suscriptores_plan. Las ejecuta Lucas a mano en Supabase (la 013 y la 014 ya están aplicadas).
+│                                008_capturas_semana, 009_recordatorio_sesion, 010_trial_dia3, 011_trial_reactivacion, 012_baja_emails, 013_intervals_event_ids, 014_intervals_athlete_unico, 015_suscriptores_plan, 016_invitaciones. Las ejecuta Lucas a mano en Supabase (la 013 y la 014 ya están aplicadas).
 ├── src/
 │   ├── components/
 │   │   ├── Login.jsx, Onboarding.jsx (3 pantallas), WelcomeGuide.jsx
@@ -374,6 +383,7 @@ tricoach-v2/
 │       │                              emails-usuario.js (plantillas), fechas.js, plan-efectivo.js, planes.js, captura.js, duraciones.js,
 │       │                              salud.js, stripe-eventos.js, volumen.js, wellness.js
 │       ├── baja-emails.js           — baja de emails con enlace firmado (GET botón, POST aplica)
+│       ├── invitacion.js            — referidos: mi enlace y canje (RPC canjear_invitacion)
 │       ├── claude.js                — chat Claude, rate limiting atómico (RPC)
 │       ├── analizar-captura.js      — lee la captura del entreno con Claude (imagen no guardada; cuenta como mensaje; tope semanal en Free)
 │       ├── generate-plan.js         — genera plan semanal (estructura real, macrociclo, idempotente + forzar)
