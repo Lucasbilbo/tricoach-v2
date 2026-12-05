@@ -100,3 +100,22 @@ describe('migración 019 y textos', () => {
     expect(b).not.toMatch(/document\.cookie|localStorage|sessionStorage/)
   })
 })
+
+describe('captura de email en las calculadoras y landing en iPhone (dic-2026)', () => {
+  const { readdirSync } = require('fs')
+  const calcs = readdirSync(raiz).filter(f => /^calculadora-.*\.html$/.test(f))
+  it('las 7 calculadoras llevan el formulario de la lista, con trampa anti-bots y origen de la página', () => {
+    expect(calcs.length).toBeGreaterThanOrEqual(7)
+    for (const f of calcs) {
+      const h = readFileSync(join(raiz, f), 'utf8')
+      expect(h, f).toContain('suscribir-plan')
+      expect(h, f).toContain('name="website"')
+      expect(h, f).toContain('location.pathname')
+      expect(h.match(/id="sub-box"/g), f).toHaveLength(1)
+    }
+  })
+  it('la tabla comparativa de la landing se adapta a menos de 640 px', () => {
+    const h = readFileSync(join(raiz, 'landing.html'), 'utf8')
+    expect(h).toMatch(/@media \(max-width: 640px\) \{\s*\.diff-table \{ table-layout: fixed/)
+  })
+})
