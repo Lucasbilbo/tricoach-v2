@@ -12,6 +12,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 
 - Stripe diario: función `stripe-diario` (06:37 UTC) guarda en `metricas_stripe` (migración 018, aplicada) cobros del día, reembolsos, suscripciones por estado, MRR y altas/bajas. Solo agregados. Sin probar contra Stripe: primer paso, `?modo=diagnostico`.
 
+- Origen de las altas: `profiles.origen` (migración 019, aplicada con copia previa en `_backup_profiles_20261205`, 53/53 filas; borrar la copia cuando se compruebe). El navegador guarda utm_* y de dónde vienes mientras dura la pestaña y lo escribe una sola vez al crear la cuenta; el trigger lo protege después. `build-static` añade a las páginas públicas un script que conserva los utm en los enlaces internos, sin cookies. Privacidad actualizada (5-dic). Enlace del Instagram: `https://getricoach.com/?utm_source=instagram&utm_medium=bio`.
+
 **A medias**
 - La publicación real no está probada: primer paso tras el despliegue, `?modo=diagnostico` (host y cuenta) y `?modo=simular`. Si el host de la API no es el esperado, fijar `INSTAGRAM_HOST` / `INSTAGRAM_USER_ID`.
 - Resto del fin de semana del plan (columna de origen de alta, sincronización de Stripe, informe con Search Console/GA4, captura en calculadoras, activación, IndexNow, invitación visible).
