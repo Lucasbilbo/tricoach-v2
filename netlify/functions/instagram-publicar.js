@@ -147,3 +147,5 @@ exports.textoPie = textoPie;
 exports.yaPublicadoHoy = yaPublicadoHoy;
 exports.descubrirCuenta = descubrirCuenta;
 exports.ejecutar = ejecutar;
+exports.api = api;
+exports.esperarContenedor = esperarContenedor;

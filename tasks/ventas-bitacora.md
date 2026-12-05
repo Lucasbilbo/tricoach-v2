@@ -186,3 +186,7 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 ## 2026-12-05 (sábado, noche) — Perfil de Instagram listo
 - Cuenta @getricoach (profesional). Lucas puso foto (monograma TC con punto naranja), nombre "TriCoach AI | Entrenador de triatlón y running", bio y enlace `https://getricoach.com/?utm_source=instagram&utm_medium=bio` (comprobado: la landing carga con UTM y sus botones llevan a /app).
 - Siguiente verificación: primera publicación real el lunes 7-dic a las 18:07 (Madrid).
+
+## 2026-12-05 (sábado, noche) — Reels automáticos
+- Cada carrusel se convierte en un Reel (vídeo vertical con texto, sin música para evitar problemas de derechos, ~33 s) con `scripts/instagram/generar-reels.py`. Se publica el día siguiente al carrusel (martes, jueves y sábado 17:07 UTC) con `instagram-reel` + `instagram-reel-background`. Primeros Reels: 8, 10 y 12 de diciembre.
+- Sin verificar en producción: depende del mismo token; el primer Reel real es el martes 8-dic ~18:07 (Madrid). Si Instagram rechaza el vídeo, llega aviso por email.

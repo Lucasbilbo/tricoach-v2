@@ -7,6 +7,7 @@
 - **Medición solo-agregados**: `metricas-semana` (cron lunes 05:17 UTC; Search Console + GA4 → `metricas_semana(semana, fuente, datos jsonb)`, migración 017), `stripe-diario` (cron 06:37 UTC → `metricas_stripe(dia, datos)`, migración 018; MRR solo cuenta `livemode !== false`, la fila lleva `en_modo_real`), y `profiles.origen` (migración 019; `src/lib/origen.js` guarda la primera visita en sessionStorage sin cookies y `createProfile` la escribe con fallback si la columna no existe). `lib/google-api.js` firma el JWT RS256 con crypto de Node. Env `GOOGLE_SA_JSON` = solo `client_email` + `private_key` (compacto). Nunca sacar emails ni nombres en informes.
 - **Límite de 4 KB de variables de entorno en Lambda**: si el deploy de Netlify falla por tamaño, quitar variables sin uso (`VITE_*` que no se usen) o compactar JSONs; el plan no permite limitar ámbitos.
 - **Instagram** (`instagram-publicar`, cron `7 17 * * 1,3,5`): cola en `scripts/instagram/carruseles.json` (cada carrusel con `fecha`), imágenes con `scripts/instagram/generar.py` → `static/ig-<id>-<n>.jpg`. Solo publica el de la fecha de hoy (Madrid) y si hoy no hay ya otro post; sin `INSTAGRAM_TOKEN` devuelve "pausado". Env opcionales `INSTAGRAM_USER_ID`, `INSTAGRAM_HOST`. Enlace de la bio: `https://getricoach.com/?utm_source=instagram&utm_medium=bio`. Cuenta: @getricoach (profesional; foto, nombre, bio y enlace puestos por Lucas el 5-dic). Claude no toca el token.
+- **Reels de Instagram** (`instagram-reel`, cron `7 17 * * 2,4,6` → lanza `instagram-reel-background`, que espera el procesado del vídeo): cada carrusel de `carruseles.json` tiene su vídeo `static/ig-reel-<id>.mp4` (vertical 1080×1920, ~33 s, sin música, solo texto; `python3 scripts/instagram/generar-reels.py`, necesita ffmpeg, después de `generar.py`) y se publica el DÍA SIGUIENTE a la fecha del carrusel (media_type REELS, `share_to_feed`). Al añadir un carrusel nuevo hay que generar también su MP4 (el test `instagram-reel.test.js` falla si falta). Avisa por email si falla.
 - **IndexNow** (`deploy-succeeded`): tras cada deploy de producción avisa con las URLs del sitemap cuyo `lastmod` es de los últimos 7 días; mantener `lastmod` al día al tocar una página. Clave pública en `static/`.
 - **Captura de email en calculadoras**: las 7 `calculadora-*.html` llevan `#sub-box` → `suscribir-plan` con `origen` = ruta.
 - **Invitar en "Hoy"**: `InvitarCard variante="hoy"` en Dashboard, solo con ≥1 sesión completada que no sea descanso (`haCompletadoSesion`); cierre de 14 días en localStorage (`invitar_hoy_cerrado`). Evento `invitacion_compartida` con `desde: 'hoy'`.
@@ -131,7 +132,7 @@ El coach sabe lo que entrena el usuario por el check-in de la sesión (hecho, es
 - Frontend: React + Vite (JavaScript, NO TypeScript)
 - Auth + DB: Supabase (URL: https://luqpjgzpydquqturgjmt.supabase.co) — RLS activado
 - Backend: Netlify Functions (CommonJS — require/exports.handler, NUNCA import/export)
-- Tests: Vitest — **541 tests pasando** (56 archivos, cargan sin .env) + Playwright E2E (3 specs)
+- Tests: Vitest — **550 tests pasando** (57 archivos, cargan sin .env) + Playwright E2E (3 specs)
 - Deploy: Netlify (producción: https://getricoach.com — la app vive en `/app`; `tricoach-v2.netlify.app` sigue como alias)
 - Pagos: Stripe (checkout + webhooks)
 - Email: Resend (coach@getricoach.com)
@@ -240,7 +241,7 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
 
 ### Tests
 - Ejecutar `npm test` al terminar SIEMPRE
-- **541 tests deben pasar** (56 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
+- **550 tests deben pasar** (57 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
 - No borrar ni modificar tests existentes sin motivo explícito
 
 ## Estado del proyecto — Fases completadas
@@ -602,7 +603,7 @@ Helpers canónicos en `src/lib/fechas.js` — usar SIEMPRE estos, no reimplement
 Usados en `WeeklyPlan.jsx` y `autoAdjust.js`. `buildSystemPrompt.js` mantiene su copia interna deliberadamente (cubierto por 32 tests, no tocar sin motivo).
 Al abrir `ModalCompletarSesion`, WeeklyPlan adjunta `fecha` a la sesión (`{ ...sesion, fecha: sesionFecha }`) — necesario para el auto-import de Strava del modal.
 
-## Tests — 541 pasando (56 archivos) + 3 specs E2E Playwright
+## Tests — 550 pasando (57 archivos) + 3 specs E2E Playwright
 
 Tests más pesados (referencia rápida):
 - `systemPrompt.test.js` — buildSystemPrompt (32 tests)
