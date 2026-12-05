@@ -582,3 +582,36 @@
 # Todos los días 06:37 UTC. Solo lectura en Stripe. Necesita STRIPE_SECRET_KEY y CRONS_ENABLED=true.
 [functions."stripe-diario"]
   schedule = "37 6 * * *"
+
+[[redirects]]
+  from = "/plan-triatlon-sprint.html"
+  to = "/plan-triatlon-sprint"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plan-triatlon-sprint"
+  to = "/plan-triatlon-sprint.html"
+  status = 200
+
+[[redirects]]
+  from = "/plan-triatlon-olimpico.html"
+  to = "/plan-triatlon-olimpico"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plan-triatlon-olimpico"
+  to = "/plan-triatlon-olimpico.html"
+  status = 200
+
+[[redirects]]
+  from = "/plan-triatlon-70-3.html"
+  to = "/plan-triatlon-70-3"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plan-triatlon-70-3"
+  to = "/plan-triatlon-70-3.html"
+  status = 200

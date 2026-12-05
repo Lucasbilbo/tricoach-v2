@@ -53,3 +53,6 @@
 - [Predictor de tiempos de carrera](https://getricoach.com/calculadora-predictor-tiempos-carrera): estima tu tiempo en 5K, 10K, media maratón y maratón a partir de un resultado reciente con la fórmula de Riegel.
 - [Para clubes](https://getricoach.com/clubes): cómo compartir TriCoach AI con un club; cada cuenta nueva que se registre con el enlace de invitación tiene 30 días de Pro además de la prueba, hasta 30 registros por enlace.
 - [Precios](https://getricoach.com/precios): plan Free sin límite de tiempo, Pro por 14,99 € al mes o 119 € al año, 7 días de prueba Pro sin tarjeta y cancelación sin permanencia.
+- [Plan de triatlón sprint](https://getricoach.com/plan-triatlon-sprint): Plan de entrenamiento para triatlón sprint: distancias, semanas necesarias, semana tipo, natación, bici, bricks, transiciones y errores del debutante.
+- [Plan de triatlón olímpico](https://getricoach.com/plan-triatlon-olimpico): Plan de entrenamiento para triatlón olímpico: base necesaria, periodización en bloques, semana tipo, nutrición y paso desde el sprint.
+- [Triatlón 70.3 (media distancia)](https://getricoach.com/plan-triatlon-70-3): Plan de entrenamiento para triatlón 70.3: base, 16 a 24 semanas, semana tipo, bici larga, bricks, nutrición y errores habituales.
