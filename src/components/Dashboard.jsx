@@ -1,3 +1,5 @@
+import InvitarCard from './InvitarCard'
+import { haCompletadoSesion, invitacionHoyCerrada } from '../lib/invitacion'
 import { useState } from 'react'
 import { completarSesion, autoAdjustPlan } from '../lib/plans'
 import { checkShouldAdjust } from '../lib/autoAdjust'
@@ -978,6 +980,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                 </div>
               )
             })()}
+
+            {/* ── INVITAR (solo tras marcar una sesión; se puede cerrar) ── */}
+            {haCompletadoSesion(plan) && !invitacionHoyCerrada() && (
+              <div style={{ marginBottom: 16 }}>
+                <InvitarCard userId={userId} esProDePago={profile?.plan === 'pro'} variante="hoy" />
+              </div>
+            )}
 
             {/* ── VOLUMEN SEMANAL ── */}
             <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '16px', marginBottom: 16 }}>

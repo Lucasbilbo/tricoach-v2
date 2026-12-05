@@ -29,3 +29,41 @@ describe('InvitarCard', () => {
     expect(container.innerHTML).toBe('')
   })
 })
+
+import { haCompletadoSesion, invitacionHoyCerrada, cerrarInvitacionHoy, CLAVE_CIERRE_HOY } from '../lib/invitacion'
+import { fireEvent } from '@testing-library/react'
+
+describe('InvitarCard en Hoy', () => {
+  it('variante hoy: título propio y se cierra recordándolo 14 días', async () => {
+    localStorage.clear()
+    responder({ ok: true, json: async () => datos })
+    const { container } = render(<InvitarCard userId="u" variante="hoy" />)
+    await screen.findByLabelText('Tu enlace de invitación')
+    expect(document.body.textContent).toContain('¿Entrenas con alguien?')
+    fireEvent.click(screen.getByLabelText('Cerrar'))
+    expect(container.innerHTML).toBe('')
+    expect(invitacionHoyCerrada()).toBe(true)
+    expect(invitacionHoyCerrada(Date.now() + 15 * 86400000)).toBe(false)
+  })
+  it('la del perfil no tiene botón de cerrar', async () => {
+    responder({ ok: true, json: async () => datos })
+    render(<InvitarCard userId="u" />)
+    await screen.findByLabelText('Tu enlace de invitación')
+    expect(screen.queryByLabelText('Cerrar')).toBeNull()
+  })
+})
+
+describe('haCompletadoSesion', () => {
+  it('solo cuenta sesiones completadas que no son descanso', () => {
+    expect(haCompletadoSesion(null)).toBe(false)
+    expect(haCompletadoSesion({ sesiones: [{ tipo: 'Correr', completada: false }] })).toBe(false)
+    expect(haCompletadoSesion({ sesiones: [{ tipo: 'Descanso', completada: true }] })).toBe(false)
+    expect(haCompletadoSesion({ sesiones: [{ tipo: 'Descanso' }, { tipo: 'Bici', completada: true }] })).toBe(true)
+  })
+  it('sin cierre previo no está cerrada', () => {
+    localStorage.removeItem(CLAVE_CIERRE_HOY)
+    expect(invitacionHoyCerrada()).toBe(false)
+    cerrarInvitacionHoy()
+    expect(invitacionHoyCerrada()).toBe(true)
+  })
+})
