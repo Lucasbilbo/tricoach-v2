@@ -13,6 +13,7 @@
 //   ?modo=publicar&id=<carrusel> → publica ese carrusel aunque su fecha no sea hoy (si hoy no se ha publicado ya).
 
 const { guardScheduled, isInternalCall } = require('./lib/auth');
+const { sendAlertEmail } = require('./lib/email');
 const cola = require('../../scripts/instagram/carruseles.json');
 
 const SITIO = 'https://getricoach.com';
@@ -132,6 +133,10 @@ exports.handler = async (event) => {
   const q = event.queryStringParameters || {};
   const manual = isInternalCall(event);
   const r = await ejecutar({ modo: manual ? (q.modo || 'auto') : 'auto', id: manual ? q.id : undefined });
+  if (!manual && r.status >= 500) {
+    // Un fallo el día de publicación se avisa en el momento (no esperar al vigilante del día siguiente).
+    await sendAlertEmail('⚠️ TriCoach: Instagram no ha podido publicar', `<p>La publicación programada de hoy ha fallado.</p><p><code>${JSON.stringify(r.cuerpo).replace(/</g, '&lt;')}</code></p><p>Revisa los logs de <code>instagram-publicar</code> en Netlify. Si es el token, genera uno nuevo (no caduca si es de usuario del sistema).</p>`);
+  }
   return { statusCode: r.status, body: JSON.stringify(r.cuerpo) };
 };
 

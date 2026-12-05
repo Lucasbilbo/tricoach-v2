@@ -10,6 +10,8 @@
 - **IndexNow** (`deploy-succeeded`): tras cada deploy de producción avisa con las URLs del sitemap cuyo `lastmod` es de los últimos 7 días; mantener `lastmod` al día al tocar una página. Clave pública en `static/`.
 - **Captura de email en calculadoras**: las 7 `calculadora-*.html` llevan `#sub-box` → `suscribir-plan` con `origen` = ruta.
 - **Invitar en "Hoy"**: `InvitarCard variante="hoy"` en Dashboard, solo con ≥1 sesión completada que no sea descanso (`haCompletadoSesion`); cierre de 14 días en localStorage (`invitar_hoy_cerrado`). Evento `invitacion_compartida` con `desde: 'hoy'`.
+- **Vigilante** (`vigilante`, cron `43 7 * * *`): avisa por email (`sendAlertEmail` → `ALERT_EMAIL`) si `stripe-diario` lleva >2 días sin escribir, falta la fila semanal de Search Console/GA4 (a partir del martes), la cola de Instagram se queda vacía en los próximos 4 días o falta `INSTAGRAM_TOKEN`. `instagram-publicar` también avisa en el momento si el fallo es del día de publicación. Si todo va bien, no manda nada. Lógica pura `evaluar()` con test.
+- **`lastmod` del sitemap automático**: tras tocar cualquier página (`*.html` del sitemap, incluida `landing.html`) ejecutar `node scripts/actualizar-lastmod.js` y subir `sitemap.xml` + `scripts/lastmod-hashes.json`; el test `lastmod-sitemap.test.js` falla si se olvida. Una página nueva: añadirla al sitemap y ejecutar el script (guarda su hash y respeta el lastmod que le pusiste).
 - **Guías de triatlón por distancia**: `plan-triatlon-sprint`, `plan-triatlon-olimpico`, `plan-triatlon-70-3`. Sin fechas de carreras sin verificar.
 - Copia previa de la migración 019: `_backup_profiles_20261205` (borrar cuando Lucas confirme).
 
@@ -129,7 +131,7 @@ El coach sabe lo que entrena el usuario por el check-in de la sesión (hecho, es
 - Frontend: React + Vite (JavaScript, NO TypeScript)
 - Auth + DB: Supabase (URL: https://luqpjgzpydquqturgjmt.supabase.co) — RLS activado
 - Backend: Netlify Functions (CommonJS — require/exports.handler, NUNCA import/export)
-- Tests: Vitest — **530 tests pasando** (54 archivos, cargan sin .env) + Playwright E2E (3 specs)
+- Tests: Vitest — **541 tests pasando** (56 archivos, cargan sin .env) + Playwright E2E (3 specs)
 - Deploy: Netlify (producción: https://getricoach.com — la app vive en `/app`; `tricoach-v2.netlify.app` sigue como alias)
 - Pagos: Stripe (checkout + webhooks)
 - Email: Resend (coach@getricoach.com)
@@ -238,7 +240,7 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
 
 ### Tests
 - Ejecutar `npm test` al terminar SIEMPRE
-- **530 tests deben pasar** (54 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
+- **541 tests deben pasar** (56 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
 - No borrar ni modificar tests existentes sin motivo explícito
 
 ## Estado del proyecto — Fases completadas
@@ -600,7 +602,7 @@ Helpers canónicos en `src/lib/fechas.js` — usar SIEMPRE estos, no reimplement
 Usados en `WeeklyPlan.jsx` y `autoAdjust.js`. `buildSystemPrompt.js` mantiene su copia interna deliberadamente (cubierto por 32 tests, no tocar sin motivo).
 Al abrir `ModalCompletarSesion`, WeeklyPlan adjunta `fecha` a la sesión (`{ ...sesion, fecha: sesionFecha }`) — necesario para el auto-import de Strava del modal.
 
-## Tests — 530 pasando (54 archivos) + 3 specs E2E Playwright
+## Tests — 541 pasando (56 archivos) + 3 specs E2E Playwright
 
 Tests más pesados (referencia rápida):
 - `systemPrompt.test.js` — buildSystemPrompt (32 tests)
