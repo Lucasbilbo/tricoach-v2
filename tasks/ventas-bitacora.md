@@ -164,3 +164,7 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Tarjeta compacta de invitación (variante `hoy` de `InvitarCard`) en Hoy, tras el seguimiento semanal, solo cuando hay al menos una sesión completada que no sea descanso.
 - Se puede cerrar (✕) y no reaparece en 14 días (localStorage). La del perfil sigue igual.
 - Evento `invitacion_compartida` lleva `desde: 'hoy'` para medir qué sitio convierte.
+
+## 2026-12-05 (sábado, noche) — IndexNow en cada despliegue
+- `netlify/functions/deploy-succeeded.js`: tras cada deploy de producción envía a IndexNow solo las URLs del sitemap con `lastmod` de los últimos 7 días. Sin secretos (la clave es el fichero público). Cualquier fallo se ignora para no afectar al deploy.
+- Para que Bing/Yandex lo vean: mantener `lastmod` al día en `sitemap.xml` cuando se toque una página.
