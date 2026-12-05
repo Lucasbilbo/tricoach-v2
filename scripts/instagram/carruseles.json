@@ -1,0 +1,50 @@
+[
+  {
+    "id": "zona-2",
+    "fecha": "2026-12-07",
+    "guia": "entrenamiento-zona-2",
+    "slides": [
+      { "tipo": "portada", "kicker": "GUÍA · ENTRENAMIENTO", "titulo": "Entrena en zona 2", "sub": "El 80 % de tu semana debería ser fácil" },
+      { "kicker": "QUÉ ES", "titulo": "La intensidad a la que puedes hablar", "texto": "Aproximadamente el 60-70 % de tu frecuencia cardíaca máxima. Si tienes que hacer pausas para hablar, ya estás en zona 3 o más." },
+      { "kicker": "LA TRAMPA", "titulo": "La zona gris", "texto": "Entrenar demasiado en zona 3: ni suficientemente suave para recuperar ni suficientemente intenso para mejorar. Fatiga sin beneficio." },
+      { "kicker": "EL MÉTODO", "titulo": "80 / 20", "texto": "El modelo polarizado, que estudió el fisiólogo Stephen Seiler: cerca del 80 % del tiempo en zonas bajas (Z1-Z2) y solo el 20 % en zonas altas (Z4-Z5)." },
+      { "kicker": "EN LA PRÁCTICA", "titulo": "Una semana de 5 sesiones", "texto": "4 de 5 sesiones en zona 1-2 y una sola de calidad en zona 4. Así se ve el modelo polarizado en un corredor amateur." },
+      { "kicker": "EL ERROR MÁS COMÚN", "titulo": "Rodajes suaves demasiado rápidos", "texto": "Si tu rodaje de recuperación está en zona 3, no estás recuperando. Baja el ritmo, aunque al principio te parezca ridículamente lento." },
+      { "tipo": "cierre", "titulo": "Calcula tus zonas gratis", "texto": "Guía completa y calculadora de zonas de FC en getricoach.com", "enlace": "getricoach.com/entrenamiento-zona-2" }
+    ],
+    "caption": "Zona 2: la intensidad a la que puedes mantener una conversación (60-70 % de tu FC máxima).\n\nEl error más común es hacer los rodajes suaves demasiado rápido. Si tu rodaje de recuperación está en zona 3, estás acumulando fatiga, no recuperando.\n\nLa guía completa y una calculadora de zonas gratis están en el enlace de la bio.\n\n¿Cuántos de tus rodajes son de verdad suaves?",
+    "hashtags": "#zona2 #entrenamientoporzonas #running #triatlon #corredores #entrenamiento #fcmax #rodaje #resistencia #tricoachai"
+  },
+  {
+    "id": "brick",
+    "fecha": "2026-12-09",
+    "guia": "entrenamiento-brick-triatlon",
+    "slides": [
+      { "tipo": "portada", "kicker": "GUÍA · TRIATLÓN", "titulo": "El entrenamiento brick", "sub": "Bici + carrera, sin pausa larga" },
+      { "kicker": "QUÉ ES", "titulo": "Dos disciplinas seguidas", "texto": "Casi siempre bici y carrera. Sirve para que las piernas se acostumbren a correr después de pedalear." },
+      { "kicker": "SENSACIONES NORMALES", "titulo": "Piernas de ladrillo", "texto": "Los primeros minutos corriendo tras la bici cuesta. Suele mejorar pasados 5-10 minutos. Por eso la parte de carrera es corta." },
+      { "kicker": "CUÁNDO", "titulo": "A 8-10 semanas de tu triatlón", "texto": "Antes conviene tener base: pedalear con regularidad y correr 20-30 minutos seguidos. Se mantienen hasta unas dos semanas antes de la prueba." },
+      { "kicker": "CÓMO", "titulo": "Sin vaciarte en la bici", "texto": "Zapatillas de correr listas antes de salir. Si llegas agotado al cambio, no entrenas la transición, entrenas la fatiga. Y los primeros minutos de carrera, cortos y fáciles." },
+      { "kicker": "EJEMPLO PRINCIPIANTE", "titulo": "45 min + 10 min", "texto": "45 minutos de bici suave y 10 minutos de carrera suave en zona 1-2. Solo practicas el cambio, a un ritmo en el que podrías hablar." },
+      { "tipo": "cierre", "titulo": "Cuatro sesiones brick", "texto": "De principiante a específica, explicadas paso a paso en la guía.", "enlace": "getricoach.com/entrenamiento-brick-triatlon" }
+    ],
+    "caption": "Un brick es un entrenamiento de bici y carrera seguidas para que las piernas se acostumbren al cambio. Una vez por semana o cada dos semanas suele bastar, con 10-20 minutos de carrera a ritmo cómodo.\n\nNo es un extra: sustituye una sesión de bici o de carrera, no se suma encima.\n\nLa guía con cuatro sesiones de ejemplo está en el enlace de la bio.\n\n¿Ya has hecho tu primer brick?",
+    "hashtags": "#triatlon #brick #entrenamientotriatlon #triatleta #bici #running #primertriatlon #transiciones #tricoachai"
+  },
+  {
+    "id": "transiciones",
+    "fecha": "2026-12-11",
+    "guia": "transiciones-triatlon",
+    "slides": [
+      { "tipo": "portada", "kicker": "GUÍA · TRIATLÓN", "titulo": "Transiciones T1 y T2", "sub": "Lo que más tiempo cuesta a un principiante" },
+      { "kicker": "LA CLAVE", "titulo": "Cinco partes, no tres", "texto": "Natación, T1, bici, T2 y carrera. Las dos transiciones cuentan para el tiempo oficial y se practican sin gastar forma física." },
+      { "kicker": "ANTES DE LA CARRERA", "titulo": "Reconoce la zona", "texto": "El día anterior, recórrela a pie. Cuenta las filas desde un punto fijo (un árbol, una valla) en vez de fiarte solo del número del puesto." },
+      { "kicker": "T1", "titulo": "Casco primero", "texto": "Colócalo y abróchalo antes de tocar la bici. Saca la bici corriendo a su lado y móntate después de la línea de montaje." },
+      { "kicker": "T2", "titulo": "Casco después", "texto": "Suéltalo solo cuando hayas colgado la bici. Quitártelo antes suele estar penalizado. Sal con zapatillas de cordones elásticos." },
+      { "kicker": "EL MATERIAL", "titulo": "En el orden en que lo usas", "texto": "Nada de hurgar en una bolsa: si el casco o el dorsal están perdidos, los segundos se vuelven minutos." },
+      { "tipo": "cierre", "titulo": "Practícalas en casa", "texto": "El orden exacto de T1 y T2 y los errores más comunes, en la guía.", "enlace": "getricoach.com/transiciones-triatlon" }
+    ],
+    "caption": "Las transiciones son la cuarta y la quinta parte del triatlón, y para un principiante ahorrar un minuto en cada una es más fácil que ganarlo nadando o corriendo.\n\nT1: casco abrochado antes de tocar la bici. T2: casco fuera solo después de colgarla. Y lee siempre el reglamento de tu prueba, porque las normas varían.\n\nLa guía paso a paso está en el enlace de la bio.\n\n¿Qué es lo que más se te complica en T1?",
+    "hashtags": "#triatlon #transiciones #T1 #T2 #primertriatlon #triatleta #entrenamientotriatlon #tricoachai"
+  }
+]
