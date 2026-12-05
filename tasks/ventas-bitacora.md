@@ -168,3 +168,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 ## 2026-12-05 (sábado, noche) — IndexNow en cada despliegue
 - `netlify/functions/deploy-succeeded.js`: tras cada deploy de producción envía a IndexNow solo las URLs del sitemap con `lastmod` de los últimos 7 días. Sin secretos (la clave es el fichero público). Cualquier fallo se ignora para no afectar al deploy.
 - Para que Bing/Yandex lo vean: mantener `lastmod` al día en `sitemap.xml` cuando se toque una página.
+
+## 2026-12-05 (sábado, noche) — Lote de triatlón: sprint, olímpico y 70.3
+- Tres guías nuevas (1.500-1.700 palabras cada una, FAQ con JSON-LD, tablas, enlazado interno a guías y calculadoras existentes): `plan-triatlon-sprint`, `plan-triatlon-olimpico`, `plan-triatlon-70-3`. Con formulario de captura de serie.
+- Registradas en `netlify.toml`, `sitemap.xml`, `static/llms.txt` y landing. Sin fechas de carreras concretas (no verificadas, evergreen); sin Strava.
+- Pendiente de este lote: guía de primera prueba en enero y carreras españolas con fecha oficial verificada.
