@@ -8,6 +8,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Rama `feat/instagram-autopiloto`: `scripts/instagram/carruseles.json` (3 carruseles de 7 diapositivas sacados de las guías zona 2, brick y transiciones, con fecha L 7, X 9 y V 11 de dic), `scripts/instagram/generar.py` (imágenes 1080x1350 en `static/ig-*.jpg`), función programada `instagram-publicar` (L/X/V 17:07 UTC; no publica dos veces el mismo día; `?modo=diagnostico|simular` con `x-internal-secret`) y 14 tests.
 - Plan completo en el Project: `claude/plan-autopiloto-2026-12-04.md`.
 
+- Métricas semanales: función `metricas-semana` (lunes 05:17 UTC) guarda en `metricas_semana` (migración 017, aplicada) los agregados de Search Console y GA4 de la semana anterior. `GOOGLE_SA_JSON` ahora solo lleva `client_email` y `private_key` (el límite de 4 KB de Lambda tumbó dos despliegues; se borraron 5 variables `VITE_*` sin uso). El acceso a las dos APIs no está probado: primer paso, ejecutar con `?modo=diagnostico`.
+
 **A medias**
 - La publicación real no está probada: primer paso tras el despliegue, `?modo=diagnostico` (host y cuenta) y `?modo=simular`. Si el host de la API no es el esperado, fijar `INSTAGRAM_HOST` / `INSTAGRAM_USER_ID`.
 - Resto del fin de semana del plan (columna de origen de alta, sincronización de Stripe, informe con Search Console/GA4, captura en calculadoras, activación, IndexNow, invitación visible).

@@ -572,3 +572,8 @@
 # Lunes, miércoles y viernes 17:07 UTC. Necesita INSTAGRAM_TOKEN (y CRONS_ENABLED=true).
 [functions."instagram-publicar"]
   schedule = "7 17 * * 1,3,5"
+
+# ── Métricas semanales Search Console + GA4 → Supabase (5-dic-2026) ─────────
+# Lunes 05:17 UTC (antes del informe del lunes). Necesita GOOGLE_SA_JSON y CRONS_ENABLED=true.
+[functions."metricas-semana"]
+  schedule = "17 5 * * 1"
