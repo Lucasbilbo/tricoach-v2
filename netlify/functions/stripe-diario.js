@@ -43,7 +43,7 @@ function resumir({ cobros, subs, desde, hasta, truncado = false }) {
   const porEstado = {};
   for (const s of subs) porEstado[s.status] = (porEstado[s.status] || 0) + 1;
   const vivas = subs.filter(s => ['active', 'trialing', 'past_due'].includes(s.status));
-  const conCobro = subs.filter(s => s.status === 'active');
+  const conCobro = subs.filter(s => s.status === 'active' && s.livemode !== false); // el MRR no cuenta las de modo prueba
   const enRango = t => typeof t === 'number' && t >= desde && t < hasta;
   return {
     cobros: { n: pagados.length, bruto, reembolsado, neto: bruto - reembolsado, divisa: pagados[0]?.currency || 'eur' },
@@ -52,6 +52,7 @@ function resumir({ cobros, subs, desde, hasta, truncado = false }) {
       vivas: vivas.length,
       mrr: conCobro.reduce((s, x) => s + mrrDeSuscripcion(x), 0),
       con_descuento: vivas.filter(s => s.discount).length,
+      en_modo_real: vivas.filter(s => s.livemode === true).length, // las de modo prueba (livemode=false) no son ingresos
       altas_dia: subs.filter(s => enRango(s.created)).length,
       bajas_dia: subs.filter(s => enRango(s.canceled_at)).length,
     },

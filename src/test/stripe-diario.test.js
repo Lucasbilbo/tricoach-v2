@@ -44,7 +44,7 @@ describe('resumir', () => {
       { paid: false, amount: 1499, failure_code: 'card_declined' },
     ],
     subs: [
-      { status: 'active', created: desde + 10, ...mensual() },
+      { status: 'active', created: desde + 10, livemode: true, ...mensual() },
       { status: 'canceled', canceled_at: desde + 20, created: 5, ...mensual() },
       { status: 'trialing', created: 5, ...mensual() },
     ],
@@ -54,6 +54,13 @@ describe('resumir', () => {
   })
   it('cuenta suscripciones por estado, MRR de las que cobran, altas y bajas del día', () => {
     expect(datos.suscripciones).toMatchObject({ vivas: 2, mrr: 1499, altas_dia: 1, bajas_dia: 1, por_estado: { active: 1, canceled: 1, trialing: 1 } })
+  })
+  it('separa las suscripciones en modo real de las de prueba', () => {
+    expect(datos.suscripciones.en_modo_real).toBe(1)
+  })
+  it('el MRR no cuenta las suscripciones de modo prueba', () => {
+    const d = sd.resumir({ desde: 0, hasta: 1, cobros: [], subs: [{ status: 'active', livemode: false, ...mensual() }, { status: 'active', livemode: true, ...mensual() }] })
+    expect(d.suscripciones.mrr).toBe(1499)
   })
   it('no contiene ids ni datos de cliente', () => {
     expect(JSON.stringify(datos)).not.toMatch(/cus_|sub_|ch_|@|email/i)
