@@ -583,6 +583,11 @@
 [functions."stripe-diario"]
   schedule = "37 6 * * *"
 
+# ── Vigilante de las automatizaciones (5-dic-2026) ───────────────────────────
+# Todos los días 07:43 UTC. Avisa por email (ALERT_EMAIL) si Stripe, las métricas o Instagram no han hecho su trabajo.
+[functions."vigilante"]
+  schedule = "43 7 * * *"
+
 [[redirects]]
   from = "/plan-triatlon-sprint.html"
   to = "/plan-triatlon-sprint"

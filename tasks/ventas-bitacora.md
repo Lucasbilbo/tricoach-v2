@@ -177,3 +177,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 ## 2026-12-05 (sábado, noche) — Guía de empezar en triatlón en enero
 - `empezar-triatlon-en-enero` (plan de 12 semanas para el primer sprint; evergreen, sin fechas de carreras). Registrada en redirects, sitemap, llms.txt y landing.
 - Siguen pendientes las guías de carreras españolas con fecha oficial verificada (búsqueda web en la sesión del martes).
+
+## 2026-12-05 (sábado, noche) — Vigilante y lastmod automático
+- `vigilante` (diario 07:43 UTC): email de alerta si Stripe/métricas/Instagram no han hecho su trabajo; `instagram-publicar` avisa además en el momento si falla el día de publicación.
+- `scripts/actualizar-lastmod.js` + `scripts/lastmod-hashes.json` + test: el `lastmod` del sitemap sigue a los cambios de contenido, para que IndexNow avise de las páginas realmente modificadas. Tras tocar una página: `node scripts/actualizar-lastmod.js`.
+- No verificado: el perfil de Instagram (bio, enlace con UTM) lo comprueba Lucas; primera publicación real lunes 7-dic.
