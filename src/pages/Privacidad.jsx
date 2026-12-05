@@ -3,7 +3,7 @@ export default function Privacidad() {
   return (
     <div style={{ maxWidth: 700, margin: '0 auto', padding: '40px 24px' }}>
       <h1>Política de Privacidad</h1>
-      <p><em>Última actualización: 3 de diciembre de 2026</em></p>
+      <p><em>Última actualización: 5 de diciembre de 2026</em></p>
 
       <h2>1. Responsable del tratamiento</h2>
       <p>TriCoach AI es responsable del tratamiento de tus datos personales. Contacto: coach@getricoach.com</p>
@@ -16,6 +16,7 @@ export default function Privacidad() {
         <li>Resultado de tus sesiones: si las has hecho, esfuerzo percibido, notas y los datos que confirmas al completarlas (duración, distancia y pulso medio)</li>
         <li>Datos de actividad de Strava, solo en las cuentas que ya estaban conectadas (ver apartado 4)</li>
         <li>Si te registras con el enlace de invitación de otra persona (o alguien usa el tuyo), guardamos qué cuenta invitó a cuál y la fecha, para dar el premio y aplicar los topes. Quien invita solo ve cuántas personas se han registrado, no quiénes son</li>
+        <li>De dónde vienes al registrarte: si llegas con un enlace que lleva parámetros de campaña (por ejemplo, el de nuestro Instagram) o desde otra página, guardamos solo el nombre de la campaña, el dominio de la web de origen o la página de nuestra web desde la que entraste, para saber qué contenido funciona. No guardamos nada si no te registras, y no incluye datos personales</li>
         <li>Datos de pago: los gestiona Stripe. Nosotros solo guardamos el identificador de cliente en Stripe y el plan contratado; nunca vemos ni guardamos el número de tu tarjeta</li>
       </ul>
 

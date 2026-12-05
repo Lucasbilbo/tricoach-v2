@@ -22,6 +22,7 @@ import TrialBanner from './components/TrialBanner'
 import { track } from './lib/analytics'
 import InvitarCard from './components/InvitarCard'
 import { guardarInvitacion, canjearPendiente } from './lib/invitacion'
+import { recordarOrigen } from './lib/origen'
 
 function App() {
   const [session, setSession] = useState(null)
@@ -190,6 +191,7 @@ function App() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
+    recordarOrigen({ search: window.location.search, referrer: document.referrer, host: window.location.host, invitacion: !!params.get('inv') })
     if (params.get('upgrade') === 'success') {
       setUpgradeSuccess(true)
       track('upgrade_success')

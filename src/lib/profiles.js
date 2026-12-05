@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import { planEfectivo } from './planEfectivo'
+import { origenPendiente, olvidarOrigen } from './origen'
 
 export async function getProfile(userId) {
   const { data, error } = await supabase
@@ -12,14 +13,18 @@ export async function getProfile(userId) {
   return data
 }
 
-export async function createProfile(user) {
-  const { data, error } = await supabase
-    .from('profiles')
-    .insert([{ id: user.id, email: user.email, plan: 'free' }])
-    .select()
-    .single()
+async function insertarPerfil(fila) {
+  return supabase.from('profiles').insert([fila]).select().single()
+}
 
+export async function createProfile(user) {
+  const origen = origenPendiente()
+  const base = { id: user.id, email: user.email, plan: 'free' }
+  let { data, error } = await insertarPerfil(origen ? { ...base, origen } : base)
+  // Si el origen diera problemas (columna aún sin migrar, valor rechazado), crear la cuenta sin él: nunca bloquea el alta.
+  if (error && origen) ({ data, error } = await insertarPerfil(base))
   if (error) return null
+  olvidarOrigen()
   return data
 }
 
