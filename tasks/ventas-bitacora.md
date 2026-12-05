@@ -159,3 +159,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 
 **Pendiente de decidir (se decide en la semana 2)**
 - `auto-plans` genera plan a cuentas en prueba que no han vuelto (una generación con el modelo caro por cuenta). Las 27 recuperadas salen de la prueba el 20-nov, así que el lunes 23 ya no entran; aplicar `cuentasActivas` también ahí.
+
+## 2026-12-05 (sábado, noche) — Invitar visible en "Hoy"
+- Tarjeta compacta de invitación (variante `hoy` de `InvitarCard`) en Hoy, tras el seguimiento semanal, solo cuando hay al menos una sesión completada que no sea descanso.
+- Se puede cerrar (✕) y no reaparece en 14 días (localStorage). La del perfil sigue igual.
+- Evento `invitacion_compartida` lleva `desde: 'hoy'` para medir qué sitio convierte.

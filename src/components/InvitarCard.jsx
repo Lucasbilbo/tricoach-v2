@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { pedirEnlace } from '../lib/invitacion'
+import { pedirEnlace, cerrarInvitacionHoy } from '../lib/invitacion'
 import { track } from '../lib/analytics'
 
 // Tarjeta "Invita a un compañero" del perfil. Si el enlace no se puede cargar, no se pinta nada.
-export default function InvitarCard({ userId, esProDePago }) {
+export default function InvitarCard({ userId, esProDePago, variante }) {
   const [datos, setDatos] = useState(null)
   const [copiado, setCopiado] = useState(false)
+  const [cerrada, setCerrada] = useState(false)
+  const enHoy = variante === 'hoy'
 
   useEffect(() => {
     let vivo = true
@@ -13,10 +15,10 @@ export default function InvitarCard({ userId, esProDePago }) {
     return () => { vivo = false }
   }, [userId])
 
-  if (!datos) return null
+  if (!datos || cerrada) return null
 
   async function compartir() {
-    track('invitacion_compartida')
+    track('invitacion_compartida', enHoy ? { desde: 'hoy' } : undefined)
     const texto = `Prueba TriCoach AI: con mi enlace tienes ${datos.dias} días más de Pro, sin tarjeta.`
     if (navigator.share) {
       try { await navigator.share({ text: texto, url: datos.url }) } catch { /* cancelado */ }
@@ -31,9 +33,20 @@ export default function InvitarCard({ userId, esProDePago }) {
 
   return (
     <div style={{ marginBottom: 8 }}>
-      <p style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted-foreground)', fontWeight: 600, marginBottom: 10, paddingLeft: 2 }}>
-        Invita a un compañero
-      </p>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, paddingLeft: 2 }}>
+        <p style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted-foreground)', fontWeight: 600, margin: 0 }}>
+          {enHoy ? '¿Entrenas con alguien?' : 'Invita a un compañero'}
+        </p>
+        {enHoy && (
+          <button
+            onClick={() => { cerrarInvitacionHoy(); setCerrada(true) }}
+            aria-label="Cerrar"
+            style={{ background: 'none', border: 'none', color: 'var(--muted-foreground)', fontSize: 16, cursor: 'pointer', padding: 4 }}
+          >
+            ✕
+          </button>
+        )}
+      </div>
       <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: 16 }}>
         <p style={{ fontSize: 13, color: 'var(--muted-foreground)', lineHeight: 1.5, marginBottom: 12 }}>
           {premio} Sin tarjeta. Máximo {datos.maxInvitados} personas por enlace.

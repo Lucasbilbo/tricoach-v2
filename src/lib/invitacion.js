@@ -43,3 +43,20 @@ export async function canjearPendiente(userId) {
     return null
   }
 }
+
+// Tarjeta de invitar en "Hoy": solo cuando ya hay una sesión marcada (el momento en que el producto ha funcionado)
+// y salvo que la persona la haya cerrado en los últimos 14 días. Pura salvo por `ahora` y localStorage.
+export const CLAVE_CIERRE_HOY = 'invitar_hoy_cerrado'
+export function haCompletadoSesion(plan) {
+  const sesiones = Array.isArray(plan?.sesiones) ? plan.sesiones : []
+  return sesiones.some(s => s?.completada && !['descanso', 'rest'].includes(String(s.tipo || '').toLowerCase()))
+}
+export function invitacionHoyCerrada(ahora = Date.now()) {
+  try {
+    const t = Number(localStorage.getItem(CLAVE_CIERRE_HOY))
+    return Number.isFinite(t) && t > 0 && ahora - t < 14 * 86400000
+  } catch { return false }
+}
+export function cerrarInvitacionHoy(ahora = Date.now()) {
+  try { localStorage.setItem(CLAVE_CIERRE_HOY, String(ahora)) } catch { /* sin localStorage */ }
+}
