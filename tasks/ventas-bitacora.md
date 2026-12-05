@@ -182,3 +182,7 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - `vigilante` (diario 07:43 UTC): email de alerta si Stripe/métricas/Instagram no han hecho su trabajo; `instagram-publicar` avisa además en el momento si falla el día de publicación.
 - `scripts/actualizar-lastmod.js` + `scripts/lastmod-hashes.json` + test: el `lastmod` del sitemap sigue a los cambios de contenido, para que IndexNow avise de las páginas realmente modificadas. Tras tocar una página: `node scripts/actualizar-lastmod.js`.
 - No verificado: el perfil de Instagram (bio, enlace con UTM) lo comprueba Lucas; primera publicación real lunes 7-dic.
+
+## 2026-12-05 (sábado, noche) — Perfil de Instagram listo
+- Cuenta @getricoach (profesional). Lucas puso foto (monograma TC con punto naranja), nombre "TriCoach AI | Entrenador de triatlón y running", bio y enlace `https://getricoach.com/?utm_source=instagram&utm_medium=bio` (comprobado: la landing carga con UTM y sus botones llevan a /app).
+- Siguiente verificación: primera publicación real el lunes 7-dic a las 18:07 (Madrid).
