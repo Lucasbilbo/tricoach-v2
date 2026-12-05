@@ -2,6 +2,16 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-05 (sábado) — Instagram en piloto automático
+**Hecho**
+- Cuenta de Instagram profesional creada por Lucas y app de Meta "Getricoach" (portfolio Getricoach, caso de uso Instagram, token de usuario del sistema sin caducidad en Netlify como `INSTAGRAM_TOKEN`). Acceso de solo lectura a Search Console y GA4 con cuenta de servicio (`GOOGLE_SA_JSON`) y Bing configurado; la función que los lee, pendiente.
+- Rama `feat/instagram-autopiloto`: `scripts/instagram/carruseles.json` (3 carruseles de 7 diapositivas sacados de las guías zona 2, brick y transiciones, con fecha L 7, X 9 y V 11 de dic), `scripts/instagram/generar.py` (imágenes 1080x1350 en `static/ig-*.jpg`), función programada `instagram-publicar` (L/X/V 17:07 UTC; no publica dos veces el mismo día; `?modo=diagnostico|simular` con `x-internal-secret`) y 14 tests.
+- Plan completo en el Project: `claude/plan-autopiloto-2026-12-04.md`.
+
+**A medias**
+- La publicación real no está probada: primer paso tras el despliegue, `?modo=diagnostico` (host y cuenta) y `?modo=simular`. Si el host de la API no es el esperado, fijar `INSTAGRAM_HOST` / `INSTAGRAM_USER_ID`.
+- Resto del fin de semana del plan (columna de origen de alta, sincronización de Stripe, informe con Search Console/GA4, captura en calculadoras, activación, IndexNow, invitación visible).
+
 ## 2026-12-03 (jueves) — referidos, /clubes y limpieza
 **Hecho**
 - #35 (fusionado): **referidos en producción**. Cuenta nueva que llega con `/app?inv=` y hace el onboarding: +30 días de Pro; quien invita (si no es Pro de pago) +30 por cada una de las 3 primeras; máx. 30 canjes por enlace. Tarjeta en Perfil, aviso en Login, Términos y Privacidad al día. Migración `016` aplicada (tabla y función nuevas, sin tocar datos; probada en Postgres local y en producción con transacción deshecha; 0 filas).
