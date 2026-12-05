@@ -10,6 +10,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 
 - Métricas semanales: función `metricas-semana` (lunes 05:17 UTC) guarda en `metricas_semana` (migración 017, aplicada) los agregados de Search Console y GA4 de la semana anterior. `GOOGLE_SA_JSON` ahora solo lleva `client_email` y `private_key` (el límite de 4 KB de Lambda tumbó dos despliegues; se borraron 5 variables `VITE_*` sin uso). El acceso a las dos APIs no está probado: primer paso, ejecutar con `?modo=diagnostico`.
 
+- Stripe diario: función `stripe-diario` (06:37 UTC) guarda en `metricas_stripe` (migración 018, aplicada) cobros del día, reembolsos, suscripciones por estado, MRR y altas/bajas. Solo agregados. Sin probar contra Stripe: primer paso, `?modo=diagnostico`.
+
 **A medias**
 - La publicación real no está probada: primer paso tras el despliegue, `?modo=diagnostico` (host y cuenta) y `?modo=simular`. Si el host de la API no es el esperado, fijar `INSTAGRAM_HOST` / `INSTAGRAM_USER_ID`.
 - Resto del fin de semana del plan (columna de origen de alta, sincronización de Stripe, informe con Search Console/GA4, captura en calculadoras, activación, IndexNow, invitación visible).

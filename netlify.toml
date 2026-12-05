@@ -577,3 +577,8 @@
 # Lunes 05:17 UTC (antes del informe del lunes). Necesita GOOGLE_SA_JSON y CRONS_ENABLED=true.
 [functions."metricas-semana"]
   schedule = "17 5 * * 1"
+
+# ── Agregados diarios de Stripe → Supabase (5-dic-2026) ──────────────────────
+# Todos los días 06:37 UTC. Solo lectura en Stripe. Necesita STRIPE_SECRET_KEY y CRONS_ENABLED=true.
+[functions."stripe-diario"]
+  schedule = "37 6 * * *"
