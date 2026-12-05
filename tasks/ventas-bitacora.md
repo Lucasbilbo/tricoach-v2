@@ -173,3 +173,7 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Tres guías nuevas (1.500-1.700 palabras cada una, FAQ con JSON-LD, tablas, enlazado interno a guías y calculadoras existentes): `plan-triatlon-sprint`, `plan-triatlon-olimpico`, `plan-triatlon-70-3`. Con formulario de captura de serie.
 - Registradas en `netlify.toml`, `sitemap.xml`, `static/llms.txt` y landing. Sin fechas de carreras concretas (no verificadas, evergreen); sin Strava.
 - Pendiente de este lote: guía de primera prueba en enero y carreras españolas con fecha oficial verificada.
+
+## 2026-12-05 (sábado, noche) — Guía de empezar en triatlón en enero
+- `empezar-triatlon-en-enero` (plan de 12 semanas para el primer sprint; evergreen, sin fechas de carreras). Registrada en redirects, sitemap, llms.txt y landing.
+- Siguen pendientes las guías de carreras españolas con fecha oficial verificada (búsqueda web en la sesión del martes).

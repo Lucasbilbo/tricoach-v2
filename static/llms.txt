@@ -56,3 +56,4 @@
 - [Plan de triatlón sprint](https://getricoach.com/plan-triatlon-sprint): Plan de entrenamiento para triatlón sprint: distancias, semanas necesarias, semana tipo, natación, bici, bricks, transiciones y errores del debutante.
 - [Plan de triatlón olímpico](https://getricoach.com/plan-triatlon-olimpico): Plan de entrenamiento para triatlón olímpico: base necesaria, periodización en bloques, semana tipo, nutrición y paso desde el sprint.
 - [Triatlón 70.3 (media distancia)](https://getricoach.com/plan-triatlon-70-3): Plan de entrenamiento para triatlón 70.3: base, 16 a 24 semanas, semana tipo, bici larga, bricks, nutrición y errores habituales.
+- [Empezar en triatlón en enero](https://getricoach.com/empezar-triatlon-en-enero): Cómo empezar en triatlón en enero: elegir prueba, semana tipo, reparto de 12 semanas, natación, material y constancia en invierno.
