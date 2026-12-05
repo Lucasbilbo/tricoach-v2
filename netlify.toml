@@ -615,3 +615,14 @@
   from = "/plan-triatlon-70-3"
   to = "/plan-triatlon-70-3.html"
   status = 200
+
+[[redirects]]
+  from = "/empezar-triatlon-en-enero.html"
+  to = "/empezar-triatlon-en-enero"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/empezar-triatlon-en-enero"
+  to = "/empezar-triatlon-en-enero.html"
+  status = 200
