@@ -200,3 +200,14 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Canibalización Valencia vs media maratón: la FAQ de las páginas de maratón remite a `plan-media-maraton` para quien prepara la media.
 - Valencia: la fecha ya no lleva el año (hoy es el primer domingo de diciembre de 2026); confirmar fecha 2027 en la web oficial antes de poner otra.
 **Sin resolver**: no hay acceso directo a qué 18 páginas están sin indexar (la tabla solo guarda las 12 con impresiones); el enlazado y IndexNow (lastmod actualizado en 45 páginas) son la palanca disponible. `limits.test.js` falla en main antes de este cambio (dependiente de fecha/entorno).
+
+## 2026-12-06 (domingo, noche) — Activación: del alta a la primera sesión
+**Medido (solo agregados, sin coaches ni atletas del dashboard; desde 15-jun):** ~42 altas, ~33 hacen onboarding, ~31 tienen plan, **1 ha marcado alguna sesión**. De las 20 altas con onboarding desde septiembre, solo 4 tenían plan en la primera hora (18 lo tienen algún día), y 3 llegaron a una segunda semana de plan.
+**Lectura:** la fuga está entre "onboarding hecho" y "plan visto/primera sesión marcada". La bienvenida exigía escribir "generar" y luego decía "pulsa Plan en el menú" (sin botón).
+**Hecho (PR de esta noche):**
+- Botón "Crear mi plan ahora" en la bienvenida (un toque, sin teclear).
+- Tras generar el plan, botón "Ver mi primera sesión" → pantalla Hoy.
+- En Hoy, mientras no haya ninguna sesión completada, texto que explica que marcarla son 10 segundos y para qué sirve.
+- Test `activacion-primer-plan.test.js`. Arreglado test `limits.test.js` que fallaba entre 00:00 y 02:00 Madrid (usaba fecha UTC).
+**Propuesto sin activar (requiere decisión de Lucas):** un email único "tu primera sesión te espera" a altas con plan y 0 sesiones marcadas a las 48 h (solo `cuentasActivas`, con baja). No se ha creado.
+**Medir tras el despliegue:** `scripts/embudo-semanal.sql` (plan en 1 h y marcó sesión); comparar altas desde el 7-dic.

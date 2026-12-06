@@ -66,7 +66,7 @@ function textoLimite(profile) {
   return `Has llegado a los ${LIMITE_DIARIO.free} mensajes diarios del plan Free. Con Pro tienes ${LIMITE_DIARIO.pro} al día.`
 }
 
-export default function Chat({ userId, profile, activeCycle, plan, planProximaSemana, historialPlanes, personalidad, onPersonalidadChange, onShowUpgrade, onPlanUpdate, prefillMessage }) {
+export default function Chat({ userId, profile, activeCycle, plan, planProximaSemana, historialPlanes, personalidad, onPersonalidadChange, onShowUpgrade, onPlanUpdate, onNavigate, prefillMessage }) {
   const [messages, setMessages] = useState([])
   const [enviadosHoy, setEnviadosHoy] = useState(0) // mensajes enviados en esta sesión (el perfil cargado no se refresca)
   const [welcomeOnboarding, setWelcomeOnboarding] = useState(null) // nombre del usuario si viene de onboarding
@@ -136,8 +136,8 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
         if (generated?.sesiones) {
           onPlanUpdate?.(generated)
           track('first_plan_generated')
-          const aviso = '✅ ¡Tu plan está listo! Pulsa **Plan** en el menú inferior para verlo.'
-          setMessages(prev => [...prev, { role: 'assistant', content: aviso, local: true }])
+          const aviso = '✅ ¡Tu plan está listo! Empieza por tu primera sesión: al terminarla, márcala como completada y tu coach ajustará el resto de la semana.'
+          setMessages(prev => [...prev, { role: 'assistant', content: aviso, local: true, cta: 'ver-sesion' }])
           // Guardar la conversación de bienvenida: así el coach recuerda lo que contó el atleta
           // (lesiones, semanas con poca disponibilidad) en chats posteriores. Si hizo una pregunta,
           // el flujo normal de abajo guarda su mensaje.
@@ -643,7 +643,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                 color: 'var(--foreground)',
               }}
                 dangerouslySetInnerHTML={{ __html: renderMarkdown(
-                  `¡Bienvenido/a ${welcomeOnboarding}! Ya tengo toda la info que necesito para prepararte el plan. Antes de generarlo, ¿hay algo más que deba saber? Lesiones recientes, semanas con menos disponibilidad o cualquier cosa relevante: lo tendré en cuenta en el plan. Si no, escribe **"generar"** y empezamos.`
+                  `¡Bienvenido/a ${welcomeOnboarding}! Ya tengo toda la info que necesito para prepararte el plan. Antes de generarlo, ¿hay algo más que deba saber? Lesiones recientes, semanas con menos disponibilidad o cualquier cosa relevante: lo tendré en cuenta en el plan. Si no, pulsa el botón y empezamos.`
                 )}}
               />
             </div>
@@ -673,6 +673,30 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   </button>
                 ))}
               </div>
+            </div>
+          )}
+          {welcomeOnboarding && !loading && (
+            <div style={{ margin: '0 0 16px 44px' }}>
+              <button
+                onClick={() => { setInput('generar'); setShouldAutoSend(true) }}
+                style={{
+                  background: 'var(--primary)',
+                  color: 'var(--primary-foreground)',
+                  border: 'none',
+                  borderRadius: 24,
+                  padding: '12px 24px',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 15,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: '0 0 24px rgba(255,107,53,0.3)',
+                }}
+              >
+                Crear mi plan ahora
+              </button>
+              <p style={{ fontSize: 12, color: 'var(--muted-foreground)', marginTop: 8 }}>
+                O cuéntame antes lo que quieras que tenga en cuenta.
+              </p>
             </div>
           )}
           {visibleMessages.map((msg, i) => (
@@ -733,6 +757,26 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   }}>
                     {msg.content}
                   </span>
+                )}
+                {msg.cta === 'ver-sesion' && onNavigate && (
+                  <div style={{ marginTop: 8, marginLeft: 4 }}>
+                    <button
+                      onClick={() => onNavigate('dashboard')}
+                      style={{
+                        background: 'var(--primary)',
+                        color: 'var(--primary-foreground)',
+                        border: 'none',
+                        borderRadius: 20,
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: 14,
+                        fontWeight: 700,
+                        padding: '10px 18px',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Ver mi primera sesión
+                    </button>
+                  </div>
                 )}
                 {/* Botón aplicar cambio al plan */}
                 {plan?.id
