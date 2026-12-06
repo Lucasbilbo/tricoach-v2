@@ -800,3 +800,14 @@
   from = "/material-primer-triatlon"
   to = "/material-primer-triatlon.html"
   status = 200
+
+[[redirects]]
+  from = "/entrenador-personal-plan-pdf-o-app-ia.html"
+  to = "/entrenador-personal-plan-pdf-o-app-ia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenador-personal-plan-pdf-o-app-ia"
+  to = "/entrenador-personal-plan-pdf-o-app-ia.html"
+  status = 200
