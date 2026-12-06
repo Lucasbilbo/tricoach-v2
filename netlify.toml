@@ -393,6 +393,50 @@
   status = 200
 
 [[redirects]]
+  from = "/calculadora-ritmo-media-maraton.html"
+  to = "/calculadora-ritmo-media-maraton"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-ritmo-media-maraton"
+  to = "/calculadora-ritmo-media-maraton.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-tiempo-triatlon.html"
+  to = "/calculadora-tiempo-triatlon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-tiempo-triatlon"
+  to = "/calculadora-tiempo-triatlon.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-zonas-potencia-ftp.html"
+  to = "/calculadora-zonas-potencia-ftp"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-zonas-potencia-ftp"
+  to = "/calculadora-zonas-potencia-ftp.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-tiempo-hyrox.html"
+  to = "/calculadora-tiempo-hyrox"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-tiempo-hyrox"
+  to = "/calculadora-tiempo-hyrox.html"
+  status = 200
+
+[[redirects]]
   from = "/recuperacion-entrenamiento.html"
   to = "/recuperacion-entrenamiento"
   status = 301

@@ -56,6 +56,10 @@ const GRUPOS = [
     ['calculadora-ritmo-natacion-css', 'Ritmo de natación (CSS)'],
     ['calculadora-hidratos-carrera', 'Hidratos y líquido en carrera'],
     ['calculadora-cuenta-atras-carrera', 'Cuenta atrás hasta tu carrera'],
+    ['calculadora-ritmo-media-maraton', 'Ritmo de media maratón'],
+    ['calculadora-tiempo-triatlon', 'Tiempo de triatlón'],
+    ['calculadora-zonas-potencia-ftp', 'Zonas de potencia (FTP)'],
+    ['calculadora-tiempo-hyrox', 'Tiempo de Hyrox'],
   ]],
 ];
 
