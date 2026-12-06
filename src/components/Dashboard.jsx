@@ -1,4 +1,6 @@
 import InvitarCard from './InvitarCard'
+import TestimonioCard from './TestimonioCard'
+import { testimonioCerrado } from '../lib/testimonio'
 import { haCompletadoSesion, invitacionHoyCerrada } from '../lib/invitacion'
 import { useState } from 'react'
 import { completarSesion, autoAdjustPlan } from '../lib/plans'
@@ -993,6 +995,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
             {haCompletadoSesion(plan) && !invitacionHoyCerrada() && (
               <div style={{ marginBottom: 16 }}>
                 <InvitarCard userId={userId} esProDePago={profile?.plan === 'pro'} variante="hoy" />
+              </div>
+            )}
+
+            {/* ── OPINIÓN (solo con sesiones marcadas; el servidor decide y se puede cerrar 30 días) ── */}
+            {haCompletadoSesion(plan) && !testimonioCerrado() && (
+              <div style={{ marginBottom: 16 }}>
+                <TestimonioCard userId={userId} nombreInicial={profile?.nombre} variante="hoy" />
               </div>
             )}
 

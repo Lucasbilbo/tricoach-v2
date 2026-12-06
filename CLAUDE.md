@@ -3,6 +3,11 @@
 > Última actualización: 5 noviembre 2026 (reactivación del coach)
 > Última auditoría: noviembre 2026 (doc "Auditoría TriCoach v2 — noviembre 2026" en el Project)
 
+## 💬 TESTIMONIOS REALES (6 diciembre 2026)
+- **Flujo**: `TestimonioCard` (Hoy y Perfil) pide opinión solo si el servidor cuenta ≥4 sesiones marcadas no-descanso (`lib/testimonios.js`). Function `testimonio` (`estado` / `enviar` / `retirar`, usuario del token) guarda en la tabla `testimonios` (**migración 021, pendiente de aplicar por Lucas**) con `consentimiento_at` y estado `pendiente`. Se borra con la cuenta (CASCADE) y la persona puede retirarla.
+- **Publicación**: nada sale sin aprobación manual: `scripts/testimonios.sql` (ver pendientes, `UPDATE … estado='aprobado'`). `testimonios-publicos` (GET, solo aprobados, sin ids ni emails) alimenta la sección `#opiniones` de la landing, oculta mientras no haya ninguno. Jamás escribir testimonios a mano ni inventarlos. Cierre de 30 días en localStorage `testimonio_cerrado`. GA4 `testimonio_enviado`. No envía emails.
+- **Referidos**: sin cambios de incentivo (ya son 30 días Pro para ambos, sin tocar Stripe); `InvitarCard` ofrece WhatsApp cuando no hay Web Share.
+
 ## 🤖 AUTOPILOTO (5 diciembre 2026) — plan en `tasks/plan-autopiloto-2026-12-04.md`
 - **Medición solo-agregados**: `metricas-semana` (cron lunes 05:17 UTC; Search Console + GA4 → `metricas_semana(semana, fuente, datos jsonb)`, migración 017), `stripe-diario` (cron 06:37 UTC → `metricas_stripe(dia, datos)`, migración 018; MRR solo cuenta `livemode !== false`, la fila lleva `en_modo_real`), y `profiles.origen` (migración 019; `src/lib/origen.js` guarda la primera visita en sessionStorage sin cookies y `createProfile` la escribe con fallback si la columna no existe). `lib/google-api.js` firma el JWT RS256 con crypto de Node. Env `GOOGLE_SA_JSON` = solo `client_email` + `private_key` (compacto). Nunca sacar emails ni nombres en informes.
 - **Límite de 4 KB de variables de entorno en Lambda**: si el deploy de Netlify falla por tamaño, quitar variables sin uso (`VITE_*` que no se usen) o compactar JSONs; el plan no permite limitar ámbitos.
