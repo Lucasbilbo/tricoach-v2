@@ -66,6 +66,12 @@
 [functions."secuencia-guias"]
   schedule = "7 10 * * *"
 
+# Campaña de enero (oferta anual a Free activos): APAGADA, sin schedule a propósito (ver functions/campana-enero.js).
+# Para activarla (solo con OK de Lucas, y antes aplicar migración 020): añadir
+#   [functions."campana-enero"]
+#     schedule = "17 10 * * *"
+# y crear CAMPANA_ENERO_ENABLED=true en Netlify. Solo envía del 11 al 25 de enero de 2027 (hora de Madrid).
+
 # Email único tras caducar la prueba Pro, a los 3-4 días (profiles.trial_reactivacion_enviada_at, migración 011).
 [functions."trial-reactivacion"]
   schedule = "42 9 * * *"

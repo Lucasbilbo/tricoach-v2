@@ -67,3 +67,13 @@ describe('haCompletadoSesion', () => {
     expect(invitacionHoyCerrada()).toBe(true)
   })
 })
+
+describe('InvitarCard WhatsApp', () => {
+  it('sin Web Share ofrece WhatsApp con el enlace', async () => {
+    responder({ ok: true, json: async () => datos })
+    render(<InvitarCard userId="u" />)
+    const a = await screen.findByText('Enviar por WhatsApp')
+    expect(a.getAttribute('href')).toContain('wa.me')
+    expect(decodeURIComponent(a.getAttribute('href'))).toContain(datos.url)
+  })
+})

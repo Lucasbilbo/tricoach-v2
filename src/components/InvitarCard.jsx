@@ -65,6 +65,17 @@ export default function InvitarCard({ userId, esProDePago, variante }) {
           >
             {copiado ? 'Enlace copiado' : 'Compartir enlace'}
           </button>
+          {typeof navigator !== 'undefined' && !navigator.share && (
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`Prueba TriCoach AI: con mi enlace tienes ${datos.dias} días más de Pro, sin tarjeta. ${datos.url}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('invitacion_compartida', { via: 'whatsapp', ...(enHoy ? { desde: 'hoy' } : {}) })}
+              style={{ fontSize: 13, color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}
+            >
+              Enviar por WhatsApp
+            </a>
+          )}
           <span style={{ fontSize: 12, color: 'var(--muted-foreground)' }}>
             {datos.invitados} {datos.invitados === 1 ? 'registro' : 'registros'} con tu enlace
             {!esProDePago && datos.premios > 0 ? ` · ${datos.premios * datos.dias} días ganados` : ''}

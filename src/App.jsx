@@ -21,6 +21,7 @@ import { enPrueba, diasPruebaRestantes } from './lib/planEfectivo'
 import TrialBanner from './components/TrialBanner'
 import { track } from './lib/analytics'
 import InvitarCard from './components/InvitarCard'
+import TestimonioCard from './components/TestimonioCard'
 import { guardarInvitacion, canjearPendiente } from './lib/invitacion'
 import { recordarOrigen } from './lib/origen'
 
@@ -597,6 +598,7 @@ function App() {
             )}
 
             <InvitarCard userId={session.user.id} esProDePago={profile?.plan === 'pro'} />
+            <TestimonioCard userId={session.user.id} nombreInicial={profile?.nombre} variante="perfil" />
           </div>
 
           <EditProfile
