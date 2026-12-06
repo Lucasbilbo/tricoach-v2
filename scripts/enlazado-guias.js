@@ -55,6 +55,7 @@ const GRUPOS = [
     ['como-elegir-zapatillas-running', 'Cómo elegir zapatillas'],
     ['frecuencia-cardiaca-maxima', 'Frecuencia cardíaca máxima'],
     ['objetivos-running-nuevo-ano', 'Objetivos de running para el nuevo año'],
+    ['calendario-carreras-a-b-c', 'Calendario de carreras A, B y C'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],

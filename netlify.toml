@@ -778,3 +778,14 @@
   from = "/objetivos-running-nuevo-ano"
   to = "/objetivos-running-nuevo-ano.html"
   status = 200
+
+[[redirects]]
+  from = "/calendario-carreras-a-b-c.html"
+  to = "/calendario-carreras-a-b-c"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendario-carreras-a-b-c"
+  to = "/calendario-carreras-a-b-c.html"
+  status = 200
