@@ -767,3 +767,14 @@
   from = "/tabla-ritmos-running"
   to = "/tabla-ritmos-running.html"
   status = 200
+
+[[redirects]]
+  from = "/objetivos-running-nuevo-ano.html"
+  to = "/objetivos-running-nuevo-ano"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/objetivos-running-nuevo-ano"
+  to = "/objetivos-running-nuevo-ano.html"
+  status = 200

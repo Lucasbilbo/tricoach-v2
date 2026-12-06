@@ -54,6 +54,7 @@ const GRUPOS = [
     ['entrenar-con-frio-y-lluvia', 'Entrenar con frío y lluvia'],
     ['como-elegir-zapatillas-running', 'Cómo elegir zapatillas'],
     ['frecuencia-cardiaca-maxima', 'Frecuencia cardíaca máxima'],
+    ['objetivos-running-nuevo-ano', 'Objetivos de running para el nuevo año'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],
