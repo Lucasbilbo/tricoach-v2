@@ -73,3 +73,4 @@
 - [Material para tu primer triatlón](https://getricoach.com/material-primer-triatlon): lista de material imprescindible para un primer triatlón (natación, bici, carrera), lo que puede esperar y cómo preparar la zona de transición.
 - [Entrenador personal, plan PDF o app de IA](https://getricoach.com/entrenador-personal-plan-pdf-o-app-ia): comparativa honesta entre entrenador personal, plan PDF y app con IA: qué aporta cada uno, sus límites y cómo elegir.
 - [Todas las guías y herramientas](https://getricoach.com/guias): índice de todas las guías y calculadoras gratuitas, agrupadas por tema: correr, triatlón e Hyrox, entrenar mejor y herramientas.
+- [Cuánto correr por semana](https://getricoach.com/cuanto-correr-por-semana): cómo decidir cuánto correr por semana: medir en minutos, subir el volumen poco a poco, descargar y señales para frenar.

@@ -59,6 +59,7 @@ const GRUPOS = [
     ['calendario-carreras-a-b-c', 'Calendario de carreras A, B y C'],
     ['entrenador-personal-plan-pdf-o-app-ia', 'Entrenador personal, plan PDF o app de IA'],
     ['guias', 'Todas las guías y herramientas'],
+    ['cuanto-correr-por-semana', 'Cuánto correr por semana'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],

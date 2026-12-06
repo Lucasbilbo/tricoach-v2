@@ -822,3 +822,14 @@
   from = "/guias"
   to = "/guias.html"
   status = 200
+
+[[redirects]]
+  from = "/cuanto-correr-por-semana.html"
+  to = "/cuanto-correr-por-semana"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cuanto-correr-por-semana"
+  to = "/cuanto-correr-por-semana.html"
+  status = 200
