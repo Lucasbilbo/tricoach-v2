@@ -65,3 +65,5 @@
 - [Tu primer Hyrox](https://getricoach.com/primer-hyrox): Tu primer Hyrox: formato, las 8 estaciones, plan de 10 semanas, reparto del esfuerzo y errores de debutante.
 - [Cómo no abandonar el entrenamiento en febrero](https://getricoach.com/no-abandonar-entrenamiento-febrero): Cómo mantener el hábito de entrenar tras enero: mínimo viable, sesiones fijas, medir constancia y qué hacer cuando fallas una semana.
 - [Frecuencia cardíaca máxima](https://getricoach.com/frecuencia-cardiaca-maxima): cómo estimar la FC máxima, por qué 220 menos la edad puede fallar mucho, un test de campo prudente y cómo usarla para fijar zonas.
+- [Correr con 3 días a la semana](https://getricoach.com/entrenar-3-dias-semana-correr): cómo repartir tres días de carrera a la semana (rodaje, calidad y tirada larga), semana de ejemplo, progresión y qué hacer con la fuerza.
+- [FTP en ciclismo: cómo medirlo](https://getricoach.com/ftp-ciclismo-como-medirlo): qué es el FTP, protocolo del test de 20 minutos (95 %), test de rampa, cada cuánto repetirlo y cómo pasarlo a zonas de potencia.

@@ -20,6 +20,7 @@ const GRUPOS = [
     ['estrategia-ritmo-carrera', 'Estrategia de ritmo en carrera'],
     ['taper-puesta-a-punto-carrera', 'Taper antes de la carrera'],
     ['cadencia-al-correr', 'Cadencia al correr'],
+    ['entrenar-3-dias-semana-correr', 'Correr con 3 días a la semana'],
   ]],
   ['Triatlón e Hyrox', [
     ['plan-entrenamiento-triatlon', 'Plan de entrenamiento de triatlón'],
@@ -34,6 +35,7 @@ const GRUPOS = [
     ['transiciones-triatlon', 'Transiciones T1 y T2'],
     ['plan-entrenamiento-hyrox', 'Plan de entrenamiento Hyrox'],
     ['primer-hyrox', 'Tu primer Hyrox'],
+    ['ftp-ciclismo-como-medirlo', 'FTP en ciclismo: cómo medirlo'],
   ]],
   ['Entrenar mejor', [
     ['entrenamiento-zona-2', 'Entrenamiento en zona 2'],

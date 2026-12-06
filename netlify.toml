@@ -734,3 +734,25 @@
   from = "/frecuencia-cardiaca-maxima"
   to = "/frecuencia-cardiaca-maxima.html"
   status = 200
+
+[[redirects]]
+  from = "/entrenar-3-dias-semana-correr.html"
+  to = "/entrenar-3-dias-semana-correr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenar-3-dias-semana-correr"
+  to = "/entrenar-3-dias-semana-correr.html"
+  status = 200
+
+[[redirects]]
+  from = "/ftp-ciclismo-como-medirlo.html"
+  to = "/ftp-ciclismo-como-medirlo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ftp-ciclismo-como-medirlo"
+  to = "/ftp-ciclismo-como-medirlo.html"
+  status = 200
