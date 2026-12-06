@@ -64,3 +64,4 @@
 - [Empezar a correr desde cero](https://getricoach.com/empezar-a-correr-desde-cero): Empezar a correr desde cero: plan de 8 semanas alternando caminar y correr, ritmo de conversación, material mínimo y errores comunes.
 - [Tu primer Hyrox](https://getricoach.com/primer-hyrox): Tu primer Hyrox: formato, las 8 estaciones, plan de 10 semanas, reparto del esfuerzo y errores de debutante.
 - [Cómo no abandonar el entrenamiento en febrero](https://getricoach.com/no-abandonar-entrenamiento-febrero): Cómo mantener el hábito de entrenar tras enero: mínimo viable, sesiones fijas, medir constancia y qué hacer cuando fallas una semana.
+- [Frecuencia cardíaca máxima](https://getricoach.com/frecuencia-cardiaca-maxima): cómo estimar la FC máxima, por qué 220 menos la edad puede fallar mucho, un test de campo prudente y cómo usarla para fijar zonas.

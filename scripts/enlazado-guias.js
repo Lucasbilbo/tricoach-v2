@@ -50,6 +50,7 @@ const GRUPOS = [
     ['correr-con-calor', 'Correr con calor'],
     ['entrenar-con-frio-y-lluvia', 'Entrenar con frío y lluvia'],
     ['como-elegir-zapatillas-running', 'Cómo elegir zapatillas'],
+    ['frecuencia-cardiaca-maxima', 'Frecuencia cardíaca máxima'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],

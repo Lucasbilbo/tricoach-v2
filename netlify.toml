@@ -723,3 +723,14 @@
   from = "/no-abandonar-entrenamiento-febrero"
   to = "/no-abandonar-entrenamiento-febrero.html"
   status = 200
+
+[[redirects]]
+  from = "/frecuencia-cardiaca-maxima.html"
+  to = "/frecuencia-cardiaca-maxima"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/frecuencia-cardiaca-maxima"
+  to = "/frecuencia-cardiaca-maxima.html"
+  status = 200
