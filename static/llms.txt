@@ -70,3 +70,4 @@
 - [Tabla de ritmos de running](https://getricoach.com/tabla-ritmos-running): tabla con ritmo por km, velocidad en km/h y tiempo final en 5K, 10K, media maratón y maratón, de 3:30 a 7:30 min/km.
 - [Objetivos de running para el nuevo año](https://getricoach.com/objetivos-running-nuevo-ano): cómo fijar objetivos de running realistas: carrera con fecha, tres niveles de meta, objetivos de proceso y revisiones periódicas.
 - [Calendario de carreras A, B y C](https://getricoach.com/calendario-carreras-a-b-c): cómo repartir tu temporada con carreras A (objetivo), B (importantes) y C (de entrenamiento), separación entre ellas y recuperación.
+- [Material para tu primer triatlón](https://getricoach.com/material-primer-triatlon): lista de material imprescindible para un primer triatlón (natación, bici, carrera), lo que puede esperar y cómo preparar la zona de transición.

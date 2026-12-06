@@ -789,3 +789,14 @@
   from = "/calendario-carreras-a-b-c"
   to = "/calendario-carreras-a-b-c.html"
   status = 200
+
+[[redirects]]
+  from = "/material-primer-triatlon.html"
+  to = "/material-primer-triatlon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/material-primer-triatlon"
+  to = "/material-primer-triatlon.html"
+  status = 200
