@@ -723,3 +723,113 @@
   from = "/no-abandonar-entrenamiento-febrero"
   to = "/no-abandonar-entrenamiento-febrero.html"
   status = 200
+
+[[redirects]]
+  from = "/frecuencia-cardiaca-maxima.html"
+  to = "/frecuencia-cardiaca-maxima"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/frecuencia-cardiaca-maxima"
+  to = "/frecuencia-cardiaca-maxima.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrenar-3-dias-semana-correr.html"
+  to = "/entrenar-3-dias-semana-correr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenar-3-dias-semana-correr"
+  to = "/entrenar-3-dias-semana-correr.html"
+  status = 200
+
+[[redirects]]
+  from = "/ftp-ciclismo-como-medirlo.html"
+  to = "/ftp-ciclismo-como-medirlo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ftp-ciclismo-como-medirlo"
+  to = "/ftp-ciclismo-como-medirlo.html"
+  status = 200
+
+[[redirects]]
+  from = "/tabla-ritmos-running.html"
+  to = "/tabla-ritmos-running"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tabla-ritmos-running"
+  to = "/tabla-ritmos-running.html"
+  status = 200
+
+[[redirects]]
+  from = "/objetivos-running-nuevo-ano.html"
+  to = "/objetivos-running-nuevo-ano"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/objetivos-running-nuevo-ano"
+  to = "/objetivos-running-nuevo-ano.html"
+  status = 200
+
+[[redirects]]
+  from = "/calendario-carreras-a-b-c.html"
+  to = "/calendario-carreras-a-b-c"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendario-carreras-a-b-c"
+  to = "/calendario-carreras-a-b-c.html"
+  status = 200
+
+[[redirects]]
+  from = "/material-primer-triatlon.html"
+  to = "/material-primer-triatlon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/material-primer-triatlon"
+  to = "/material-primer-triatlon.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrenador-personal-plan-pdf-o-app-ia.html"
+  to = "/entrenador-personal-plan-pdf-o-app-ia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenador-personal-plan-pdf-o-app-ia"
+  to = "/entrenador-personal-plan-pdf-o-app-ia.html"
+  status = 200
+
+[[redirects]]
+  from = "/guias.html"
+  to = "/guias"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guias"
+  to = "/guias.html"
+  status = 200
+
+[[redirects]]
+  from = "/cuanto-correr-por-semana.html"
+  to = "/cuanto-correr-por-semana"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cuanto-correr-por-semana"
+  to = "/cuanto-correr-por-semana.html"
+  status = 200

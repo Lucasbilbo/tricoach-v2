@@ -20,6 +20,8 @@ const GRUPOS = [
     ['estrategia-ritmo-carrera', 'Estrategia de ritmo en carrera'],
     ['taper-puesta-a-punto-carrera', 'Taper antes de la carrera'],
     ['cadencia-al-correr', 'Cadencia al correr'],
+    ['entrenar-3-dias-semana-correr', 'Correr con 3 días a la semana'],
+    ['tabla-ritmos-running', 'Tabla de ritmos de running'],
   ]],
   ['Triatlón e Hyrox', [
     ['plan-entrenamiento-triatlon', 'Plan de entrenamiento de triatlón'],
@@ -34,6 +36,8 @@ const GRUPOS = [
     ['transiciones-triatlon', 'Transiciones T1 y T2'],
     ['plan-entrenamiento-hyrox', 'Plan de entrenamiento Hyrox'],
     ['primer-hyrox', 'Tu primer Hyrox'],
+    ['ftp-ciclismo-como-medirlo', 'FTP en ciclismo: cómo medirlo'],
+    ['material-primer-triatlon', 'Material para tu primer triatlón'],
   ]],
   ['Entrenar mejor', [
     ['entrenamiento-zona-2', 'Entrenamiento en zona 2'],
@@ -50,6 +54,12 @@ const GRUPOS = [
     ['correr-con-calor', 'Correr con calor'],
     ['entrenar-con-frio-y-lluvia', 'Entrenar con frío y lluvia'],
     ['como-elegir-zapatillas-running', 'Cómo elegir zapatillas'],
+    ['frecuencia-cardiaca-maxima', 'Frecuencia cardíaca máxima'],
+    ['objetivos-running-nuevo-ano', 'Objetivos de running para el nuevo año'],
+    ['calendario-carreras-a-b-c', 'Calendario de carreras A, B y C'],
+    ['entrenador-personal-plan-pdf-o-app-ia', 'Entrenador personal, plan PDF o app de IA'],
+    ['guias', 'Todas las guías y herramientas'],
+    ['cuanto-correr-por-semana', 'Cuánto correr por semana'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],
