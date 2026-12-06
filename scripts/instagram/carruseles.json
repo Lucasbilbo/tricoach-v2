@@ -458,5 +458,327 @@
     ],
     "caption": "Enero es buen momento para preparar un primer triatlón sprint: tres sesiones por semana, una de cada disciplina, natación primero si no nadas crol, y bricks y transiciones al final.\n\nElige siempre la prueba mirando la web oficial de la organización.\n\nLa guía con las 12 semanas está en el enlace de la bio.\n\n¿Qué disciplina te da más respeto?",
     "hashtags": "#triatlon #primertriatlon #triatleta #empezartriatlon #entrenamientotriatlon #natacion #tricoachai"
+  },
+  {
+    "id": "objetivos-ano",
+    "fecha": "2027-01-01",
+    "guia": "objetivos-running-nuevo-ano",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · RUNNING",
+        "titulo": "Objetivos de running para 2027",
+        "sub": "Cómo fijarlos para cumplirlos"
+      },
+      {
+        "kicker": "PRIMERO",
+        "titulo": "Elige una carrera con fecha",
+        "texto": "«Correr más» es una intención. Una carrera concreta te dice cuántas semanas tienes. Confirma la fecha en la web oficial."
+      },
+      {
+        "kicker": "TRES NIVELES",
+        "titulo": "Mínimo, objetivo y sueño",
+        "texto": "Si el año se complica, el mínimo te sostiene. Si todo va bien, apuntas al objetivo."
+      },
+      {
+        "kicker": "PROCESO",
+        "titulo": "Fija hábitos, no solo tiempos",
+        "texto": "Salir tres días por semana durante ocho semanas depende de ti. El calor o un resfriado, no."
+      },
+      {
+        "kicker": "REVISIÓN",
+        "titulo": "Mira tu plan cada cuatro semanas",
+        "texto": "¿Hiciste la mayoría de sesiones y te encuentras bien? Sigue. Si no, simplifica en vez de endurecer."
+      },
+      {
+        "kicker": "DESDE CERO",
+        "titulo": "Empieza por 30 minutos seguidos",
+        "texto": "Si partes de cero, tu primera meta es correr media hora o un 5K. Los tiempos, después."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Fija tu objetivo del año",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/objetivos-running-nuevo-ano"
+      }
+    ],
+    "caption": "Empezar el año con una carrera con fecha, tres niveles de meta (mínimo, objetivo y sueño) y hábitos semanales medibles funciona mejor que prometerte correr más.\n\nConfirma siempre la fecha de la prueba en la web oficial de la organización.\n\nLa guía completa está en el enlace de la bio.\n\n¿Cuál es tu carrera de este año?",
+    "hashtags": "#running #objetivos2027 #propositosdeañonuevo #correr #entrenamiento #5k #10k #mediamaraton #corredores #tricoachai"
+  },
+  {
+    "id": "fc-maxima",
+    "fecha": "2027-01-04",
+    "guia": "frecuencia-cardiaca-maxima",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · ENTRENAMIENTO",
+        "titulo": "Tu frecuencia cardíaca máxima",
+        "sub": "Por qué 220 menos la edad puede fallar"
+      },
+      {
+        "kicker": "LA REGLA",
+        "titulo": "220 menos la edad",
+        "texto": "Es cómoda, pero puede errar por muchas pulsaciones en una persona concreta. Es un punto de partida."
+      },
+      {
+        "kicker": "OTRA FÓRMULA",
+        "titulo": "Tanaka: 208 − 0,7 × edad",
+        "texto": "A los 40 da 180, igual que la regla clásica. A los 55, unas 170 frente a 165."
+      },
+      {
+        "kicker": "LO FIABLE",
+        "titulo": "Tu máximo medido",
+        "texto": "El pulso más alto en esfuerzos duros reales, con un buen sensor y repetido en otra sesión."
+      },
+      {
+        "kicker": "CUIDADO",
+        "titulo": "Un esfuerzo máximo no es un juego",
+        "texto": "Exige estar sano. Con dudas o más de 35 años, consulta antes con un médico."
+      },
+      {
+        "kicker": "EL PULSO ENGAÑA",
+        "titulo": "Calor, sueño, cafeína, sensor",
+        "texto": "Cruza el pulso con la escala RPE: si vas a tope aunque el pulso diga suave, manda la sensación."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Calcula tus zonas gratis",
+        "texto": "Guía y calculadora en getricoach.com",
+        "enlace": "getricoach.com/frecuencia-cardiaca-maxima"
+      }
+    ],
+    "caption": "La frecuencia cardíaca máxima es personal y ninguna fórmula la acierta en todos. 220 menos la edad y la de Tanaka sirven como punto de partida; lo más fiable es el máximo que registras en esfuerzos duros reales.\n\nSi tienes dudas de salud, consulta con un médico antes de hacer un esfuerzo máximo.\n\nLa guía y la calculadora de zonas están en el enlace de la bio.\n\n¿Entrenas por pulso o por sensaciones?",
+    "hashtags": "#frecuenciacardiaca #fcmax #zonasdepulso #running #triatlon #entrenamiento #corredores #ciclismo #tricoachai"
+  },
+  {
+    "id": "tres-dias",
+    "fecha": "2027-01-06",
+    "guia": "entrenar-3-dias-semana-correr",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · RUNNING",
+        "titulo": "Correr solo 3 días a la semana",
+        "sub": "Sí, da para una media maratón"
+      },
+      {
+        "kicker": "EL REPARTO",
+        "titulo": "Rodaje, calidad y tirada larga",
+        "texto": "Cada sesión tiene una misión distinta: base, ritmo y resistencia."
+      },
+      {
+        "kicker": "LA CALIDAD",
+        "titulo": "Una sola por semana",
+        "texto": "Series o cambios de ritmo, no más. El resto de la semana, suave."
+      },
+      {
+        "kicker": "LA TIRADA",
+        "titulo": "Sube poco a poco",
+        "texto": "Unos minutos por semana, y cada tres o cuatro semanas, una de descarga."
+      },
+      {
+        "kicker": "EL ORDEN",
+        "titulo": "Un día libre entre sesiones duras",
+        "texto": "Evita la calidad justo antes de la tirada larga."
+      },
+      {
+        "kicker": "LOS HUECOS",
+        "titulo": "Fuerza en los días libres",
+        "texto": "Dos sesiones cortas a la semana reducen el riesgo de lesión."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tu semana de 3 días",
+        "texto": "Plan y guía en getricoach.com",
+        "enlace": "getricoach.com/entrenar-3-dias-semana-correr"
+      }
+    ],
+    "caption": "Tres días de carrera a la semana bastan para preparar un 5K, un 10K o una media maratón si repartes bien: un rodaje suave, una sesión de calidad y una tirada larga.\n\nLo que decide es la constancia y la progresión gradual, no el número de días.\n\nLa guía con la semana tipo está en el enlace de la bio.\n\n¿Cuántos días puedes salir tú?",
+    "hashtags": "#running #entrenamiento #correrconpocotiempo #correr #10k #mediamaraton #corredores #rodaje #tricoachai"
+  },
+  {
+    "id": "ritmos",
+    "fecha": "2027-01-08",
+    "guia": "tabla-ritmos-running",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "HERRAMIENTA · RUNNING",
+        "titulo": "A qué ritmo salir",
+        "sub": "Tabla de 3:30 a 7:30 min/km"
+      },
+      {
+        "kicker": "LA CUENTA",
+        "titulo": "Ritmo × distancia",
+        "texto": "A 5:00 min/km, un 10K son 50:00. La media maratón son 21,0975 km y el maratón, 42,195."
+      },
+      {
+        "kicker": "EJEMPLO",
+        "titulo": "5:00 min/km",
+        "texto": "12 km/h. 5K en 25:00, 10K en 50:00, media en 1:45:29 y maratón en 3:30:59."
+      },
+      {
+        "kicker": "OJO",
+        "titulo": "Es un ritmo medio",
+        "texto": "Cuestas, viento y calor cambian los parciales. Es una referencia matemática."
+      },
+      {
+        "kicker": "NO CONFUNDAS",
+        "titulo": "Ritmo de carrera ≠ de rodaje",
+        "texto": "Tus rodajes suaves van más lentos que tu ritmo objetivo."
+      },
+      {
+        "kicker": "PARTE DE DATOS",
+        "titulo": "Un resultado reciente",
+        "texto": "El predictor de tiempos estima otras distancias desde una marca real."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tu tabla completa",
+        "texto": "Tabla y calculadoras en getricoach.com",
+        "enlace": "getricoach.com/tabla-ritmos-running"
+      }
+    ],
+    "caption": "Si corres a ritmo constante, el tiempo final es el ritmo por kilómetro por la distancia. A 5:00 min/km: 25:00 en 5K, 50:00 en 10K, 1:45:29 en media maratón y 3:30:59 en maratón.\n\nEs una referencia: el desnivel, el calor y la gestión del esfuerzo cambian los parciales.\n\nLa tabla completa y las calculadoras gratis están en el enlace de la bio.\n\n¿A qué ritmo sueñas con correr?",
+    "hashtags": "#running #ritmo #tabladeritmos #5k #10k #mediamaraton #maraton #corredores #calculadora #tricoachai"
+  },
+  {
+    "id": "ftp",
+    "fecha": "2027-01-11",
+    "guia": "ftp-ciclismo-como-medirlo",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · CICLISMO",
+        "titulo": "Qué es el FTP",
+        "sub": "Y cómo medirlo con 20 minutos"
+      },
+      {
+        "kicker": "QUÉ ES",
+        "titulo": "La potencia que sostienes ~1 hora",
+        "texto": "Se mide en vatios y sirve para calcular tus zonas de entrenamiento."
+      },
+      {
+        "kicker": "EL TEST",
+        "titulo": "20 minutos a tope sostenible",
+        "texto": "Tras un buen calentamiento y un esfuerzo previo de 5 minutos. Reparte el esfuerzo."
+      },
+      {
+        "kicker": "EL CÁLCULO",
+        "titulo": "Potencia media × 0,95",
+        "texto": "Con 200 W de media, tu FTP estimado es 190 W."
+      },
+      {
+        "kicker": "ALTERNATIVA",
+        "titulo": "El test de rampa",
+        "texto": "Más corto. Usa siempre el mismo método para comparar tu evolución."
+      },
+      {
+        "kicker": "CADA CUÁNTO",
+        "titulo": "Cada cuatro a ocho semanas",
+        "texto": "Y siempre tras una pausa larga o al empezar un bloque."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tus zonas de potencia",
+        "texto": "Calculadora gratis en getricoach.com",
+        "enlace": "getricoach.com/ftp-ciclismo-como-medirlo"
+      }
+    ],
+    "caption": "El FTP es la potencia que podrías sostener aproximadamente una hora. La forma más popular de estimarlo es un test de 20 minutos: tu FTP es el 95 % de la potencia media.\n\nNecesitas un medidor de potencia o un rodillo que la mida.\n\nLa guía y la calculadora de zonas están en el enlace de la bio.\n\n¿Entrenas con potencia?",
+    "hashtags": "#ftp #ciclismo #potencia #entrenamientociclista #triatlon #bici #rodillo #zonasdepotencia #tricoachai"
+  },
+  {
+    "id": "abc",
+    "fecha": "2027-01-13",
+    "guia": "calendario-carreras-a-b-c",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · TEMPORADA",
+        "titulo": "Carreras A, B y C",
+        "sub": "No todas las carreras valen lo mismo"
+      },
+      {
+        "kicker": "LA A",
+        "titulo": "Tu objetivo de la temporada",
+        "texto": "Ciclo completo de preparación y puesta a punto. Una o dos al año."
+      },
+      {
+        "kicker": "LA B",
+        "titulo": "Importante, pero no la prioridad",
+        "texto": "La corres con ganas, sin sacrificar el plan hacia la A."
+      },
+      {
+        "kicker": "LA C",
+        "titulo": "Entrenamiento con dorsal",
+        "texto": "Para practicar ritmo, nutrición y material sin presión de tiempo."
+      },
+      {
+        "kicker": "SEPARARLAS",
+        "titulo": "Respeta la recuperación",
+        "texto": "Tras una carrera larga, semanas de vuelta gradual, no días."
+      },
+      {
+        "kicker": "SI ALGO FALLA",
+        "titulo": "Una A puede pasar a B",
+        "texto": "Cambiar la prioridad tras una lesión no es fracasar: es planificar."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Planifica tu temporada",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/calendario-carreras-a-b-c"
+      }
+    ],
+    "caption": "Clasificar tus carreras en A, B y C te ayuda a decidir cuándo apretar, cuándo bajar el ritmo y cuándo descansar. No puedes estar al máximo en todas.\n\nConfirma las fechas siempre en la web oficial de cada prueba.\n\nLa guía está en el enlace de la bio.\n\n¿Cuál es tu carrera A de este año?",
+    "hashtags": "#running #triatlon #calendario #carreras #planificacion #temporada #entrenamiento #corredores #tricoachai"
+  },
+  {
+    "id": "material-tri",
+    "fecha": "2027-01-15",
+    "guia": "material-primer-triatlon",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · TRIATLÓN",
+        "titulo": "Material para tu primer triatlón",
+        "sub": "Lo imprescindible y lo que puede esperar"
+      },
+      {
+        "kicker": "NATACIÓN",
+        "titulo": "Bañador y gafas probados",
+        "texto": "El gorro suele darlo la organización. El neopreno, según el reglamento de la prueba."
+      },
+      {
+        "kicker": "BICI",
+        "titulo": "Una bici revisada y casco",
+        "texto": "Cualquier bici permitida por la prueba sirve para empezar. El casco, homologado."
+      },
+      {
+        "kicker": "CARRERA",
+        "titulo": "Zapatillas que ya conoces",
+        "texto": "Nada nuevo el día de la prueba. Cinturón de dorsal para no pinchar la ropa."
+      },
+      {
+        "kicker": "PUEDE ESPERAR",
+        "titulo": "Trimono, ruedas, aerodinámica",
+        "texto": "Son mejoras, no requisitos. Prueba primero una carrera."
+      },
+      {
+        "kicker": "LO PRIMERO",
+        "titulo": "Lee el reglamento",
+        "texto": "Cada organización decide qué es obligatorio, qué se permite y qué no."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tu primer triatlón",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/material-primer-triatlon"
+      }
+    ],
+    "caption": "Para un primer triatlón no hace falta gastar mucho: algo con lo que nadar, una bici en buen estado con casco y zapatillas para correr. Lo demás puede esperar.\n\nLee siempre el reglamento de tu prueba: la organización indica qué es obligatorio.\n\nLa guía está en el enlace de la bio.\n\n¿Cuál es tu primera prueba?",
+    "hashtags": "#triatlon #primertriatlon #material #principiantes #natacion #ciclismo #running #tricoachai"
   }
 ]
