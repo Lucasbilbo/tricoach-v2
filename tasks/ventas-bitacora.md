@@ -236,3 +236,17 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 
 ## 2026-12-06 (domingo, noche) — Email único "tu primera sesión te espera"
 - Aprobado por Lucas. `netlify/functions/primera-sesion.js` (cron diario 08:47 UTC): altas de hace 48-72 h (no choca con `trial-dia3`, que va desde las 72 h), con plan y sin ninguna sesión marcada, sin baja, `cuentasActivas`, baja en un clic. Registro anti-repetición en `campanas_email` (tabla de la migración 020, ya existente: sin migración ni variables nuevas). Sin oferta de Pro. Recuento sin enviar: POST con `x-internal-secret` y `?modo=recuento`.
+
+
+## 2026-12-07 (lunes, madrugada) — Noche de ventas: 20 tareas en una rama
+Rama `noche-ventas-2026-12-07`, un PR, un commit por tarea (backlog en `tasks/backlog-noche-2026-12-07.md`).
+- **Guías nuevas (9)**, todas con FAQ + JSON-LD, formulario de captura, enlazado de pie y sin fechas de carreras ni Strava: `frecuencia-cardiaca-maxima`, `entrenar-3-dias-semana-correr`, `ftp-ciclismo-como-medirlo`, `tabla-ritmos-running` (tabla calculada, no copiada), `objetivos-running-nuevo-ano`, `calendario-carreras-a-b-c`, `material-primer-triatlon`, `cuanto-correr-por-semana` y la comparativa honesta `entrenador-personal-plan-pdf-o-app-ia` (precios solo los propios: Free, 14,99 €/mes, 119 €/año; sin cifras de otros).
+- **Índice `/guias`** (`guias.html`): todas las guías y herramientas agrupadas, enlazada desde el pie de todas las páginas y la landing.
+- **Enlaces cruzados**: bloque «Para seguir» en 20 guías/calculadoras afines (calculadoras ↔ guías de distancia, FTP ↔ bici, objetivos ↔ febrero, etc.).
+- **CTA a /app** (`utm_source=calculadora&utm_medium=resultado`, evento GA4 `calculadora_cta_app`) bajo el resultado de 10 de las 11 calculadoras (`calculadora-ritmo-maraton` tiene otra estructura y ya tenía CTA general).
+- **Schema**: `WebApplication` gratuita (sin valoraciones) en las 11 calculadoras. Landing, `/precios` y `/clubes` ya tenían schema.
+- **/clubes**: sección con material gratuito para compartir con el club (sin email en frío).
+- **Instagram**: 7 carruseles nuevos (1, 4, 6, 8, 11, 13 y 15 de enero) con imágenes y 7 Reels (publicación el día siguiente). Cola cubierta hasta el 15-ene; el vigilante avisará cuando queden <4 días. `generar.py` y `generar-reels.py` aceptan ids para no reescribir los existentes.
+- **Test** `enlaces-internos.test.js`: ningún enlace interno de las páginas apunta a algo que no existe.
+- No se tocó nada de precios, Stripe, env, token de Meta ni emails; no se crearon tareas programadas; sin migraciones nuevas.
+- **Pendiente tras fusionar**: comprobar en Search Console la indexación de las 10 páginas nuevas (IndexNow avisa solo); la cola de Instagram sigue necesitando carruseles desde el 18-ene.
