@@ -126,4 +126,4 @@ function buildRecordatorioSesionHtml(nombre, sesion) {
   });
 }
 
-module.exports = { APP_URL, buildBienvenidaProHtml, buildFinPruebaHtml, buildDia3PruebaHtml, buildReactivacionPruebaHtml, buildRecordatorioSesionHtml, asuntoRecordatorioSesion, descripcionSesion };
+module.exports = { layout, esc, PIE_BAJA, APP_URL, buildBienvenidaProHtml, buildFinPruebaHtml, buildDia3PruebaHtml, buildReactivacionPruebaHtml, buildRecordatorioSesionHtml, asuntoRecordatorioSesion, descripcionSesion };
