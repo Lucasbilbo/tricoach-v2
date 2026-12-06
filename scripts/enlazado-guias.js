@@ -7,6 +7,7 @@ const RAIZ = path.join(__dirname, '..');
 
 const GRUPOS = [
   ['Correr: planes y carreras', [
+    ['empezar-a-correr-desde-cero', 'Empezar a correr desde cero'],
     ['plan-entrenamiento-5k', 'Plan de entrenamiento 5K'],
     ['plan-entrenamiento-10k', 'Plan de entrenamiento 10K'],
     ['plan-media-maraton', 'Plan de entrenamiento media maratón'],
@@ -32,6 +33,7 @@ const GRUPOS = [
     ['entrenamiento-brick-triatlon', 'Entrenamiento brick'],
     ['transiciones-triatlon', 'Transiciones T1 y T2'],
     ['plan-entrenamiento-hyrox', 'Plan de entrenamiento Hyrox'],
+    ['primer-hyrox', 'Tu primer Hyrox'],
   ]],
   ['Entrenar mejor', [
     ['entrenamiento-zona-2', 'Entrenamiento en zona 2'],
@@ -42,6 +44,7 @@ const GRUPOS = [
     ['dormir-y-rendimiento-deportivo', 'Dormir y rendimiento'],
     ['prevenir-lesiones-corredor', 'Prevenir lesiones al correr'],
     ['volver-a-entrenar-tras-parar', 'Volver a entrenar tras un parón'],
+    ['no-abandonar-entrenamiento-febrero', 'Cómo no abandonar en febrero'],
     ['calentamiento-antes-de-correr', 'Calentamiento antes de correr'],
     ['nutricion-carrera-larga', 'Nutrición en carreras largas'],
     ['correr-con-calor', 'Correr con calor'],
