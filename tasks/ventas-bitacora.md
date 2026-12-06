@@ -202,6 +202,7 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 **Sin resolver**: no hay acceso directo a qué 18 páginas están sin indexar (la tabla solo guarda las 12 con impresiones); el enlazado y IndexNow (lastmod actualizado en 45 páginas) son la palanca disponible. `limits.test.js` falla en main antes de este cambio (dependiente de fecha/entorno).
 
 
+
 ## 2026-12-06 (domingo, noche) — Activación: del alta a la primera sesión
 **Medido (solo agregados, sin coaches ni atletas del dashboard; desde 15-jun):** ~42 altas, ~33 hacen onboarding, ~31 tienen plan, **1 ha marcado alguna sesión**. De las 20 altas con onboarding desde septiembre, solo 4 tenían plan en la primera hora (18 lo tienen algún día), y 3 llegaron a una segunda semana de plan.
 **Lectura:** la fuga está entre "onboarding hecho" y "plan visto/primera sesión marcada". La bienvenida exigía escribir "generar" y luego decía "pulsa Plan en el menú" (sin botón).
@@ -218,4 +219,5 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Mismo diseño y captura de email que las existentes (`#sub-box` → `suscribir-plan`), evento GA4 `herramienta_usada`. Registradas en `netlify.toml`, `sitemap.xml`, `static/llms.txt`, landing y hashes de lastmod. Sin Strava, sin fechas de carreras, sin cifras inventadas (solo distancias estándar y fórmulas conocidas).
 - Comprobadas en navegador con Playwright (cálculos y sin errores de consola). `npm test`: 553 de 554; falla `limits.test.js` (también falla en `main` sin estos cambios, no relacionado). Build en verde.
 - Pendiente: enlazar las calculadoras desde guías afines (plan-media-maraton, planes de triatlón, bici-para-triatlon, plan-entrenamiento-hyrox) cuando terminen los otros hilos que las tocan, para no chocar.
+
 
