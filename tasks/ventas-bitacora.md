@@ -233,3 +233,6 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Pendiente: enlazar las calculadoras desde guías afines (plan-media-maraton, planes de triatlón, bici-para-triatlon, plan-entrenamiento-hyrox) cuando terminen los otros hilos que las tocan, para no chocar.
 
 
+
+## 2026-12-06 (domingo, noche) — Email único "tu primera sesión te espera"
+- Aprobado por Lucas. `netlify/functions/primera-sesion.js` (cron diario 08:47 UTC): altas de hace 48-72 h (no choca con `trial-dia3`, que va desde las 72 h), con plan y sin ninguna sesión marcada, sin baja, `cuentasActivas`, baja en un clic. Registro anti-repetición en `campanas_email` (tabla de la migración 020, ya existente: sin migración ni variables nuevas). Sin oferta de Pro. Recuento sin enviar: POST con `x-internal-secret` y `?modo=recuento`.
