@@ -686,3 +686,36 @@
   from = "/empezar-triatlon-en-enero"
   to = "/empezar-triatlon-en-enero.html"
   status = 200
+
+[[redirects]]
+  from = "/empezar-a-correr-desde-cero.html"
+  to = "/empezar-a-correr-desde-cero"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/empezar-a-correr-desde-cero"
+  to = "/empezar-a-correr-desde-cero.html"
+  status = 200
+
+[[redirects]]
+  from = "/primer-hyrox.html"
+  to = "/primer-hyrox"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/primer-hyrox"
+  to = "/primer-hyrox.html"
+  status = 200
+
+[[redirects]]
+  from = "/no-abandonar-entrenamiento-febrero.html"
+  to = "/no-abandonar-entrenamiento-febrero"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/no-abandonar-entrenamiento-febrero"
+  to = "/no-abandonar-entrenamiento-febrero.html"
+  status = 200

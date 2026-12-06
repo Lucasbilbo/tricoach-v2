@@ -2,6 +2,13 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-06 (domingo, noche) — Pico de enero adelantado
+- 3 guías nuevas: `empezar-a-correr-desde-cero` (plan camina-corre de 8 semanas), `primer-hyrox` (formato, 8 estaciones, 10 semanas) y `no-abandonar-entrenamiento-febrero` (hábito). Añadidas a `GRUPOS` de `enlazado-guias.js`, redirects, sitemap, llms.txt y landing.
+- Fecha verificada en la web oficial: Maratón Madrid 25-abr-2027 (guía `maraton-madrid` y `tasks/carreras-espana.md`). Valencia ya se corrió el 6-dic; la Mitja de Barcelona no se pudo verificar en web oficial: sin fecha.
+- 7 carruseles nuevos con su Reel: lunes/miércoles/viernes 14, 16, 18, 21, 23, 28 y 30 dic (el 25 se salta). Reels el día siguiente.
+- **Para la ejecución del martes 8-dic**: NO repetir estos temas (correr desde cero, primer Hyrox, hábito, calentamiento, RPE, descarga, triatlón en enero como carrusel). Falta cola de carruseles desde el 1-ene.
+- Test `limits.test.js` falla también en main (preexistente).
+
 ## 2026-12-05 (sábado) — Instagram en piloto automático
 **Hecho**
 - Cuenta de Instagram profesional creada por Lucas y app de Meta "Getricoach" (portfolio Getricoach, caso de uso Instagram, token de usuario del sistema sin caducidad en Netlify como `INSTAGRAM_TOKEN`). Acceso de solo lectura a Search Console y GA4 con cuenta de servicio (`GOOGLE_SA_JSON`) y Bing configurado; la función que los lee, pendiente.
