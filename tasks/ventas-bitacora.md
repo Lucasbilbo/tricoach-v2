@@ -200,3 +200,20 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Canibalización Valencia vs media maratón: la FAQ de las páginas de maratón remite a `plan-media-maraton` para quien prepara la media.
 - Valencia: la fecha ya no lleva el año (hoy es el primer domingo de diciembre de 2026); confirmar fecha 2027 en la web oficial antes de poner otra.
 **Sin resolver**: no hay acceso directo a qué 18 páginas están sin indexar (la tabla solo guarda las 12 con impresiones); el enlazado y IndexNow (lastmod actualizado en 45 páginas) son la palanca disponible. `limits.test.js` falla en main antes de este cambio (dependiente de fecha/entorno).
+
+## 2026-12-06 (domingo, noche) — Activación: del alta a la primera sesión
+**Medido (solo agregados, sin coaches ni atletas del dashboard; desde 15-jun):** ~42 altas, ~33 hacen onboarding, ~31 tienen plan, **1 ha marcado alguna sesión**. De las 20 altas con onboarding desde septiembre, solo 4 tenían plan en la primera hora (18 lo tienen algún día), y 3 llegaron a una segunda semana de plan.
+**Lectura:** la fuga está entre "onboarding hecho" y "plan visto/primera sesión marcada". La bienvenida exigía escribir "generar" y luego decía "pulsa Plan en el menú" (sin botón).
+**Hecho (PR de esta noche):**
+- Botón "Crear mi plan ahora" en la bienvenida (un toque, sin teclear).
+- Tras generar el plan, botón "Ver mi primera sesión" → pantalla Hoy.
+- En Hoy, mientras no haya ninguna sesión completada, texto que explica que marcarla son 10 segundos y para qué sirve.
+- Test `activacion-primer-plan.test.js`. Arreglado test `limits.test.js` que fallaba entre 00:00 y 02:00 Madrid (usaba fecha UTC).
+**Propuesto sin activar (requiere decisión de Lucas):** un email único "tu primera sesión te espera" a altas con plan y 0 sesiones marcadas a las 48 h (solo `cuentasActivas`, con baja). No se ha creado.
+**Medir tras el despliegue:** `scripts/embudo-semanal.sql` (plan en 1 h y marcó sesión); comparar altas desde el 7-dic.
+
+## 2026-12-06 (domingo, noche) — 4 calculadoras nuevas
+- `calculadora-ritmo-media-maraton` (objetivo → ritmo y parciales 5/10/15/20 km, ritmo constante o salida conservadora ±1 %), `calculadora-tiempo-triatlon` (sprint/olímpico/70.3/Ironman por segmentos + T1/T2), `calculadora-zonas-potencia-ftp` (7 zonas de Coggan desde FTP o test de 20 min, W/kg opcional) y `calculadora-tiempo-hyrox` (suma de 8 km y 8 estaciones, con estación más lenta).
+- Mismo diseño y captura de email que las existentes (`#sub-box` → `suscribir-plan`), evento GA4 `herramienta_usada`. Registradas en `netlify.toml`, `sitemap.xml`, `static/llms.txt`, landing y hashes de lastmod. Sin Strava, sin fechas de carreras, sin cifras inventadas (solo distancias estándar y fórmulas conocidas).
+- Comprobadas en navegador con Playwright (cálculos y sin errores de consola). `npm test`: 553 de 554; falla `limits.test.js` (también falla en `main` sin estos cambios, no relacionado). Build en verde.
+- Pendiente: enlazar las calculadoras desde guías afines (plan-media-maraton, planes de triatlón, bici-para-triatlon, plan-entrenamiento-hyrox) cuando terminen los otros hilos que las tocan, para no chocar.
