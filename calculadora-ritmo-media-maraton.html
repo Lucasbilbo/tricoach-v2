@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de ritmo de media maratón: parciales por kilómetro | TriCoach AI</title>
+  <meta name="description" content="Calculadora gratuita: escribe tu tiempo objetivo en la media maratón y obtén el ritmo por kilómetro y los parciales a los 5, 10, 15 y 20 km. Con salida constante o conservadora. Sin registro." />
+  <meta name="keywords" content="calculadora ritmo media maratón, ritmo media maratón, parciales media maratón, tiempo objetivo media maratón, ritmo por kilómetro 21K" />
+  <link rel="canonical" href="https://getricoach.com/calculadora-ritmo-media-maraton" />
+  <link rel="alternate" hreflang="es" href="https://getricoach.com/calculadora-ritmo-media-maraton" />
+  <link rel="alternate" hreflang="x-default" href="https://getricoach.com/calculadora-ritmo-media-maraton" />
+  <meta property="og:title" content="Calculadora de ritmo de media maratón: parciales por kilómetro" />
+  <meta property="og:description" content="Calculadora gratuita: escribe tu tiempo objetivo en la media maratón y obtén el ritmo por kilómetro y los parciales a los 5, 10, 15 y 20 km. Con salida constante o conservadora. Sin registro." />
+  <meta property="og:url" content="https://getricoach.com/calculadora-ritmo-media-maraton" />
+  <meta property="og:image" content="https://getricoach.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://getricoach.com/og-image.png" />
+  <meta property="og:type" content="article" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKG9V6M7KF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HKG9V6M7KF');
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Calculadora de ritmo de media maratón: parciales por kilómetro","description":"Calculadora gratuita: escribe tu tiempo objetivo en la media maratón y obtén el ritmo por kilómetro y los parciales a los 5, 10, 15 y 20 km. Con salida constante o conservadora. Sin registro.","url":"https://getricoach.com/calculadora-ritmo-media-maraton","inLanguage":"es","dateModified":"2026-12-06","author":{"@type":"Organization","name":"TriCoach AI","url":"https://getricoach.com"},"publisher":{"@type":"Organization","name":"TriCoach AI","url":"https://getricoach.com"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TriCoach AI","item":"https://getricoach.com/"},{"@type":"ListItem","position":2,"name":"Calculadora de ritmo de media maratón: parciales por kilómetro","item":"https://getricoach.com/calculadora-ritmo-media-maraton"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué ritmo necesito para hacer la media maratón en 1:45?","acceptedAnswer":{"@type":"Answer","text":"Unos 4:59 por kilómetro de media (21,0975 km en 1 h 45 min). Escribe tu tiempo en la calculadora para ver los parciales exactos."}},{"@type":"Question","name":"¿Cuántos kilómetros tiene una media maratón?","acceptedAnswer":{"@type":"Answer","text":"21,0975 km, la mitad exacta de los 42,195 km del maratón. La calculadora usa esa distancia."}},{"@type":"Question","name":"¿Es mejor correr a ritmo constante o con la segunda mitad más rápida?","acceptedAnswer":{"@type":"Answer","text":"Para la mayoría de corredores, salir algo por debajo del ritmo objetivo y terminar fuerte funciona mejor que salir rápido y aguantar. La herramienta te deja elegir entre las dos opciones con el mismo tiempo final."}},{"@type":"Question","name":"¿Los parciales sirven en un recorrido con desnivel?","acceptedAnswer":{"@type":"Answer","text":"Son una referencia sobre terreno llano. Con cuestas el ritmo por kilómetro cambia; lo que debes mantener es el esfuerzo y, en conjunto, el tiempo acumulado."}},{"@type":"Question","name":"¿Guarda la herramienta mis datos?","acceptedAnswer":{"@type":"Answer","text":"No. El cálculo se hace en tu navegador y no se envía ni se guarda ningún dato."}}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080808; --bg-2: #0d0d0d; --bg-3: #131313; --bg-4: #191919;
+      --orange: #FF6B2B; --orange-dim: rgba(255,107,43,0.12); --orange-border: rgba(255,107,43,0.25);
+      --white: #fff; --white-80: rgba(255,255,255,0.8); --white-60: rgba(255,255,255,0.6);
+      --white-40: rgba(255,255,255,0.4); --white-20: rgba(255,255,255,0.2);
+      --border: rgba(255,255,255,0.08); --border-2: rgba(255,255,255,0.12);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px,5vw,80px); height: 64px;
+      background: rgba(8,8,8,0.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.35); } }
+    .nav-cta { padding: 8px 20px; background: var(--orange); color: white; border-radius: 6px; font-size: .86rem; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+    .nav-cta:hover { opacity: .88; }
+
+    .hero-article {
+      padding: clamp(60px,8vw,100px) clamp(20px,5vw,80px) clamp(48px,6vw,72px);
+      max-width: 860px; margin: 0 auto; text-align: center;
+    }
+    .breadcrumb { font-size: .78rem; color: var(--white-40); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--orange); text-decoration: none; }
+    .label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--orange); }
+
+    .hero-article p { font-size: 1.1rem; color: var(--white-60); line-height: 1.75; max-width: 640px; margin: 0 auto 36px; }
+
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: .8rem; color: var(--white-40); flex-wrap: wrap; }
+    .meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--white-20); }
+
+    .content { max-width: 760px; margin: 0 auto; padding: 0 clamp(20px,5vw,80px) clamp(72px,10vw,120px); }
+
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin: 56px 0 16px; }
+    h2 em { font-style: italic; color: var(--orange); }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin: 32px 0 10px; }
+
+    p { font-size: 1rem; color: var(--white-60); line-height: 1.8; margin-bottom: 18px; }
+    strong { color: var(--white-80); font-weight: 600; }
+
+    .info-box {
+      border: 1px solid var(--orange-border); border-radius: 12px;
+      background: var(--orange-dim); padding: 24px 28px; margin: 32px 0;
+    }
+    .info-box-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+    .info-box p { color: var(--white-80); margin: 0; font-size: .95rem; }
+
+    .zones-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 28px 0; }
+    .zones-table th { padding: 13px 18px; background: var(--bg-4); font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--white-40); text-align: left; }
+    .zones-table td { padding: 13px 18px; font-size: .9rem; color: var(--white-60); border-top: 1px solid var(--border); }
+    .zones-table tr.highlight td { background: var(--orange-dim); color: var(--white-80); font-weight: 500; }
+    .zone-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: .75rem; font-weight: 700; }
+    .z1 { background: rgba(34,197,94,.15); color: #22c55e; }
+    .z2 { background: var(--orange-dim); color: var(--orange); }
+    .z3 { background: rgba(234,179,8,.15); color: #eab308; }
+    .z4 { background: rgba(239,68,68,.15); color: #ef4444; }
+    .z5 { background: rgba(168,85,247,.15); color: #a855f7; }
+
+    .calculator {
+      border: 1px solid var(--border-2); border-radius: 16px;
+      background: var(--bg-2); padding: 32px; margin: 36px 0;
+    }
+    .calculator h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin: 0 0 8px; }
+    .calc-sub { font-size: .88rem; color: var(--white-40); margin-bottom: 24px !important; }
+
+    .calc-row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px; }
+    .calc-field { flex: 1; min-width: 140px; }
+    .calc-field label { display: block; font-size: .8rem; font-weight: 600; color: var(--white-40); margin-bottom: 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .calc-field input {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 1rem;
+      outline: none; transition: border-color .2s;
+    }
+    .calc-field input:focus { border-color: var(--orange); }
+    .calc-field select {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 1rem;
+      outline: none; cursor: pointer;
+    }
+
+    .btn-calc {
+      padding: 12px 28px; background: var(--orange); color: white;
+      border: none; border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: opacity .2s; white-space: nowrap;
+    }
+    .btn-calc:hover { opacity: .88; }
+
+    .calc-results { display: none; margin-top: 20px; }
+    .calc-results.show { display: block; }
+    .result-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+    @media (max-width: 600px) { .result-grid { grid-template-columns: repeat(2,1fr); } }
+    .result-zone {
+      padding: 14px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-3);
+      text-align: center;
+    }
+    .result-zone.active { border-color: var(--orange); background: var(--orange-dim); }
+    .result-zone-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--white-40); margin-bottom: 6px; }
+    .result-zone-range { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .result-zone-name { font-size: .72rem; color: var(--white-40); margin-top: 4px; }
+    .result-zone.active .result-zone-label { color: var(--orange); }
+    .result-zone.active .result-zone-range { color: var(--white); }
+
+    .week-example {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-2); overflow: hidden; margin: 28px 0;
+    }
+    .week-header { padding: 14px 20px; background: var(--bg-4); border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--white-40); }
+    .week-row { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--border); }
+    .week-row:first-of-type { border-top: none; }
+    .week-day { font-size: .82rem; font-weight: 600; color: var(--white-40); width: 80px; flex-shrink: 0; }
+    .week-session { flex: 1; }
+    .week-session-name { font-size: .9rem; font-weight: 500; margin-bottom: 2px; }
+    .week-session-desc { font-size: .78rem; color: var(--white-40); }
+    .week-badge { padding: 3px 9px; border-radius: 4px; font-size: .72rem; font-weight: 600; }
+
+    .cta-box {
+      border: 1px solid var(--orange-border); border-radius: 16px;
+      background: var(--orange-dim); padding: 36px; margin: 48px 0;
+      text-align: center;
+    }
+    .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+    .cta-box p { font-size: .95rem; color: var(--white-60); margin-bottom: 24px; line-height: 1.65; }
+    .btn-primary { padding: 14px 32px; background: var(--orange); color: white; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; box-shadow: 0 0 32px rgba(255,107,43,.28); transition: all .2s; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(255,107,43,.4); }
+    .cta-note { font-size: .78rem; color: var(--white-40); margin-top: 12px !important; }
+
+    .related { border-top: 1px solid var(--border); padding: clamp(48px,8vw,80px) clamp(20px,5vw,80px); }
+    .related-inner { max-width: 760px; margin: 0 auto; }
+    .related h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card { padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2); text-decoration: none; transition: border-color .2s, transform .2s; }
+    .related-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+    .related-card-label { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+    .related-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px clamp(20px,5vw,80px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--bg); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 7px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-link { font-size: .78rem; color: var(--white-40); text-decoration: none; transition: color .2s; }
+    .footer-link:hover { color: var(--white-60); }
+    .footer-note { font-size: .74rem; color: var(--white-40); }
+
+    #beta-badge { position: fixed; bottom: 80px; right: 20px; z-index: 9999; background: rgba(255,107,43,.12); border: 1px solid rgba(255,107,43,.35); color: var(--orange); padding: 8px 14px; border-radius: 100px; font-size: .74rem; font-weight: 600; letter-spacing: .07em; cursor: pointer; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 6px; transition: all .2s; font-family: 'Source Sans 3', sans-serif; }
+    #beta-badge:hover { background: rgba(255,107,43,.22); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  
+    ul.lista { margin: 0 0 18px 22px; color: var(--white-60); line-height: 1.8; } ul.lista li { margin-bottom: 6px; } ul.lista strong { color: var(--white-80); }
+    .calc-note { font-size: .8rem; color: var(--white-40); margin-top: 14px; line-height: 1.6; }
+
+    .sub-box { max-width: 640px; margin: 28px auto; padding: 22px; border: 1px solid var(--white-10, #2a2a2a); border-radius: 14px; }
+    .sub-box h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .sub-box p { font-size: .88rem; color: var(--white-60); margin-bottom: 14px; line-height: 1.55; }
+    .sub-box form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sub-box input[type=email] { flex: 1 1 200px; min-width: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #333; background: #111; color: #f5f0e8; font-size: 16px; }
+    .sub-box button { padding: 12px 22px; border: 0; border-radius: 24px; background: var(--orange); color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; }
+    .sub-box .sub-msg { font-size: .85rem; margin-top: 10px; min-height: 1em; }
+    .sub-box .sub-hp { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"><span class="logo-dot"></span>TriCoach AI</a>
+  <a href="https://getricoach.com/app" class="nav-cta">Empezar gratis →</a>
+</nav>
+
+<div class="hero-article">
+  <div class="breadcrumb"><a href="/">TriCoach AI</a> → Guías de entrenamiento</div>
+  <div class="label">Herramienta gratuita</div>
+  <h1>Calculadora de ritmo de <em>media maratón</em></h1>
+  <p>Escribe el tiempo que quieres hacer y obtén el ritmo por kilómetro y los parciales en cada punto del recorrido. Gratis, sin registro, en tu navegador.</p>
+  <div class="article-meta">
+    <span>TriCoach AI</span>
+    <span class="meta-sep"></span>
+    <span>Actualizado 2026</span>
+    <span class="meta-sep"></span>
+    <span>6 min de lectura</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="calculator reveal">
+    <h3>Ritmo y parciales de la media maratón</h3>
+    <p class="calc-sub">Introduce tu tiempo objetivo para los 21,0975 km. Todo se calcula en tu navegador.</p>
+    <div class="calc-row">
+      <div class="calc-field"><label for="mm-h">Horas</label><input id="mm-h" type="number" min="0" max="9" step="1" placeholder="1" inputmode="numeric" /></div>
+      <div class="calc-field"><label for="mm-m">Minutos</label><input id="mm-m" type="number" min="0" max="59" step="1" placeholder="45" inputmode="numeric" /></div>
+      <div class="calc-field"><label for="mm-s">Segundos</label><input id="mm-s" type="number" min="0" max="59" step="1" placeholder="0" inputmode="numeric" /></div>
+      <div class="calc-field"><label for="mm-est">Reparto del esfuerzo</label>
+        <select id="mm-est">
+          <option value="0" selected>Ritmo constante</option>
+          <option value="1">Salida conservadora (1.ª mitad un 1 % más lenta)</option>
+        </select>
+      </div>
+      <button class="btn-calc" id="mm-btn" type="button">Calcular</button>
+    </div>
+    <div class="calc-results" id="mm-res" aria-live="polite">
+      <p id="mm-resumen" style="color:var(--white-80);margin-bottom:16px"></p>
+      <div class="result-grid" id="mm-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+      <div id="mm-tabla"></div>
+      <p id="mm-nota" class="calc-note"></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var $=function(id){return document.getElementById(id)};
+    function num(id){var v=$(id).value.trim();return v===''?NaN:Number(v);}
+    function fmt(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor((seg%3600)/60),s=seg%60;
+      return (h>0?h+':'+(m<10?'0':'')+m:m)+':'+(s<10?'0':'')+s;}
+    function evt(n){if(typeof gtag==='function'){try{gtag('event','herramienta_usada',{herramienta:n});}catch(e){}}}
+    var D=21.0975,MID=D/2;
+    function rit(p){var m=Math.floor(Math.round(p)/60),s=Math.round(p)%60;return m+':'+(s<10?'0':'')+s+' /km';}
+    // Ritmos por mitad: constante, o 1.ª mitad un 1 % más lenta y 2.ª un 1 % más rápida (el total no cambia).
+    function ritmos(T,est){var p=T/D;return est?[p*1.01,p*0.99]:[p,p];}
+    function acum(d,r){return d<=MID?r[0]*d:r[0]*MID+r[1]*(d-MID);}
+    function calcular(){
+      var res=$('mm-res'),resumen=$('mm-resumen'),grid=$('mm-grid'),tabla=$('mm-tabla'),nota=$('mm-nota');
+      res.classList.add('show');grid.innerHTML='';tabla.innerHTML='';nota.textContent='';
+      var h=num('mm-h'),m=num('mm-m'),s=num('mm-s');h=isNaN(h)?0:h;m=isNaN(m)?0:m;s=isNaN(s)?0:s;
+      if(h<0||m<0||s<0||m>59||s>59||h!==Math.floor(h)||m!==Math.floor(m)||s!==Math.floor(s)){resumen.textContent='Revisa el tiempo: minutos y segundos entre 0 y 59.';return;}
+      var T=h*3600+m*60+s;
+      if(T<3600||T>4*3600){resumen.textContent='Introduce un tiempo entre 1:00:00 y 4:00:00.';return;}
+      var est=$('mm-est').value==='1',r=ritmos(T,est);
+      resumen.textContent='Para hacer '+fmt(T)+' en 21,0975 km, tu ritmo medio es de '+rit(T/D)+'.';
+      var kmh=(D/(T/3600)).toFixed(1).replace('.',',');
+      grid.innerHTML='<div class="result-zone active"><div class="result-zone-label">Ritmo medio</div><div class="result-zone-range">'+rit(T/D)+'</div><div class="result-zone-name">'+kmh+' km/h</div></div>'
+        +'<div class="result-zone"><div class="result-zone-label">Paso por la mitad</div><div class="result-zone-range">'+fmt(acum(MID,r))+'</div><div class="result-zone-name">10,55 km</div></div>'
+        +(est?'<div class="result-zone"><div class="result-zone-label">1.ª / 2.ª mitad</div><div class="result-zone-range">'+rit(r[0]).replace(' /km','')+' / '+rit(r[1]).replace(' /km','')+'</div><div class="result-zone-name">por km</div></div>':'');
+      var pts=[5,10,15,20,D],rows='';
+      pts.forEach(function(d,i){var prev=i?pts[i-1]:0,t=acum(d,r),tp=t-acum(prev,r),km=d-prev;
+        rows+='<tr><td>'+(d===D?'Meta (21,0975 km)':'Km '+d)+'</td><td>'+fmt(t)+'</td><td>'+rit(tp/km)+'</td></tr>';});
+      tabla.innerHTML='<table class="zones-table"><tr><th>Punto</th><th>Tiempo acumulado</th><th>Ritmo del tramo</th></tr>'+rows+'</table>';
+      nota.textContent=est?'Con la salida conservadora la primera mitad es un 1 % más lenta y la segunda un 1 % más rápida: el tiempo final es el mismo.':'Con ritmo constante todos los kilómetros salen al mismo ritmo. En carrera, el perfil, el viento y los avituallamientos mueven algunos segundos por kilómetro.';
+      evt('ritmo_media_maraton');
+    }
+    $('mm-btn').addEventListener('click',calcular);
+    ['mm-h','mm-m','mm-s'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')calcular();});});
+  })();
+  </script>
+
+  <div class="info-box reveal">
+    <div class="info-box-label">Resumen rápido</div>
+    <p>Escribe tu tiempo objetivo en la media maratón y la herramienta calcula el ritmo medio por kilómetro, el paso por la mitad y los parciales a los 5, 10, 15 y 20 km. Puedes elegir ritmo constante o una salida algo más conservadora. Funciona en tu navegador y no guarda ningún dato.</p>
+  </div>
+
+  <h2>Cómo usar <em>los parciales</em></h2>
+  <p>Una media maratón son 21,0975 km. Para hacer 1:45:00 hace falta un ritmo medio de unos 4:59 por kilómetro; para 2:00:00, de unos 5:41. La calculadora te da esas cifras para tu objetivo y los tiempos acumulados en los kilómetros 5, 10, 15 y 20, que son los que sueles ver marcados en los carteles de la carrera.</p>
+  <p>Apunta los parciales en la muñeca o en una nota del móvil. Si a mitad de carrera vas más de 20 o 30 segundos por delante o por detrás, es una señal para ajustar el ritmo con calma, no para recuperar el tiempo de golpe.</p>
+  <h2>Ritmo constante o <em>salida conservadora</em></h2>
+  <table class="zones-table">
+    <tr><th>Reparto</th><th>Qué significa</th><th>Cuándo tiene sentido</th></tr>
+    <tr><td>Ritmo constante</td><td>Todos los kilómetros al mismo ritmo.</td><td>Recorrido llano y esfuerzo ya ensayado en tus tiradas.</td></tr>
+    <tr><td>Salida conservadora</td><td>La primera mitad un 1 % más lenta y la segunda un 1 % más rápida, con el mismo tiempo final.</td><td>Primera media, tramos con salida concurrida o dudas sobre cómo responderás al final.</td></tr>
+  </table>
+  <p>El 1 % es una elección práctica de la herramienta, no una regla: sobre un ritmo de 5:00 por kilómetro son unos 3 segundos por kilómetro. Lo importante es no salir más rápido de lo planificado, algo que se paga en los últimos kilómetros. La guía de <a href="/estrategia-ritmo-carrera" style="color:var(--orange)">estrategia de ritmo en carrera</a> lo explica con más detalle.</p>
+  <h2>Antes de fijar <em>el objetivo</em></h2>
+  <ul class="lista">
+    <li><strong>Parte de un dato real.</strong> Usa el <a href="/calculadora-predictor-tiempos-carrera" style="color:var(--orange)">predictor de tiempos</a> con un 10K reciente para ver una referencia razonable.</li>
+
+    <li><strong>Cuenta las semanas.</strong> La <a href="/calculadora-cuenta-atras-carrera" style="color:var(--orange)">cuenta atrás hasta tu carrera</a> te dice cuánto margen tienes para preparar ese tiempo.</li>
+
+    <li><strong>Convierte unidades.</strong> Si tu reloj marca km/h o millas, usa el <a href="/calculadora-conversor-ritmo-velocidad" style="color:var(--orange)">conversor de ritmo y velocidad</a>.</li>
+
+    <li><strong>Prepara la preparación.</strong> La guía del <a href="/plan-media-maraton" style="color:var(--orange)">plan de media maratón</a> reparte las semanas, las tiradas largas y la puesta a punto.</li>
+
+    <li><strong>Ensaya la nutrición.</strong> Mira la <a href="/calculadora-hidratos-carrera" style="color:var(--orange)">calculadora de hidratos en carrera</a> y prueba lo que vas a tomar en tus tiradas.</li>
+
+  </ul>
+  <p>Si vas a hacer tu primera media, el objetivo más útil suele ser terminar con la sensación de haber podido apretar en los últimos kilómetros. Las estimaciones de tiempo son orientativas: el calor, el desnivel y el estado de forma del día cambian el resultado.</p>
+
+  <div class="cta-box reveal">
+    <h3>¿Quieres un plan hecho para tu objetivo?</h3>
+    <p>Cuéntale a TriCoach AI tu carrera y tu disponibilidad: el plan semanal reparte los ritmos y las sesiones hasta ese día.</p>
+    <a href="https://getricoach.com/app" class="btn-primary">Empezar gratis →</a>
+    <p class="cta-note">7 días de prueba Pro sin tarjeta · Después, plan gratuito · 100% en español</p>
+  </div>
+
+  <h2>Preguntas <em>frecuentes</em></h2>
+  <h3>¿Qué ritmo necesito para hacer la media maratón en 1:45?</h3>
+  <p>Unos 4:59 por kilómetro de media (21,0975 km en 1 h 45 min). Escribe tu tiempo en la calculadora para ver los parciales exactos.</p>
+  <h3>¿Cuántos kilómetros tiene una media maratón?</h3>
+  <p>21,0975 km, la mitad exacta de los 42,195 km del maratón. La calculadora usa esa distancia.</p>
+  <h3>¿Es mejor correr a ritmo constante o con la segunda mitad más rápida?</h3>
+  <p>Para la mayoría de corredores, salir algo por debajo del ritmo objetivo y terminar fuerte funciona mejor que salir rápido y aguantar. La herramienta te deja elegir entre las dos opciones con el mismo tiempo final.</p>
+  <h3>¿Los parciales sirven en un recorrido con desnivel?</h3>
+  <p>Son una referencia sobre terreno llano. Con cuestas el ritmo por kilómetro cambia; lo que debes mantener es el esfuerzo y, en conjunto, el tiempo acumulado.</p>
+  <h3>¿Guarda la herramienta mis datos?</h3>
+  <p>No. El cálculo se hace en tu navegador y no se envía ni se guarda ningún dato.</p>
+
+  <div class="sub-box" id="sub-box">
+    <h3>Recibe más herramientas y guías en tu email</h3>
+    <p>Calculadoras nuevas, consejos de entrenamiento y cómo probar el coach de TriCoach AI. Confirmas tu email y te das de baja con un clic cuando quieras.</p>
+    <form id="sub-form" novalidate>
+      <input type="email" name="email" placeholder="tu@email.com" autocomplete="email" required aria-label="Tu email" />
+      <input type="text" name="website" class="sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit">Quiero recibirlas</button>
+    </form>
+    <p class="sub-msg" id="sub-msg" role="status"></p>
+  </div>
+  <script>
+    (function () {
+      var f = document.getElementById('sub-form'); if (!f) return;
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('sub-msg');
+        var email = f.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { msg.textContent = 'Revisa el email.'; return; }
+        msg.textContent = 'Enviando…';
+        fetch('/.netlify/functions/suscribir-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, origen: location.pathname.replace(/^\/|\.html$/g, ''), website: f.website.value }) })
+          .then(function (r) { if (!r.ok) throw new Error(); msg.textContent = 'Te hemos enviado un email: pulsa el enlace para confirmar.'; f.reset(); if (window.gtag) gtag('event', 'suscripcion_solicitada'); })
+          .catch(function () { msg.textContent = 'No hemos podido guardarlo. Inténtalo de nuevo en un rato.'; });
+      });
+    })();
+  </script>
+
+</div>
+
+<div class="related">
+  <div class="related-inner">
+    <h3>Guías relacionadas</h3>
+    <div class="related-grid">
+      <a href="/plan-media-maraton" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Plan de media maratón</h4>
+      </a>
+      <a href="/estrategia-ritmo-carrera" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Estrategia de ritmo en carrera</h4>
+      </a>
+      <a href="/calculadora-predictor-tiempos-carrera" class="related-card">
+        <div class="related-card-label">Herramienta</div>
+        <h4>Predictor de tiempos de carrera</h4>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><span style="width:7px;height:7px;border-radius:50%;background:var(--orange)"></span>TriCoach AI</div>
+  <div class="footer-links">
+    <a href="/" class="footer-link">Inicio</a>
+    <a href="/plan-entrenamiento-triatlon" class="footer-link">Triatlón</a>
+    <a href="mailto:coach@getricoach.com" class="footer-link">Contacto</a>
+    <a href="https://tally.so/r/VL8pyl" target="_blank" class="footer-link">Reportar problema</a>
+  </div>
+  <!-- guias-hub:start --><nav aria-label="Guías y herramientas" style="display:flex;flex-wrap:wrap;gap:20px 28px;justify-content:center;max-width:960px;margin:0 auto 18px;text-align:left"><div style="min-width:200px;flex:1"><div style="font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white-40);margin-bottom:8px">Correr: planes y carreras</div><div style="display:flex;flex-direction:column;gap:6px"><a href="/empezar-a-correr-desde-cero" class="footer-link">Empezar a correr desde cero</a><a href="/plan-entrenamiento-5k" class="footer-link">Plan de entrenamiento 5K</a><a href="/plan-entrenamiento-10k" class="footer-link">Plan de entrenamiento 10K</a><a href="/plan-media-maraton" class="footer-link">Plan de entrenamiento media maratón</a><a href="/plan-primer-maraton" class="footer-link">Maratón para principiantes</a><a href="/maraton-valencia" class="footer-link">Preparar el Maratón Valencia</a><a href="/maraton-madrid" class="footer-link">Preparar el Maratón Madrid</a><a href="/maraton-barcelona" class="footer-link">Preparar el Maratón Barcelona</a><a href="/maraton-sevilla" class="footer-link">Preparar el Maratón de Sevilla</a><a href="/entrenamiento-series-running" class="footer-link">Series running</a><a href="/estrategia-ritmo-carrera" class="footer-link">Estrategia de ritmo en carrera</a><a href="/taper-puesta-a-punto-carrera" class="footer-link">Taper antes de la carrera</a><a href="/cadencia-al-correr" class="footer-link">Cadencia al correr</a></div></div><div style="min-width:200px;flex:1"><div style="font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white-40);margin-bottom:8px">Triatlón e Hyrox</div><div style="display:flex;flex-direction:column;gap:6px"><a href="/plan-entrenamiento-triatlon" class="footer-link">Plan de entrenamiento de triatlón</a><a href="/preparar-primer-triatlon" class="footer-link">Triatlón para principiantes</a><a href="/empezar-triatlon-en-enero" class="footer-link">Empezar en triatlón en enero</a><a href="/plan-triatlon-sprint" class="footer-link">Triatlón sprint</a><a href="/plan-triatlon-olimpico" class="footer-link">Triatlón olímpico</a><a href="/plan-triatlon-70-3" class="footer-link">Triatlón 70.3</a><a href="/natacion-para-triatlon" class="footer-link">Natación para triatlón</a><a href="/bici-para-triatlon" class="footer-link">Bici para triatlón</a><a href="/entrenamiento-brick-triatlon" class="footer-link">Entrenamiento brick</a><a href="/transiciones-triatlon" class="footer-link">Transiciones T1 y T2</a><a href="/plan-entrenamiento-hyrox" class="footer-link">Plan de entrenamiento Hyrox</a><a href="/primer-hyrox" class="footer-link">Tu primer Hyrox</a></div></div><div style="min-width:200px;flex:1"><div style="font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white-40);margin-bottom:8px">Entrenar mejor</div><div style="display:flex;flex-direction:column;gap:6px"><a href="/entrenamiento-zona-2" class="footer-link">Entrenamiento en zona 2</a><a href="/escala-rpe-entrenamiento" class="footer-link">Escala RPE</a><a href="/entrenamiento-fuerza-corredores" class="footer-link">Fuerza para corredores</a><a href="/recuperacion-entrenamiento" class="footer-link">Recuperación entre entrenamientos</a><a href="/semana-de-descarga-entrenamiento" class="footer-link">Semana de descarga</a><a href="/dormir-y-rendimiento-deportivo" class="footer-link">Dormir y rendimiento</a><a href="/prevenir-lesiones-corredor" class="footer-link">Prevenir lesiones al correr</a><a href="/volver-a-entrenar-tras-parar" class="footer-link">Volver a entrenar tras un parón</a><a href="/no-abandonar-entrenamiento-febrero" class="footer-link">Cómo no abandonar en febrero</a><a href="/calentamiento-antes-de-correr" class="footer-link">Calentamiento antes de correr</a><a href="/nutricion-carrera-larga" class="footer-link">Nutrición en carreras largas</a><a href="/correr-con-calor" class="footer-link">Correr con calor</a><a href="/entrenar-con-frio-y-lluvia" class="footer-link">Entrenar con frío y lluvia</a><a href="/como-elegir-zapatillas-running" class="footer-link">Cómo elegir zapatillas</a></div></div><div style="min-width:200px;flex:1"><div style="font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white-40);margin-bottom:8px">Calculadoras gratuitas</div><div style="display:flex;flex-direction:column;gap:6px"><a href="/calculadora-ritmo-maraton" class="footer-link">Calculadora de ritmo de maratón</a><a href="/calculadora-predictor-tiempos-carrera" class="footer-link">Predictor de tiempos de carrera</a><a href="/calculadora-conversor-ritmo-velocidad" class="footer-link">Conversor de ritmo y velocidad</a><a href="/calculadora-zonas-pulso" class="footer-link">Calculadora de zonas de pulso</a><a href="/calculadora-ritmo-natacion-css" class="footer-link">Ritmo de natación (CSS)</a><a href="/calculadora-hidratos-carrera" class="footer-link">Hidratos y líquido en carrera</a><a href="/calculadora-cuenta-atras-carrera" class="footer-link">Cuenta atrás hasta tu carrera</a><a href="/calculadora-tiempo-triatlon" class="footer-link">Tiempo de triatlón</a><a href="/calculadora-zonas-potencia-ftp" class="footer-link">Zonas de potencia (FTP)</a><a href="/calculadora-tiempo-hyrox" class="footer-link">Tiempo de Hyrox</a></div></div></nav><!-- guias-hub:end -->
+  <p class="footer-note">© 2026 TriCoach AI</p>
+</footer>
+
+<div id="beta-badge" onclick="window.open('https://tally.so/r/VL8pyl','_blank')">
+  <span style="width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;display:inline-block"></span>
+  BETA · Reportar problema
+</div>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
