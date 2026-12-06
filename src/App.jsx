@@ -465,6 +465,7 @@ function App() {
             onPersonalidadChange={handlePersonalidadChange}
             onShowUpgrade={() => setShowUpgradeModal(true)}
             onPlanUpdate={handleCoachPlanUpdate}
+            onNavigate={handleNavigate}
             prefillMessage={chatPrefill}
           />
         </ErrorBoundary>
