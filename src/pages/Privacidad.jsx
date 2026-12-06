@@ -16,6 +16,7 @@ export default function Privacidad() {
         <li>Resultado de tus sesiones: si las has hecho, esfuerzo percibido, notas y los datos que confirmas al completarlas (duración, distancia y pulso medio)</li>
         <li>Datos de actividad de Strava, solo en las cuentas que ya estaban conectadas (ver apartado 4)</li>
         <li>Si te registras con el enlace de invitación de otra persona (o alguien usa el tuyo), guardamos qué cuenta invitó a cuál y la fecha, para dar el premio y aplicar los topes. Quien invita solo ve cuántas personas se han registrado, no quiénes son</li>
+        <li>Tu opinión, si decides escribirla: el texto, el nombre que elijas mostrar (o ninguno), tu deporte y la fecha de tu consentimiento. Solo se publica en nuestra web si la revisamos y la aprobamos, tal cual la escribiste. La puedes retirar cuando quieras desde tu perfil y se borra con tu cuenta</li>
         <li>De dónde vienes al registrarte: si llegas con un enlace que lleva parámetros de campaña (por ejemplo, el de nuestro Instagram) o desde otra página, guardamos solo el nombre de la campaña, el dominio de la web de origen o la página de nuestra web desde la que entraste, para saber qué contenido funciona. No guardamos nada si no te registras, y no incluye datos personales</li>
         <li>Datos de pago: los gestiona Stripe. Nosotros solo guardamos el identificador de cliente en Stripe y el plan contratado; nunca vemos ni guardamos el número de tu tarjeta</li>
       </ul>

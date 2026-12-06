@@ -201,3 +201,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Test `activacion-primer-plan.test.js`. Arreglado test `limits.test.js` que fallaba entre 00:00 y 02:00 Madrid (usaba fecha UTC).
 **Propuesto sin activar (requiere decisión de Lucas):** un email único "tu primera sesión te espera" a altas con plan y 0 sesiones marcadas a las 48 h (solo `cuentasActivas`, con baja). No se ha creado.
 **Medir tras el despliegue:** `scripts/embudo-semanal.sql` (plan en 1 h y marcó sesión); comparar altas desde el 7-dic.
+
+## 2026-12-06 (domingo, noche) — Testimonios reales y referidos
+- Testimonios dentro de la app: tarjeta en Hoy/Perfil tras ≥4 sesiones marcadas, consentimiento explícito, estado `pendiente`, aprobación manual con `scripts/testimonios.sql`, sección de la landing oculta hasta que haya uno aprobado. Retirable desde el perfil; Privacidad actualizada. **Falta: aplicar la migración 020** (Lucas, SQL Editor).
+- Referidos: el incentivo (30 días Pro para ambos, sin Stripe) ya existía; añadido envío por WhatsApp cuando el navegador no tiene Web Share. Invitaciones canjeadas al empezar: 0.
+- Sin emails nuevos ni contacto con usuarios.
