@@ -21,6 +21,7 @@ const GRUPOS = [
     ['taper-puesta-a-punto-carrera', 'Taper antes de la carrera'],
     ['cadencia-al-correr', 'Cadencia al correr'],
     ['entrenar-3-dias-semana-correr', 'Correr con 3 días a la semana'],
+    ['tabla-ritmos-running', 'Tabla de ritmos de running'],
   ]],
   ['Triatlón e Hyrox', [
     ['plan-entrenamiento-triatlon', 'Plan de entrenamiento de triatlón'],

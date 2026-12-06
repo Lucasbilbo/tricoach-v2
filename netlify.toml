@@ -756,3 +756,14 @@
   from = "/ftp-ciclismo-como-medirlo"
   to = "/ftp-ciclismo-como-medirlo.html"
   status = 200
+
+[[redirects]]
+  from = "/tabla-ritmos-running.html"
+  to = "/tabla-ritmos-running"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tabla-ritmos-running"
+  to = "/tabla-ritmos-running.html"
+  status = 200
