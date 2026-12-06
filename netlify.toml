@@ -62,6 +62,10 @@
 [functions."trial-dia3"]
   schedule = "12 9 * * *"
 
+# Email único "tu primera sesión te espera" a las 48-72 h del alta (registro en campanas_email, migración 020).
+[functions."primera-sesion"]
+  schedule = "47 8 * * *"
+
 # Secuencia de 4 emails a quien confirmó su email en una guía (suscriptores_plan, migración 015). Solo estado confirmado.
 [functions."secuencia-guias"]
   schedule = "7 10 * * *"
