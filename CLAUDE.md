@@ -4,7 +4,7 @@
 > Última auditoría: noviembre 2026 (doc "Auditoría TriCoach v2 — noviembre 2026" en el Project)
 
 ## 💬 TESTIMONIOS REALES (6 diciembre 2026)
-- **Flujo**: `TestimonioCard` (Hoy y Perfil) pide opinión solo si el servidor cuenta ≥4 sesiones marcadas no-descanso (`lib/testimonios.js`). Function `testimonio` (`estado` / `enviar` / `retirar`, usuario del token) guarda en la tabla `testimonios` (**migración 020, pendiente de aplicar por Lucas**) con `consentimiento_at` y estado `pendiente`. Se borra con la cuenta (CASCADE) y la persona puede retirarla.
+- **Flujo**: `TestimonioCard` (Hoy y Perfil) pide opinión solo si el servidor cuenta ≥4 sesiones marcadas no-descanso (`lib/testimonios.js`). Function `testimonio` (`estado` / `enviar` / `retirar`, usuario del token) guarda en la tabla `testimonios` (**migración 021, pendiente de aplicar por Lucas**) con `consentimiento_at` y estado `pendiente`. Se borra con la cuenta (CASCADE) y la persona puede retirarla.
 - **Publicación**: nada sale sin aprobación manual: `scripts/testimonios.sql` (ver pendientes, `UPDATE … estado='aprobado'`). `testimonios-publicos` (GET, solo aprobados, sin ids ni emails) alimenta la sección `#opiniones` de la landing, oculta mientras no haya ninguno. Jamás escribir testimonios a mano ni inventarlos. Cierre de 30 días en localStorage `testimonio_cerrado`. GA4 `testimonio_enviado`. No envía emails.
 - **Referidos**: sin cambios de incentivo (ya son 30 días Pro para ambos, sin tocar Stripe); `InvitarCard` ofrece WhatsApp cuando no hay Web Share.
 

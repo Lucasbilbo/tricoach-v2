@@ -1,4 +1,4 @@
--- Migración 020: testimonios de usuarios (dic-2026). Tabla NUEVA: no cambia nada existente.
+-- Migración 021: testimonios de usuarios (dic-2026). Tabla NUEVA: no cambia nada existente.
 -- Solo la usan netlify/functions/testimonio.js y testimonios-publicos.js con la service key (RLS sin políticas).
 -- Nada se publica sin consentimiento explícito (consentimiento_at) Y aprobación manual de Lucas (estado = 'aprobado').
 -- Se borra con la cuenta (ON DELETE CASCADE) y la persona puede retirarlo cuando quiera.

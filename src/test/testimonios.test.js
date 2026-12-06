@@ -85,7 +85,7 @@ describe('web', () => {
     expect(l).toContain('testimonios-publicos')
   })
   it('migración con consentimiento, aprobación y borrado en cascada', () => {
-    const m = leer('supabase/migrations/020_testimonios.sql')
+    const m = leer('supabase/migrations/021_testimonios.sql')
     expect(m).toContain('consentimiento_at timestamptz NOT NULL')
     expect(m).toContain("DEFAULT 'pendiente'")
     expect(m).toContain('ON DELETE CASCADE')
