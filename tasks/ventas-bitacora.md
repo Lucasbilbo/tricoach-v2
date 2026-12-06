@@ -201,6 +201,8 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Valencia: la fecha ya no lleva el año (hoy es el primer domingo de diciembre de 2026); confirmar fecha 2027 en la web oficial antes de poner otra.
 **Sin resolver**: no hay acceso directo a qué 18 páginas están sin indexar (la tabla solo guarda las 12 con impresiones); el enlazado y IndexNow (lastmod actualizado en 45 páginas) son la palanca disponible. `limits.test.js` falla en main antes de este cambio (dependiente de fecha/entorno).
 
+
+
 ## 2026-12-06 (domingo, noche) — Activación: del alta a la primera sesión
 **Medido (solo agregados, sin coaches ni atletas del dashboard; desde 15-jun):** ~42 altas, ~33 hacen onboarding, ~31 tienen plan, **1 ha marcado alguna sesión**. De las 20 altas con onboarding desde septiembre, solo 4 tenían plan en la primera hora (18 lo tienen algún día), y 3 llegaron a una segunda semana de plan.
 **Lectura:** la fuga está entre "onboarding hecho" y "plan visto/primera sesión marcada". La bienvenida exigía escribir "generar" y luego decía "pulsa Plan en el menú" (sin botón).
@@ -216,3 +218,11 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Testimonios dentro de la app: tarjeta en Hoy/Perfil tras ≥4 sesiones marcadas, consentimiento explícito, estado `pendiente`, aprobación manual con `scripts/testimonios.sql`, sección de la landing oculta hasta que haya uno aprobado. Retirable desde el perfil; Privacidad actualizada. **Falta: aplicar la migración 021** (Lucas, SQL Editor).
 - Referidos: el incentivo (30 días Pro para ambos, sin Stripe) ya existía; añadido envío por WhatsApp cuando el navegador no tiene Web Share. Invitaciones canjeadas al empezar: 0.
 - Sin emails nuevos ni contacto con usuarios.
+
+## 2026-12-06 (domingo, noche) — 4 calculadoras nuevas
+- `calculadora-ritmo-media-maraton` (objetivo → ritmo y parciales 5/10/15/20 km, ritmo constante o salida conservadora ±1 %), `calculadora-tiempo-triatlon` (sprint/olímpico/70.3/Ironman por segmentos + T1/T2), `calculadora-zonas-potencia-ftp` (7 zonas de Coggan desde FTP o test de 20 min, W/kg opcional) y `calculadora-tiempo-hyrox` (suma de 8 km y 8 estaciones, con estación más lenta).
+- Mismo diseño y captura de email que las existentes (`#sub-box` → `suscribir-plan`), evento GA4 `herramienta_usada`. Registradas en `netlify.toml`, `sitemap.xml`, `static/llms.txt`, landing y hashes de lastmod. Sin Strava, sin fechas de carreras, sin cifras inventadas (solo distancias estándar y fórmulas conocidas).
+- Comprobadas en navegador con Playwright (cálculos y sin errores de consola). `npm test`: 553 de 554; falla `limits.test.js` (también falla en `main` sin estos cambios, no relacionado). Build en verde.
+- Pendiente: enlazar las calculadoras desde guías afines (plan-media-maraton, planes de triatlón, bici-para-triatlon, plan-entrenamiento-hyrox) cuando terminen los otros hilos que las tocan, para no chocar.
+
+
