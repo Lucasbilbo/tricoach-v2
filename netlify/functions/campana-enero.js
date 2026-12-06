@@ -7,7 +7,7 @@
 // Destinatarios: plan no Pro, prueba ya terminada, sin baja, y que pasen cuentasActivas() (lib/actividad.js).
 // Si no se puede leer la actividad o la tabla de envíos, no se envía nada. Cada envío se reserva antes en
 // campanas_email (clave primaria campaña+cuenta, migración 020) y se devuelve si Resend falla.
-// No se escribe a la lista de suscriptores de las guías: aceptó "contenido de entrenamiento", no ofertas (decisión pendiente de Lucas).
+// No se escribe a la lista de suscriptores de las guías: aceptó "contenido de entrenamiento", no ofertas (decidido por Lucas el 6-dic-2026: oferta solo del plan anual, sin cupón, y lista de guías fuera).
 // Prueba sin enviar: POST con x-internal-secret y ?modo=recuento → solo devuelve agregados.
 const { guardScheduled, isInternalCall } = require('./lib/auth');
 const { sendEmail, emailsEnabled } = require('./lib/email');
