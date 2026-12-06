@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { canSendMessage } from '../lib/profiles'
+import { getHoyMadrid } from '../lib/fechas'
 
 describe('Límites plan Free', () => {
   it('usuario Pro siempre puede enviar mensajes', async () => {
@@ -9,14 +10,14 @@ describe('Límites plan Free', () => {
   })
 
   it('usuario Free puede enviar si no ha llegado al límite', async () => {
-    const today = new Date().toISOString().split('T')[0]
+    const today = getHoyMadrid()
     const profile = { plan: 'free', messages_today: 5, last_message_date: today }
     const result = await canSendMessage(profile)
     expect(result).toBe(true)
   })
 
   it('usuario Free no puede enviar si ha llegado al límite', async () => {
-    const today = new Date().toISOString().split('T')[0]
+    const today = getHoyMadrid()
     const profile = { plan: 'free', messages_today: 25, last_message_date: today }
     const result = await canSendMessage(profile)
     expect(result).toBe(false)

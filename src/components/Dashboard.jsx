@@ -157,6 +157,7 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
   const esDescanso = sesionHoy?.tipo?.toLowerCase() === 'descanso' || sesionHoy?.tipo?.toLowerCase() === 'rest'
   const esSesionTest = sesionHoy?.tipo_semana === 'diagnostico' && !esDescanso && sesionHoy?.intensidad !== 'suave'
 
+  const primeraSesionPendiente = !!plan?.sesiones && !plan.sesiones.some(s => s.completada)
   const todayIdx = DIAS_ORDEN.indexOf(today)
   const siguiente = plan?.sesiones?.find(s => {
     const idx = DIAS_ORDEN.indexOf(s.dia)
@@ -765,6 +766,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                     </p>
                   )}
                 </div>
+              )}
+
+              {/* Primera sesión: explicar que marcarla es rápido y para qué sirve */}
+              {primeraSesionPendiente && !sesionHoy.completada && !esDescanso && !completando && (
+                <p data-testid="hint-primera-sesion" style={{ fontSize: 13, color: 'var(--muted-foreground)', marginBottom: 12, maxWidth: 320, lineHeight: 1.5 }}>
+                  Esta es tu primera sesión. Al terminar, márcala en 10 segundos: así tu coach ajusta el resto de la semana a cómo te ha ido.
+                </p>
               )}
 
               {/* Complete button / RPE picker */}
