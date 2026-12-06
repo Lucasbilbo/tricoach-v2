@@ -191,6 +191,16 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 - Cada carrusel se convierte en un Reel (vídeo vertical con texto, sin música para evitar problemas de derechos, ~33 s) con `scripts/instagram/generar-reels.py`. Se publica el día siguiente al carrusel (martes, jueves y sábado 17:07 UTC) con `instagram-reel` + `instagram-reel-background`. Primeros Reels: 8, 10 y 12 de diciembre.
 - Sin verificar en producción: depende del mismo token; el primer Reel real es el martes 8-dic ~18:07 (Madrid). Si Instagram rechaza el vídeo, llega aviso por email.
 
+## 2026-12-06 (domingo, noche) — SEO de lo existente
+**Datos (Search Console, semana 23-nov, solo agregados)**: 121 impresiones y 0 clics. Páginas con más impresiones: `maraton-valencia` (33, pos. 54), `plan-media-maraton` (26, pos. 62), `preparar-primer-triatlon` (23, pos. 65), `calculadora-ritmo-maraton` (14, pos. 21), `entrenamiento-series-running` (10, pos. 48). Con posiciones de 20 a 70 el problema no es el CTR sino el posicionamiento y la visibilidad interna; por eso se ataca el enlazado y la cobertura de preguntas, además de títulos.
+**Hecho**
+- Enlazado interno: las guías nuevas tenían 1-3 enlaces entrantes (las antiguas, 45). `scripts/enlazado-guias.js` sustituye el pie de 14 enlaces por un bloque con las 43 guías y herramientas agrupadas por tema, en las 45 páginas. Idempotente; una guía nueva se añade a `GRUPOS`. Test `enlazado-guias.test.js`.
+- FAQPage (JSON-LD) en 5 guías que tenían FAQ visible sin marcar (media maratón, Hyrox, triatlón, primer triatlón, zona 2) y FAQ visible + JSON-LD nueva en Maratón Valencia, Madrid y Barcelona (solo datos que ya estaban en la página).
+- Títulos y descripciones alineados con las consultas reales: `maraton-valencia`, `maraton-madrid`, `maraton-barcelona`, `plan-media-maraton`, `calculadora-ritmo-maraton`, `entrenamiento-series-running`, `natacion-para-triatlon`.
+- Canibalización Valencia vs media maratón: la FAQ de las páginas de maratón remite a `plan-media-maraton` para quien prepara la media.
+- Valencia: la fecha ya no lleva el año (hoy es el primer domingo de diciembre de 2026); confirmar fecha 2027 en la web oficial antes de poner otra.
+**Sin resolver**: no hay acceso directo a qué 18 páginas están sin indexar (la tabla solo guarda las 12 con impresiones); el enlazado y IndexNow (lastmod actualizado en 45 páginas) son la palanca disponible. `limits.test.js` falla en main antes de este cambio (dependiente de fecha/entorno).
+
 ## 2026-12-06 (domingo, noche) — Activación: del alta a la primera sesión
 **Medido (solo agregados, sin coaches ni atletas del dashboard; desde 15-jun):** ~42 altas, ~33 hacen onboarding, ~31 tienen plan, **1 ha marcado alguna sesión**. De las 20 altas con onboarding desde septiembre, solo 4 tenían plan en la primera hora (18 lo tienen algún día), y 3 llegaron a una segunda semana de plan.
 **Lectura:** la fuga está entre "onboarding hecho" y "plan visto/primera sesión marcada". La bienvenida exigía escribir "generar" y luego decía "pulsa Plan en el menú" (sin botón).
