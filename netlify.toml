@@ -811,3 +811,14 @@
   from = "/entrenador-personal-plan-pdf-o-app-ia"
   to = "/entrenador-personal-plan-pdf-o-app-ia.html"
   status = 200
+
+[[redirects]]
+  from = "/guias.html"
+  to = "/guias"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guias"
+  to = "/guias.html"
+  status = 200

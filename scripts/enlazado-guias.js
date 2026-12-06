@@ -58,6 +58,7 @@ const GRUPOS = [
     ['objetivos-running-nuevo-ano', 'Objetivos de running para el nuevo año'],
     ['calendario-carreras-a-b-c', 'Calendario de carreras A, B y C'],
     ['entrenador-personal-plan-pdf-o-app-ia', 'Entrenador personal, plan PDF o app de IA'],
+    ['guias', 'Todas las guías y herramientas'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],
