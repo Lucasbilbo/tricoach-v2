@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { analizarCaptura, capturasRestantes, LIMITE_SEMANAL_FREE } from '../lib/captura'
 import { track } from '../lib/analytics'
 import { completarSesion } from '../lib/plans'
+import { useEscape } from '../lib/useEscape'
 
 const RPE_COLORS = {
   1: '#22c55e', 2: '#22c55e', 3: '#22c55e',
@@ -22,6 +23,7 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
   const [notas, setNotas] = useState('')
   const [saving, setSaving] = useState(false)
   const [errorGuardar, setErrorGuardar] = useState(false)
+  useEscape(onClose)
   const [stravaLoading, setStravaLoading] = useState(false)
   const [stravaImportado, setStravaImportado] = useState(false)
   // Captura del entreno: 'idle' | 'leyendo' | 'leida' | 'error'
@@ -130,8 +132,13 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
       }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Completar sesión"
         onClick={e => e.stopPropagation()}
         style={{
+          maxHeight: '92vh',
+          overflowY: 'auto',
           background: 'var(--card)',
           borderRadius: '20px 20px 0 0',
           padding: '24px 20px 32px',
