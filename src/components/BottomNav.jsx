@@ -65,7 +65,7 @@ const tabs = [
 
 export default function BottomNav({ currentScreen, onNavigate, hasNewMessages = false }) {
   return (
-    <nav style={{
+    <nav aria-label="Navegación principal" style={{
       position: 'fixed',
       bottom: 0, left: 0, right: 0,
       background: 'oklch(0.13 0.01 60 / 0.96)',
@@ -83,6 +83,8 @@ export default function BottomNav({ currentScreen, onNavigate, hasNewMessages = 
           <button
             key={id}
             onClick={() => onNavigate(id)}
+            aria-current={active ? 'page' : undefined}
+            aria-label={isCoach && hasNewMessages ? `${label} (mensaje nuevo)` : label}
             style={{
               flex: 1,
               display: 'flex',

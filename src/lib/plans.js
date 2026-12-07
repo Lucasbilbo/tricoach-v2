@@ -152,12 +152,14 @@ export async function completarSesion(planId, dia, campos = {}) {
 
   const volumenReal = calcularVolumenReal(sesiones)
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('plans')
     .update({ sesiones, volumen_real_min: volumenReal })
     .eq('id', planId)
     .select()
     .maybeSingle()
+
+  if (error) throw new Error(error.message || 'No se pudo guardar la sesión')
 
   if (data) registrarSesionCompletada(plan.sesiones)
 

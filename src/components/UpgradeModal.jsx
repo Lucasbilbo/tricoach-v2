@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { track } from '../lib/analytics'
+import { useEscape } from '../lib/useEscape'
 
 const PRICES = [
   {
@@ -20,6 +21,7 @@ const PRICES = [
 ]
 
 export default function UpgradeModal({ userId, onClose }) {
+  useEscape(onClose)
   const [loading, setLoading] = useState(null)
   const [errorToast, setErrorToast] = useState(false)
 
@@ -70,8 +72,13 @@ export default function UpgradeModal({ userId, onClose }) {
       }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Hazte Pro"
         onClick={e => e.stopPropagation()}
         style={{
+          maxHeight: '90vh',
+          overflowY: 'auto',
           background: 'var(--card)',
           border: '1px solid var(--border)',
           borderRadius: 'var(--radius)',

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { analizarCaptura, capturasRestantes, LIMITE_SEMANAL_FREE } from '../lib/captura'
 import { track } from '../lib/analytics'
 import { completarSesion } from '../lib/plans'
+import { useEscape } from '../lib/useEscape'
 
 const RPE_COLORS = {
   1: '#22c55e', 2: '#22c55e', 3: '#22c55e',
@@ -21,6 +22,8 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
   const [fcMedia, setFcMedia] = useState('')
   const [notas, setNotas] = useState('')
   const [saving, setSaving] = useState(false)
+  const [errorGuardar, setErrorGuardar] = useState(false)
+  useEscape(onClose)
   const [stravaLoading, setStravaLoading] = useState(false)
   const [stravaImportado, setStravaImportado] = useState(false)
   // Captura del entreno: 'idle' | 'leyendo' | 'leida' | 'error'
@@ -93,6 +96,7 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
 
   async function guardar(soloMarcar) {
     setSaving(true)
+    setErrorGuardar(false)
     try {
       const campos = { rpe }
       if (!soloMarcar) {
@@ -102,10 +106,12 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
         if (notas.trim()) campos.notas_usuario = notas.trim()
       }
       const updated = await completarSesion(planId, sesion.dia, campos)
+      if (!updated) throw new Error('No se pudo guardar')
       onComplete(updated)
-    } catch {
-      // silently close — caller handles UI state
-      onClose()
+    } catch (e) {
+      // Antes se cerraba en silencio y el usuario creía haber guardado: ahora se queda abierto con aviso.
+      console.error('Error al guardar la sesión:', e)
+      setErrorGuardar(true)
     } finally {
       setSaving(false)
     }
@@ -126,8 +132,13 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
       }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Completar sesión"
         onClick={e => e.stopPropagation()}
         style={{
+          maxHeight: '92vh',
+          overflowY: 'auto',
           background: 'var(--card)',
           borderRadius: '20px 20px 0 0',
           padding: '24px 20px 32px',
@@ -370,6 +381,12 @@ export default function ModalCompletarSesion({ sesion, planId, profile, onClose,
             }}
           />
         </div>
+
+        {errorGuardar && (
+          <p role="alert" style={{ fontSize: 13, color: 'var(--destructive)', marginBottom: 10 }}>
+            No se pudo guardar la sesión. Revisa la conexión e inténtalo de nuevo; tus datos siguen aquí.
+          </p>
+        )}
 
         {/* Actions */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

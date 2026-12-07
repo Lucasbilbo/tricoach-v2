@@ -1109,9 +1109,10 @@ export default function WeeklyPlan({ userId, profile, plan, onPlanUpdate, onSess
                         border: 'none',
                         color: 'var(--muted-foreground)',
                         fontFamily: 'var(--font-sans)',
-                        fontSize: 11,
+                        fontSize: 12,
                         cursor: 'pointer',
-                        padding: '2px 0',
+                        padding: '8px 0',
+                        minHeight: 36,
                         textDecoration: 'underline',
                       }}
                     >
@@ -1125,13 +1126,15 @@ export default function WeeklyPlan({ userId, profile, plan, onPlanUpdate, onSess
                   ) : sesion.tipo !== 'Descanso' && !esSemanaPasada && !esPasadoEnSemanaActual && (
                     <button
                       onClick={() => setSesionParaCompletar({ ...sesion, fecha: sesionFecha })}
+                      aria-label={`Completar la sesión del ${sesion.dia}`}
                       style={{
                         background: 'var(--secondary)',
                         border: '1px solid var(--border)',
                         borderRadius: 8,
                         color: 'var(--foreground)',
-                        fontSize: 12,
-                        padding: '5px 10px',
+                        fontSize: 13,
+                        padding: '8px 12px',
+                        minHeight: 40,
                         cursor: 'pointer',
                         fontFamily: 'var(--font-sans)',
                         whiteSpace: 'nowrap',

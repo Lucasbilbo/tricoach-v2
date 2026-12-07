@@ -4,6 +4,7 @@ import { testimonioCerrado } from '../lib/testimonio'
 import { haCompletadoSesion, invitacionHoyCerrada } from '../lib/invitacion'
 import { useState } from 'react'
 import { completarSesion, autoAdjustPlan, generatePlan } from '../lib/plans'
+import { semanaDelCiclo } from '../lib/cycles'
 import SesionesPendientes from './SesionesPendientes'
 import { diaHoy, hoyLocal, sesionesPendientes, claveDescarte, textoSemanaPasada, mensajeCierre } from '../lib/hoy'
 import { checkShouldAdjust } from '../lib/autoAdjust'
@@ -532,7 +533,7 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
 
         {/* Macrocycle bar */}
         {!loading && activeCycle && (() => {
-          const semanaActual = Math.max(1, Math.round((new Date() - new Date(activeCycle.fecha_inicio)) / (7 * 24 * 60 * 60 * 1000)) + 1)
+          const semanaActual = semanaDelCiclo(activeCycle.fecha_inicio, hoyLocal())
           const faseActual = activeCycle.fases?.find(f => semanaActual >= f.sem_inicio && semanaActual <= f.sem_fin) || activeCycle.fases?.[0]
           const esDescargaW = faseActual && faseActual.nombre !== 'taper' && semanaActual % 4 === 0
           const semanasRestantes = Math.max(0, activeCycle.semanas_totales - semanaActual)
@@ -581,14 +582,6 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
             </div>
           )
         })()}
-
-        {!loading && plan && (
-          <SesionesPendientes
-            sesiones={pendientes}
-            onMarcar={(dia, r) => completarYAjustar(dia, { rpe: r })}
-            onDescartar={descartarPendiente}
-          />
-        )}
 
         {/* ── HERO CARD — sesión de hoy ── */}
         {!loading && sesionHoy && (
@@ -961,6 +954,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                 )
               )}
             </div>
+
+            {/* Sesiones pasadas sin marcar: debajo de la de hoy para no tapar la acción principal */}
+            <SesionesPendientes
+              sesiones={pendientes}
+              onMarcar={(dia, r) => completarYAjustar(dia, { rpe: r })}
+              onDescartar={descartarPendiente}
+            />
 
             {/* ── TRACKER SEMANAL ── */}
             {plan.sesiones && (() => {
