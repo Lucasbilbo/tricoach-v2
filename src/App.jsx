@@ -1,22 +1,22 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { supabase } from './lib/supabase'
 import { getProfile, createProfile, updateProfile } from './lib/profiles'
 import { getPlanActual, getPlanProximaSemana, getHistorialPlanes, generatePlan, completarSesion, getNextWeekStart, esFormatoAntiguo } from './lib/plans'
 import { esCicloCompletado } from './lib/cycles'
 import Login from './components/Login'
-import Onboarding from './components/Onboarding'
-import Chat from './components/Chat'
-import WeeklyPlan from './components/WeeklyPlan'
-import EditProfile from './components/EditProfile'
+const Onboarding = lazy(() => import('./components/Onboarding'))
+const Chat = lazy(() => import('./components/Chat'))
+const WeeklyPlan = lazy(() => import('./components/WeeklyPlan'))
+const EditProfile = lazy(() => import('./components/EditProfile'))
 import StravaConnect from './components/StravaConnect'
 import BottomNav from './components/BottomNav'
 import CookieBanner from './components/CookieBanner'
-import UpgradeModal from './components/UpgradeModal'
+const UpgradeModal = lazy(() => import('./components/UpgradeModal'))
 import Dashboard from './components/Dashboard'
-import Progress from './components/Progress'
-import SessionDetail from './components/SessionDetail'
+const Progress = lazy(() => import('./components/Progress'))
+const SessionDetail = lazy(() => import('./components/SessionDetail'))
 import ErrorBoundary from './components/ErrorBoundary'
-import WelcomeGuide from './components/WelcomeGuide'
+const WelcomeGuide = lazy(() => import('./components/WelcomeGuide'))
 import { enPrueba, diasPruebaRestantes } from './lib/planEfectivo'
 import TrialBanner from './components/TrialBanner'
 import { track } from './lib/analytics'
@@ -341,18 +341,21 @@ function App() {
 
   if (!profile?.deporte) {
     return (
-      <Onboarding
-        userId={session.user.id}
-        onComplete={async () => {
-          await loadOrCreateProfile(session.user)
-          setCurrentScreen('coach')
-        }}
-      />
+      <Suspense fallback={null}>
+        <Onboarding
+          userId={session.user.id}
+          onComplete={async () => {
+            await loadOrCreateProfile(session.user)
+            setCurrentScreen('coach')
+          }}
+        />
+      </Suspense>
     )
   }
 
   return (
     <div style={{ background: 'var(--background)', minHeight: '100vh' }}>
+      <Suspense fallback={null}>
       {upgradeSuccess && (
         <div style={{
           position: 'fixed',
@@ -678,6 +681,7 @@ function App() {
           onClose={() => setShowUpgradeModal(false)}
         />
       )}
+      </Suspense>
     </div>
   )
 }
