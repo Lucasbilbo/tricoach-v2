@@ -237,7 +237,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
 
     } catch (error) {
       console.error('Error:', error)
-      setMessages((prev) => [...prev, { role: 'assistant', content: 'Hubo un error al conectar con el coach. Inténtalo de nuevo.' }])
+      setMessages((prev) => [...prev, { role: 'assistant', content: 'Hubo un error al conectar con el coach. Inténtalo de nuevo.', local: true }])
     } finally {
       setLoading(false)
     }
