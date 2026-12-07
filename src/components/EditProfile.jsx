@@ -1,3 +1,4 @@
+import { useEscape } from '../lib/useEscape'
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { enPrueba, diasPruebaRestantes } from '../lib/planEfectivo'
@@ -83,6 +84,10 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
   const [nuevaCarrera, setNuevaCarrera] = useState({ nombre: '', fecha: '', tipo: 'running' })
   const [saving, setSaving] = useState(false)
   const [abriendoPortal, setAbriendoPortal] = useState(false)
+  const [cancelando, setCancelando] = useState(false) // paso propio antes del portal: ¿por qué te vas?
+  const [motivoBaja, setMotivoBaja] = useState('')
+  const [comentarioBaja, setComentarioBaja] = useState('')
+  useEscape(() => setCancelando(false))
   const [savingRendimiento, setSavingRendimiento] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
@@ -112,6 +117,21 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
       showToast('No se pudo abrir la gestión de la suscripción. Escribe a coach@getricoach.com.', 'error')
     }
     setAbriendoPortal(false)
+  }
+
+  // Cuenta el motivo (opcional) y sigue al portal de Stripe. Si guardar falla, no se bloquea la cancelación.
+  async function continuarCancelacion(contar) {
+    if (contar && (motivoBaja || comentarioBaja.trim())) {
+      try {
+        await fetch('/.netlify/functions/motivo-baja', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: profile.id, motivo: motivoBaja, comentario: comentarioBaja }),
+        })
+      } catch { /* el motivo es opcional */ }
+    }
+    setCancelando(false)
+    handlePortal()
   }
 
   async function handleSave() {
@@ -432,6 +452,46 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
             <p style={{ fontSize: 12, color: 'var(--muted-foreground)', marginTop: 6 }}>
               Tarjeta, facturas y cancelación, en la página segura de Stripe.
             </p>
+            <button
+              onClick={() => setCancelando(true)}
+              disabled={abriendoPortal}
+              style={{ background: 'none', border: 'none', padding: 0, color: 'var(--muted-foreground)', fontFamily: 'var(--font-sans)', fontSize: 12, textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              Quiero cancelar mi suscripción
+            </button>
+            {cancelando && (
+              <div role="dialog" aria-modal="true" aria-labelledby="cancelar-titulo" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+                <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20, width: '100%', maxWidth: 420 }}>
+                  <h2 id="cancelar-titulo" style={{ fontSize: 22, marginBottom: 6 }}>Sentimos que te vayas</h2>
+                  <p style={{ fontSize: 13, color: 'var(--muted-foreground)', marginBottom: 12 }}>
+                    Si quieres, cuéntanos por qué. Lo leemos y nos ayuda a mejorar. Es opcional.
+                  </p>
+                  <label htmlFor="baja-motivo" style={labelStyle}>Motivo</label>
+                  <select id="baja-motivo" style={inputStyle} value={motivoBaja} onChange={e => setMotivoBaja(e.target.value)}>
+                    <option value="">Prefiero no decirlo</option>
+                    <option value="too_expensive">Es demasiado caro</option>
+                    <option value="unused">No lo uso lo suficiente</option>
+                    <option value="missing_features">Faltan funciones que necesito</option>
+                    <option value="low_quality">La calidad no me convence</option>
+                    <option value="too_complex">Es demasiado complicado</option>
+                    <option value="switched_service">Me paso a otro servicio</option>
+                    <option value="other">Otro motivo</option>
+                  </select>
+                  <label htmlFor="baja-comentario" style={{ ...labelStyle, marginTop: 10 }}>
+                    {motivoBaja === 'other' ? 'Cuéntanos cuál' : 'Algo más que quieras decirnos'}
+                  </label>
+                  <textarea id="baja-comentario" style={{ ...inputStyle, minHeight: 80, resize: 'vertical' }} maxLength={600} value={comentarioBaja} onChange={e => setComentarioBaja(e.target.value)} />
+                  <div style={{ display: 'flex', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
+                    <button onClick={() => continuarCancelacion(true)} style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 14px', fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                      Continuar a Stripe
+                    </button>
+                    <button onClick={() => setCancelando(false)} style={{ background: 'var(--secondary)', color: 'var(--foreground)', border: '1px solid var(--border)', borderRadius: 8, padding: '10px 14px', fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
+                      Volver
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 

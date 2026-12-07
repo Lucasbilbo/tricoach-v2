@@ -3,6 +3,9 @@
 > Última actualización: 5 noviembre 2026 (reactivación del coach)
 > Última auditoría: noviembre 2026 (doc "Auditoría TriCoach v2 — noviembre 2026" en el Project)
 
+## 🚪 MOTIVO DE CANCELACIÓN (7 diciembre 2026)
+- Se cancela en el portal de Stripe. Dos fuentes, una tabla `motivos_baja` (**migración 022, pendiente de aplicar por Lucas**): (1) `stripe-webhook` lee `cancellation_details.feedback/comment` de `customer.subscription.updated/deleted` (una fila por suscripción, el 409 se ignora); (2) paso propio en EditProfile ("Quiero cancelar mi suscripción": motivo + texto libre, opcional) → function `motivo-baja`. Ambos avisan a `ALERT_EMAIL` con el motivo. Lectura: `scripts/motivos-baja.sql`. Lógica pura y test: `lib/motivos-baja.js`, `motivos-baja.test.js`. Sin emails ni nombres en la tabla.
+
 ## 🔁 HOY PARA RETENER (7 diciembre 2026) — detalle en `tasks/ventas-bitacora.md`
 - `Dashboard` crea el plan de la semana en un toque (con resumen de la pasada), `SesionesPendientes` marca sesiones olvidadas (siempre por `completarSesion`), cierre con "Cuéntale al coach", aviso si guardar falla. Lógica pura en `src/lib/hoy.js` (día local del dispositivo, no Madrid: el perfil no tiene zona horaria). Test `hoy.test.js`.
 
