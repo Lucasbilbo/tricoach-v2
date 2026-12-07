@@ -1,3 +1,4 @@
+import Icono from './Icons'
 import { useState, useEffect, useRef } from 'react'
 import { getMessages, saveMessage } from '../lib/messages'
 import { canSendMessage, mensajesHoy, limiteDiario, LIMITE_DIARIO } from '../lib/profiles'
@@ -34,9 +35,9 @@ function renderMarkdown(text) {
 }
 
 const DEPORTE_LABELS = {
-  triatlon: '🏊 Triatlón',
-  running: '🏃 Running',
-  hyrox: '💪 Hyrox',
+  triatlon: 'Triatlón',
+  running: 'Running',
+  hyrox: 'Hyrox',
 }
 
 const SendIcon = () => (
@@ -126,6 +127,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
     // generaba y lo que contaba no llegaba al plan.
     if (welcomeOnboarding) {
       setWelcomeOnboarding(null)
+      localStorage.removeItem('onboarding_just_completed')
       const texto = userMessage.trim()
       const soloConfirmacion = GENERAR_RE.test(texto) && texto.split(/\s+/).length <= 3
       const esPregunta = texto.includes('?')
@@ -260,8 +262,8 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
   useEffect(() => {
     const nombre = localStorage.getItem('onboarding_just_completed')
     if (nombre) {
+      // Se borra al enviar el primer mensaje (no aquí): la guía de bienvenida recorre otras pestañas y el chat se vuelve a montar.
       setWelcomeOnboarding(nombre)
-      localStorage.removeItem('onboarding_just_completed')
     }
   }, [])
 
@@ -567,7 +569,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   flexShrink: 0,
                 }}
               >
-                {vozActiva ? '🔊' : '🔇'}
+                <Icono nombre={vozActiva ? 'altavoz' : 'silencio'} size={20} color="var(--foreground)" />
               </button>
             )}
             {noPaga && onShowUpgrade && (
@@ -604,11 +606,11 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   cursor: 'pointer',
                 }}
               >
-                <option value="cercano">😊 Cercano</option>
-                <option value="estricto">💪 Estricto</option>
-                <option value="gracioso">😄 Gracioso</option>
-                <option value="motivador">🔥 Motivador</option>
-                <option value="cientifico">🔬 Científico</option>
+                <option value="cercano">Cercano</option>
+                <option value="estricto">Estricto</option>
+                <option value="gracioso">Gracioso</option>
+                <option value="motivador">Motivador</option>
+                <option value="cientifico">Científico</option>
               </select>
             )}
           </div>
@@ -652,7 +654,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
             </div>
           ) : visibleMessages.length === 0 && (
             <div style={{ textAlign: 'center', color: 'var(--muted-foreground)', marginTop: 48 }}>
-              <div style={{ fontSize: 40, marginBottom: 12 }}>💬</div>
+              <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'center', color: 'var(--muted-foreground)' }}><Icono nombre="chat" size={40} strokeWidth={1.5} /></div>
               <p style={{ fontSize: 15, marginBottom: 20 }}>Cuéntame cómo va el entrenamiento</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
                 {sugerencias.map((s, i) => (
@@ -758,7 +760,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                     lineHeight: 1.6,
                     whiteSpace: 'pre-wrap',
                   }}>
-                    {msg.content}
+                    {msg.role === 'user' && msg.content === 'generar' ? 'Crear mi plan' : msg.content}
                   </span>
                 )}
                 {msg.cta === 'ver-sesion' && onNavigate && (
