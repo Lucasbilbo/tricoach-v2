@@ -583,14 +583,6 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
           )
         })()}
 
-        {!loading && plan && (
-          <SesionesPendientes
-            sesiones={pendientes}
-            onMarcar={(dia, r) => completarYAjustar(dia, { rpe: r })}
-            onDescartar={descartarPendiente}
-          />
-        )}
-
         {/* ── HERO CARD — sesión de hoy ── */}
         {!loading && sesionHoy && (
           <>
@@ -962,6 +954,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                 )
               )}
             </div>
+
+            {/* Sesiones pasadas sin marcar: debajo de la de hoy para no tapar la acción principal */}
+            <SesionesPendientes
+              sesiones={pendientes}
+              onMarcar={(dia, r) => completarYAjustar(dia, { rpe: r })}
+              onDescartar={descartarPendiente}
+            />
 
             {/* ── TRACKER SEMANAL ── */}
             {plan.sesiones && (() => {
