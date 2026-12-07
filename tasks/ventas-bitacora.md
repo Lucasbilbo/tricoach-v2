@@ -278,3 +278,8 @@ Calidad antes que número: 18 cambios con impacto real, sin relleno.
 - **Fiabilidad**: el error de conexión del coach ya no se reenvía al modelo como respuesta suya; la suscripción de Supabase ya no recarga perfil y plan cada vez que la pestaña recupera el foco y se desuscribe.
 - Probado en navegador a 390 px con datos simulados (Hoy, completar, fallo al guardar, sesiones pendientes, sin plan, Plan, Coach, Progreso, Perfil): sin desbordes ni errores de página.
 - Sin emails, Stripe, precios, env ni migraciones.
+
+## 2026-12-07 (lunes) — Cola de Instagram del 18-ene al 26-feb
+- 18 carruseles nuevos (lun/mié/vie del 18-ene al 26-feb) con sus 18 Reels (publicación el día siguiente, hasta el 27-feb). Cada uno enlaza a una guía o calculadora existente: cuánto correr, frío y lluvia, ritmo de carrera, fuerza, lesiones, sueño, primer 5K, cadencia, nutrición, recuperación, natación, bici, taper, series, volver tras parar, comparativa entrenador/PDF/app, zonas de pulso y predictor de tiempos.
+- Contenido solo de lo que dicen las guías (sin cifras de usuarios, sin fechas de carreras, sin Strava, sin precios ni oferta: la campaña de enero va por email). Las de salud avisan de que no sustituyen a un profesional sanitario.
+- Cola cubierta hasta el 26-feb; el vigilante avisará cuando queden <4 días. Falta cola desde el 1-mar.

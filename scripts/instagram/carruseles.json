@@ -780,5 +780,833 @@
     ],
     "caption": "Para un primer triatlón no hace falta gastar mucho: algo con lo que nadar, una bici en buen estado con casco y zapatillas para correr. Lo demás puede esperar.\n\nLee siempre el reglamento de tu prueba: la organización indica qué es obligatorio.\n\nLa guía está en el enlace de la bio.\n\n¿Cuál es tu primera prueba?",
     "hashtags": "#triatlon #primertriatlon #material #principiantes #natacion #ciclismo #running #tricoachai"
+  },
+  {
+    "id": "cuanto-correr",
+    "fecha": "2027-01-18",
+    "guia": "cuanto-correr-por-semana",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · RUNNING",
+        "titulo": "¿Cuánto correr por semana?",
+        "sub": "Menos obsesión con los kilómetros"
+      },
+      {
+        "kicker": "PRIMERO",
+        "titulo": "Mide en minutos",
+        "texto": "Un kilómetro con cuesta o con calor cuesta más que uno llano. El tiempo refleja mejor la carga."
+      },
+      {
+        "kicker": "DESDE CERO",
+        "titulo": "Tres sesiones cortas",
+        "texto": "Alterna caminar y correr. La constancia pesa más que el volumen."
+      },
+      {
+        "kicker": "YA CORRES 30 MIN",
+        "titulo": "Tres días a la semana",
+        "texto": "Una sola sesión algo más exigente y el resto suave."
+      },
+      {
+        "kicker": "PARA SUBIR",
+        "titulo": "Cambia una cosa cada vez",
+        "texto": "Más frecuencia o más duración, no las dos a la vez."
+      },
+      {
+        "kicker": "SEÑAL DE ALTO",
+        "titulo": "No subas con dolor",
+        "texto": "Si un dolor no desaparece al día siguiente, no toca aumentar."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tu volumen",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/cuanto-correr-por-semana"
+      }
+    ],
+    "caption": "El volumen correcto es el que puedes sostener semanas sin dolor, con la mayor parte de las sesiones suaves. Cada tres o cuatro semanas, una de descarga.\n\nLa guía está en el enlace de la bio.\n\n¿Cuántos días corres ahora a la semana?",
+    "hashtags": "#running #correr #volumen #entrenamiento #principiantes #corredores #planificacion #tricoachai"
+  },
+  {
+    "id": "frio-lluvia",
+    "fecha": "2027-01-20",
+    "guia": "entrenar-con-frio-y-lluvia",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · INVIERNO",
+        "titulo": "Entrenar con frío y lluvia",
+        "sub": "Seguir sin pasarlo mal"
+      },
+      {
+        "kicker": "LA REGLA",
+        "titulo": "Vístete para el segundo km",
+        "texto": "Si sales calentito de casa, a los diez minutos tendrás calor."
+      },
+      {
+        "kicker": "CAPAS",
+        "titulo": "Varias finas, no una gorda",
+        "texto": "Camiseta técnica, capa intermedia solo si hace falta y un cortavientos."
+      },
+      {
+        "kicker": "EVITA",
+        "titulo": "El algodón",
+        "texto": "Se empapa, se enfría y se queda pegado a la piel."
+      },
+      {
+        "kicker": "CALENTAR",
+        "titulo": "Un poco más de tiempo",
+        "texto": "Con frío el cuerpo tarda más en entrar en calor."
+      },
+      {
+        "kicker": "CUÁNDO CAMBIAR",
+        "titulo": "Hielo, tormenta o viento fuerte",
+        "texto": "Pasar a interior no es una derrota: es entrenar con cabeza."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Constancia en invierno",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/entrenar-con-frio-y-lluvia"
+      }
+    ],
+    "caption": "Con la ropa adecuada y un calentamiento más largo, el frío no impide entrenar bien. Y cuando hay hielo o tormenta, cambiar la sesión por una de interior es la decisión inteligente.\n\nLa guía está en el enlace de la bio.\n\n¿Sales con lluvia o te vas a la cinta?",
+    "hashtags": "#running #invierno #frio #lluvia #entrenamiento #ciclismo #triatlon #corredores #tricoachai"
+  },
+  {
+    "id": "ritmo-carrera",
+    "fecha": "2027-01-22",
+    "guia": "estrategia-ritmo-carrera",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · CARRERA",
+        "titulo": "Cómo repartir el ritmo",
+        "sub": "El error más caro es salir rápido"
+      },
+      {
+        "kicker": "EL PROBLEMA",
+        "titulo": "Salir rápido se siente bien",
+        "texto": "Los primeros kilómetros engañan, y el desplome llega después."
+      },
+      {
+        "kicker": "CONSTANTE",
+        "titulo": "Mismo ritmo de principio a fin",
+        "texto": "Funciona en recorridos llanos si conoces tus ritmos."
+      },
+      {
+        "kicker": "NEGATIVO",
+        "titulo": "Segunda mitad igual o algo más rápida",
+        "texto": "La opción más recomendable en una primera media o maratón."
+      },
+      {
+        "kicker": "POR ESFUERZO",
+        "titulo": "Cuando hay cuestas o viento",
+        "texto": "Mantén el esfuerzo estable y deja que el reloj varíe."
+      },
+      {
+        "kicker": "TU OBJETIVO",
+        "titulo": "Parte de un tiempo reciente",
+        "texto": "No de la marca que te gustaría hacer."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Planifica tu carrera",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/estrategia-ritmo-carrera"
+      }
+    ],
+    "caption": "Dos corredores con la misma forma pueden hacer tiempos muy distintos según cómo reparten el esfuerzo. Sal algo más conservador que tu objetivo y aprieta al final si te queda.\n\nLa guía está en el enlace de la bio.\n\n¿Eres de salir rápido o de guardar?",
+    "hashtags": "#running #ritmo #carrera #maraton #mediamaraton #10k #estrategia #corredores #tricoachai"
+  },
+  {
+    "id": "fuerza-runners",
+    "fecha": "2027-01-25",
+    "guia": "entrenamiento-fuerza-corredores",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · FUERZA",
+        "titulo": "Fuerza para corredores",
+        "sub": "Dos sesiones a la semana bastan"
+      },
+      {
+        "kicker": "POR QUÉ",
+        "titulo": "Correr es repetir un gesto",
+        "texto": "Un músculo y un tendón más fuertes toleran mejor miles de zancadas."
+      },
+      {
+        "kicker": "CUÁNTO",
+        "titulo": "2 sesiones de 30 a 40 minutos",
+        "texto": "Suficiente para la mayoría de corredores y triatletas aficionados."
+      },
+      {
+        "kicker": "QUÉ",
+        "titulo": "Una pierna, cadera, gemelo y core",
+        "texto": "Son los ejercicios que más rinden para correr."
+      },
+      {
+        "kicker": "CARGA",
+        "titulo": "Termina con 2-3 repeticiones en reserva",
+        "texto": "Fuerte, pero sin llegar al fallo."
+      },
+      {
+        "kicker": "CUÁNDO",
+        "titulo": "Lejos de tus sesiones de calidad",
+        "texto": "No juntes piernas cansadas con series o tirada larga."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Más fuerte, menos lesiones",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/entrenamiento-fuerza-corredores"
+      }
+    ],
+    "caption": "La fuerza no sustituye a correr, pero ayuda a tolerar el volumen y a que los tendones se resientan menos.\n\nLa guía está en el enlace de la bio.\n\n¿Haces fuerza o la vas dejando?",
+    "hashtags": "#running #fuerza #gimnasio #corredores #triatlon #prevencion #entrenamiento #tricoachai"
+  },
+  {
+    "id": "lesiones",
+    "fecha": "2027-01-27",
+    "guia": "prevenir-lesiones-corredor",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · SALUD",
+        "titulo": "Prevenir lesiones al correr",
+        "sub": "Casi todas siguen el mismo patrón"
+      },
+      {
+        "kicker": "EL PATRÓN",
+        "titulo": "La carga sube más rápido que la adaptación",
+        "texto": "En cada kilómetro das más de mil pasos."
+      },
+      {
+        "kicker": "1",
+        "titulo": "Progresa poco a poco",
+        "texto": "Cambia una variable cada vez y descarga cada pocas semanas."
+      },
+      {
+        "kicker": "2",
+        "titulo": "Más días fáciles que duros",
+        "texto": "Reparte la intensidad: no todo puede ser exigente."
+      },
+      {
+        "kicker": "3",
+        "titulo": "Fuerza dos veces por semana",
+        "texto": "Tendones y músculos más preparados."
+      },
+      {
+        "kicker": "DOLOR",
+        "titulo": "Si va a más, para",
+        "texto": "Y si es localizado en un hueso, consulta con un profesional sanitario."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Corre más tiempo",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/prevenir-lesiones-corredor"
+      }
+    ],
+    "caption": "Zapatillas cómodas, buen sueño y comer lo suficiente también cuentan. Esta guía es informativa y no sustituye a un profesional sanitario.\n\nLa guía está en el enlace de la bio.\n\n¿Qué molestia se te repite más?",
+    "hashtags": "#running #lesiones #prevencion #corredores #salud #entrenamiento #fuerza #tricoachai"
+  },
+  {
+    "id": "sueno",
+    "fecha": "2027-01-29",
+    "guia": "dormir-y-rendimiento-deportivo",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · RECUPERACIÓN",
+        "titulo": "Dormir y rendimiento",
+        "sub": "El sueño también es entrenamiento"
+      },
+      {
+        "kicker": "LA IDEA",
+        "titulo": "El estímulo lo pone el entreno",
+        "texto": "La mejora llega después, mientras el cuerpo se repara."
+      },
+      {
+        "kicker": "CUÁNTO",
+        "titulo": "De 7 a 9 horas",
+        "texto": "Si entrenas con regularidad, el extremo alto suele sentarse mejor."
+      },
+      {
+        "kicker": "UNA NOCHE MALA",
+        "titulo": "No arruina nada",
+        "texto": "Dormir poco durante semanas sí empeora la recuperación."
+      },
+      {
+        "kicker": "NO SOLO HORAS",
+        "titulo": "Continuidad y regularidad",
+        "texto": "Acostarte y levantarte a horas parecidas ayuda."
+      },
+      {
+        "kicker": "SI ARRASTRAS SUEÑO",
+        "titulo": "Baja la intensidad",
+        "texto": "Mejor una sesión suave que forzar una dura."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Descansa para mejorar",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/dormir-y-rendimiento-deportivo"
+      }
+    ],
+    "caption": "Un plan perfecto sobre el papel se queda corto si se apoya en noches de cinco horas.\n\nLa guía está en el enlace de la bio.\n\n¿Cuántas horas duermes en semana de entreno?",
+    "hashtags": "#sueno #descanso #recuperacion #running #triatlon #rendimiento #entrenamiento #tricoachai"
+  },
+  {
+    "id": "primer-5k",
+    "fecha": "2027-02-01",
+    "guia": "plan-entrenamiento-5k",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · 5K",
+        "titulo": "Tu primer 5K en 8 semanas",
+        "sub": "Sin condición física previa"
+      },
+      {
+        "kicker": "POR QUÉ EL 5K",
+        "titulo": "La carrera más accesible",
+        "texto": "Se prepara en dos meses desde cero y no pide tiradas largas."
+      },
+      {
+        "kicker": "CÓMO",
+        "titulo": "Tres sesiones por semana",
+        "texto": "Alternas carrera y caminata y alargas poco a poco los tramos de carrera."
+      },
+      {
+        "kicker": "RITMO",
+        "titulo": "Muy cómodo",
+        "texto": "Si no puedes hablar, vas demasiado rápido."
+      },
+      {
+        "kicker": "DESCANSO",
+        "titulo": "Un día entre sesiones",
+        "texto": "La adaptación ocurre cuando descansas."
+      },
+      {
+        "kicker": "SI YA CORRES",
+        "titulo": "Series cortas",
+        "texto": "El mismo esquema sirve para bajar tu marca."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tu primer 5K",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/plan-entrenamiento-5k"
+      }
+    ],
+    "caption": "Necesitas constancia, un ritmo muy cómodo y descanso entre sesiones. Si te pierdes alguna sesión, la guía explica cómo retomar.\n\nEl plan de 8 semanas está en el enlace de la bio.\n\n¿Ya tienes carrera elegida?",
+    "hashtags": "#5k #running #primer5k #principiantes #correr #planentrenamiento #corredores #tricoachai"
+  },
+  {
+    "id": "cadencia",
+    "fecha": "2027-02-03",
+    "guia": "cadencia-al-correr",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · TÉCNICA",
+        "titulo": "Los 180 pasos son un mito",
+        "sub": "Cadencia al correr"
+      },
+      {
+        "kicker": "QUÉ ES",
+        "titulo": "Pasos por minuto",
+        "texto": "Cuenta los de un pie durante 30 segundos y multiplica por 4."
+      },
+      {
+        "kicker": "DEPENDE",
+        "titulo": "Del ritmo y de tu cuerpo",
+        "texto": "A más velocidad, más pasos. También cambia con tu altura."
+      },
+      {
+        "kicker": "EL MITO",
+        "titulo": "180 es una referencia de élite",
+        "texto": "No es un objetivo para el corredor popular."
+      },
+      {
+        "kicker": "SI TU ZANCADA ES LARGA",
+        "titulo": "Prueba subir un 3-5 %",
+        "texto": "De forma gradual, no de golpe."
+      },
+      {
+        "kicker": "VIGILA",
+        "titulo": "Molestias nuevas",
+        "texto": "Si aparecen, vuelve a tu cadencia natural."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Conoce la tuya",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/cadencia-al-correr"
+      }
+    ],
+    "caption": "No existe una cadencia correcta universal. Lo útil es conocer la tuya a distintos ritmos.\n\nLa guía está en el enlace de la bio.\n\n¿Sabes cuál es la tuya en un rodaje?",
+    "hashtags": "#running #cadencia #tecnica #correr #corredores #entrenamiento #zancada #tricoachai"
+  },
+  {
+    "id": "nutricion-larga",
+    "fecha": "2027-02-05",
+    "guia": "nutricion-carrera-larga",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · NUTRICIÓN",
+        "titulo": "Comer en carreras largas",
+        "sub": "Hidratos, sed y ensayo"
+      },
+      {
+        "kicker": "MENOS DE 60 MIN",
+        "titulo": "Suele bastar el agua",
+        "texto": "No hace falta tomar nada más en sesiones cortas."
+      },
+      {
+        "kicker": "1 A 2,5 H",
+        "titulo": "30 a 60 g de hidratos por hora",
+        "texto": "Empieza en los primeros 30-45 minutos."
+      },
+      {
+        "kicker": "MÁS DE 2,5 H",
+        "titulo": "Hasta 90 g/h si tu intestino lo tolera",
+        "texto": "Requiere entrenarlo y mezclar fuentes de azúcar."
+      },
+      {
+        "kicker": "BEBER",
+        "titulo": "Según sed, repartido",
+        "texto": "Y repón sodio si sudas mucho."
+      },
+      {
+        "kicker": "LA REGLA",
+        "titulo": "Nada nuevo el día de la carrera",
+        "texto": "Ensaya tu estrategia en las tiradas largas."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Ensaya tu avituallamiento",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/nutricion-carrera-larga"
+      }
+    ],
+    "caption": "Son cifras de referencia habituales, no una prescripción individual. Ajusta a lo que tolera tu estómago.\n\nLa guía está en el enlace de la bio.\n\n¿Qué llevas tú en las tiradas largas?",
+    "hashtags": "#nutricion #maraton #triatlon #hidratos #running #ciclismo #avituallamiento #tricoachai"
+  },
+  {
+    "id": "recuperacion",
+    "fecha": "2027-02-08",
+    "guia": "recuperacion-entrenamiento",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · RECUPERACIÓN",
+        "titulo": "Mejoras mientras descansas",
+        "sub": "Los pilares de la recuperación"
+      },
+      {
+        "kicker": "LA IDEA",
+        "titulo": "El entreno es el estímulo",
+        "texto": "La adaptación ocurre después, durante la recuperación."
+      },
+      {
+        "kicker": "SUEÑO",
+        "titulo": "El primer pilar",
+        "texto": "Para la mayoría de adultos, entre 7 y 9 horas."
+      },
+      {
+        "kicker": "FÁCIL ES FÁCIL",
+        "titulo": "Los días suaves, suaves de verdad",
+        "texto": "Si todo es duro, acumulas fatiga, no forma."
+      },
+      {
+        "kicker": "COMER",
+        "titulo": "Tras las sesiones duras",
+        "texto": "Incluye hidratos y proteína."
+      },
+      {
+        "kicker": "DESCARGA",
+        "titulo": "Una semana cada 3 o 4",
+        "texto": "Y reduce la carga si la fatiga se mantiene."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Descansar también se planifica",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/recuperacion-entrenamiento"
+      }
+    ],
+    "caption": "Un buen plan incluye descanso programado igual que incluye sesiones.\n\nLa guía está en el enlace de la bio.\n\n¿Planificas tus semanas de descarga?",
+    "hashtags": "#recuperacion #descanso #entrenamiento #running #triatlon #descarga #rendimiento #tricoachai"
+  },
+  {
+    "id": "natacion-tri",
+    "fecha": "2027-02-10",
+    "guia": "natacion-para-triatlon",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · NATACIÓN",
+        "titulo": "Nadar para un triatlón",
+        "sub": "La disciplina que más cuesta al principio"
+      },
+      {
+        "kicker": "POR QUÉ CUESTA",
+        "titulo": "Depende de la técnica, no de la forma",
+        "texto": "En el agua no puedes compensar con fuerza lo que falta de técnica."
+      },
+      {
+        "kicker": "FRECUENCIA",
+        "titulo": "Dos o tres veces por semana",
+        "texto": "Con parte de cada sesión dedicada a ejercicios."
+      },
+      {
+        "kicker": "TU RITMO",
+        "titulo": "Test de 400 y 200 metros",
+        "texto": "Sirve para calcular tu CSS y fijar los ritmos."
+      },
+      {
+        "kicker": "AGUAS ABIERTAS",
+        "titulo": "Pruébalo antes de la prueba",
+        "texto": "La piscina no enseña a orientarte ni a nadar en grupo."
+      },
+      {
+        "kicker": "MATERIAL",
+        "titulo": "Lo básico",
+        "texto": "Bañador y gafas que ya hayas probado."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Pierde el miedo al agua",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/natacion-para-triatlon"
+      }
+    ],
+    "caption": "Para un sprint o un olímpico, la técnica rinde más que nadar mucho.\n\nLa guía está en el enlace de la bio.\n\n¿La natación es tu punto fuerte o tu punto débil?",
+    "hashtags": "#natacion #triatlon #crol #aguasabiertas #principiantes #entrenamiento #tricoachai"
+  },
+  {
+    "id": "bici-tri",
+    "fecha": "2027-02-12",
+    "guia": "bici-para-triatlon",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · BICI",
+        "titulo": "La bici en el triatlón",
+        "sub": "El segmento más largo de la prueba"
+      },
+      {
+        "kicker": "POR QUÉ",
+        "titulo": "Es donde pasas más tiempo",
+        "texto": "Y donde mejor puedes administrar el esfuerzo."
+      },
+      {
+        "kicker": "CUÁNTAS",
+        "titulo": "2 o 3 sesiones a la semana",
+        "texto": "Un rodaje largo suave y una de calidad."
+      },
+      {
+        "kicker": "INTENSIDAD",
+        "titulo": "Pulso, potencia o sensaciones",
+        "texto": "Elige lo que tengas y úsalo con constancia."
+      },
+      {
+        "kicker": "BRICK",
+        "titulo": "Bici seguida de carrera",
+        "texto": "En las últimas semanas, para acostumbrar las piernas."
+      },
+      {
+        "kicker": "EL OBJETIVO",
+        "titulo": "Llegar con piernas a la carrera a pie",
+        "texto": "No ir rápido en la bici."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Pedalea con cabeza",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/bici-para-triatlon"
+      }
+    ],
+    "caption": "Cada prueba publica su recorrido exacto: confírmalo en la web oficial.\n\nLa guía está en el enlace de la bio.\n\n¿Cuántas horas de bici haces a la semana?",
+    "hashtags": "#triatlon #ciclismo #bici #brick #entrenamiento #70.3 #olimpico #tricoachai"
+  },
+  {
+    "id": "taper",
+    "fecha": "2027-02-15",
+    "guia": "taper-puesta-a-punto-carrera",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · PUESTA A PUNTO",
+        "titulo": "Taper: llega fresco a la carrera",
+        "sub": "Menos volumen, misma intensidad"
+      },
+      {
+        "kicker": "QUÉ ES",
+        "titulo": "Bajar la carga antes de competir",
+        "texto": "Para llegar descansado y con las piernas frescas."
+      },
+      {
+        "kicker": "CUÁNTO DURA",
+        "titulo": "De 2 a 3 semanas en media y maratón",
+        "texto": "En 5K y 10K basta con una semana."
+      },
+      {
+        "kicker": "QUÉ SE REDUCE",
+        "titulo": "La cantidad",
+        "texto": "Kilómetros y horas, no el ritmo."
+      },
+      {
+        "kicker": "QUÉ SE MANTIENE",
+        "titulo": "Algo de intensidad",
+        "texto": "Para no perder sensaciones."
+      },
+      {
+        "kicker": "LA REGLA",
+        "titulo": "No estrenes nada",
+        "texto": "Ni zapatillas, ni comida, ni estrategia."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Confía en tu preparación",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/taper-puesta-a-punto-carrera"
+      }
+    ],
+    "caption": "Sentirse raro o con ganas de entrenar más durante el taper es normal. No lo recuperes con sesiones extra.\n\nLa guía está en el enlace de la bio.\n\n¿Cómo llevas tú las semanas previas a una carrera?",
+    "hashtags": "#taper #maraton #mediamaraton #running #carrera #puestaapunto #entrenamiento #tricoachai"
+  },
+  {
+    "id": "series",
+    "fecha": "2027-02-17",
+    "guia": "entrenamiento-series-running",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · SERIES",
+        "titulo": "Series sin hacerte daño",
+        "sub": "Una vez por semana como máximo"
+      },
+      {
+        "kicker": "QUÉ SON",
+        "titulo": "Esfuerzo intenso con recuperaciones",
+        "texto": "Añaden un estímulo que el rodaje no da."
+      },
+      {
+        "kicker": "CUÁNDO",
+        "titulo": "Tras varias semanas de base fácil",
+        "texto": "Antes de eso, no tienen prisa."
+      },
+      {
+        "kicker": "CORTAS",
+        "titulo": "8-12 x 200-400 m",
+        "texto": "Soltura, técnica y economía de carrera."
+      },
+      {
+        "kicker": "MEDIAS",
+        "titulo": "5-6 x 800-1.000 m",
+        "texto": "Ritmo de 5K y 10K."
+      },
+      {
+        "kicker": "EL ERROR",
+        "titulo": "Salir demasiado fuerte",
+        "texto": "Si la última no sale como la primera, empezaste demasiado fuerte."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Calidad con cabeza",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/entrenamiento-series-running"
+      }
+    ],
+    "caption": "Empieza con pocas repeticiones cortas y sube primero el número, no la velocidad.\n\nLa guía está en el enlace de la bio.\n\n¿Series en pista, en cuesta o fartlek?",
+    "hashtags": "#series #running #entrenamiento #pista #10k #5k #fartlek #corredores #tricoachai"
+  },
+  {
+    "id": "volver",
+    "fecha": "2027-02-19",
+    "guia": "volver-a-entrenar-tras-parar",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · VOLVER",
+        "titulo": "Volver a entrenar tras parar",
+        "sub": "Empieza por debajo de lo que crees"
+      },
+      {
+        "kicker": "LA TRAMPA",
+        "titulo": "Tu cabeza recuerda, tu cuerpo no",
+        "texto": "Tendones y huesos se recuperan más despacio que el corazón."
+      },
+      {
+        "kicker": "EMPIEZA",
+        "titulo": "Al 50-70 % de tu volumen anterior",
+        "texto": "Y a esfuerzo fácil."
+      },
+      {
+        "kicker": "SUBE",
+        "titulo": "Como máximo un 10 % a la semana",
+        "texto": "Y una semana más suave cada 3 o 4."
+      },
+      {
+        "kicker": "INTENSIDAD",
+        "titulo": "Cuando lleves semanas sin molestias",
+        "texto": "No antes."
+      },
+      {
+        "kicker": "SI FUE ENFERMEDAD O LESIÓN",
+        "titulo": "Consulta antes con tu médico",
+        "texto": "Esta guía es informativa."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Retoma con cabeza",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/volver-a-entrenar-tras-parar"
+      }
+    ],
+    "caption": "Volver es parte del camino, no un fracaso. Con calma llegas más lejos que con prisa.\n\nLa guía está en el enlace de la bio.\n\n¿Cuánto tiempo llevas sin entrenar?",
+    "hashtags": "#volver #running #triatlon #motivacion #entrenamiento #constancia #corredores #tricoachai"
+  },
+  {
+    "id": "coach-comparativa",
+    "fecha": "2027-02-22",
+    "guia": "entrenador-personal-plan-pdf-o-app-ia",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · ELEGIR",
+        "titulo": "Entrenador, PDF o app con IA",
+        "sub": "Cada opción sirve en un caso"
+      },
+      {
+        "kicker": "ENTRENADOR PERSONAL",
+        "titulo": "Ve tu técnica y te conoce",
+        "texto": "Lo más completo y también lo más caro."
+      },
+      {
+        "kicker": "PLAN EN PDF",
+        "titulo": "Barato, pero estático",
+        "texto": "No se adapta cuando tu semana cambia."
+      },
+      {
+        "kicker": "APP CON IA",
+        "titulo": "Plan que se ajusta y coach a cualquier hora",
+        "texto": "Pero no te ve correr."
+      },
+      {
+        "kicker": "LO QUE NO HACE",
+        "titulo": "Sustituir a un médico o a un fisio",
+        "texto": "Ni corregir tu técnica en persona."
+      },
+      {
+        "kicker": "CÓMO ELEGIR",
+        "titulo": "Según tu objetivo y tu presupuesto",
+        "texto": "Sin prisa y sin una respuesta única."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Elige sin equivocarte",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/entrenador-personal-plan-pdf-o-app-ia"
+      }
+    ],
+    "caption": "Hemos escrito la comparativa con lo bueno y lo malo de cada opción, incluida la nuestra.\n\nLa guía está en el enlace de la bio.\n\n¿Qué usas tú ahora para entrenar?",
+    "hashtags": "#entrenador #running #triatlon #planentrenamiento #ia #entrenamiento #corredores #tricoachai"
+  },
+  {
+    "id": "zonas-pulso",
+    "fecha": "2027-02-24",
+    "guia": "calculadora-zonas-pulso",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "HERRAMIENTA · GRATIS",
+        "titulo": "Calcula tus zonas de pulso",
+        "sub": "En tu navegador, sin datos guardados"
+      },
+      {
+        "kicker": "QUÉ HACE",
+        "titulo": "Divide tu esfuerzo en cinco zonas",
+        "texto": "A partir de tu frecuencia cardíaca máxima."
+      },
+      {
+        "kicker": "DOS MÉTODOS",
+        "titulo": "Porcentaje de FC máxima o Karvonen",
+        "texto": "Karvonen usa tu reserva cardíaca."
+      },
+      {
+        "kicker": "SIN SABER TU MÁXIMA",
+        "titulo": "Estimación por edad",
+        "texto": "Es solo una estimación: varía mucho entre personas."
+      },
+      {
+        "kicker": "LO IDEAL",
+        "titulo": "Medirla con un test supervisado",
+        "texto": "O con tus propios datos de entreno."
+      },
+      {
+        "kicker": "PARA QUÉ",
+        "titulo": "Que los días fáciles sean fáciles",
+        "texto": "Y los duros, duros de verdad."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Tus zonas en un minuto",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/calculadora-zonas-pulso"
+      }
+    ],
+    "caption": "Todo se calcula en tu navegador; no guardamos ningún dato.\n\nLa herramienta está en el enlace de la bio.\n\n¿Entrenas por pulso, por ritmo o por sensaciones?",
+    "hashtags": "#pulso #zonas #frecuenciacardiaca #running #ciclismo #calculadora #entrenamiento #tricoachai"
+  },
+  {
+    "id": "predictor",
+    "fecha": "2027-02-26",
+    "guia": "calculadora-predictor-tiempos-carrera",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "HERRAMIENTA · GRATIS",
+        "titulo": "¿Qué tiempo harías en otra distancia?",
+        "sub": "Predictor con la fórmula de Riegel"
+      },
+      {
+        "kicker": "CÓMO",
+        "titulo": "Escribe un resultado reciente",
+        "texto": "De una carrera o de un test serio."
+      },
+      {
+        "kicker": "QUÉ DA",
+        "titulo": "Estimación en 5K, 10K, media y maratón",
+        "texto": "Con la fórmula de Riegel."
+      },
+      {
+        "kicker": "LA IDEA",
+        "titulo": "El tiempo crece más rápido que la distancia",
+        "texto": "Doblar la distancia no duplica exactamente el tiempo."
+      },
+      {
+        "kicker": "OJO",
+        "titulo": "Asume que has entrenado la distancia larga",
+        "texto": "Un 5K rápido no te garantiza un maratón."
+      },
+      {
+        "kicker": "ÚSALO PARA",
+        "titulo": "Fijar un ritmo objetivo realista",
+        "texto": "Y no salir demasiado rápido."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Pruébalo gratis",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/calculadora-predictor-tiempos-carrera"
+      }
+    ],
+    "caption": "Es una estimación orientativa. Funciona en tu navegador y no guarda ningún dato.\n\nLa herramienta está en el enlace de la bio.\n\n¿Qué distancia te gustaría predecir?",
+    "hashtags": "#running #prediccion #5k #10k #mediamaraton #maraton #calculadora #corredores #tricoachai"
   }
 ]
