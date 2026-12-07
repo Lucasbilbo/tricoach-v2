@@ -279,13 +279,19 @@ function App() {
       setLoading(false)
     })
 
-    supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      if (session) {
+    // Supabase emite SIGNED_IN cada vez que la pestaña recupera el foco y TOKEN_REFRESHED cada hora:
+    // solo se recarga perfil y plan si cambia la persona, y se cancela la suscripción al desmontar.
+    let uidActual = null
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(prev => (prev?.user?.id === session?.user?.id && session ? prev : session))
+      if (!session) uidActual = null
+      if (session && session.user.id !== uidActual) {
+        uidActual = session.user.id
         loadOrCreateProfile(session.user)
         getPlanActual(session.user.id).then(setPlan).catch(() => {})
       }
     })
+    return () => sub?.subscription?.unsubscribe?.()
   }, [])
 
   useEffect(() => {
