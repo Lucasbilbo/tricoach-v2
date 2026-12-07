@@ -615,6 +615,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
                   <button
                     type="button"
                     onClick={() => setCarreras(prev => prev.filter((_, idx) => idx !== i))}
+                    aria-label="Quitar carrera"
                     style={{
                       background: 'none',
                       border: '1px solid #2a2a2a',

@@ -52,6 +52,7 @@ export default function AdjustmentBanner({ reason, mensaje, onVerCambios, onDism
           padding: '0 2px',
           flexShrink: 0,
         }}
+        aria-label="Cerrar aviso"
       >
         ✕
       </button>
