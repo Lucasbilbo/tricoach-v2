@@ -649,7 +649,8 @@ function App() {
       )}
 
       <BottomNav currentScreen={currentScreen} onNavigate={handleNavigate} />
-      <CookieBanner />
+      {/* Mientras dura la guía de bienvenida el aviso de cookies espera: tapaba la barra inferior que la guía señala */}
+      {!(profile && !profile.onboarding_visto) && <CookieBanner />}
 
       {selectedSession && (
         <SessionDetail
