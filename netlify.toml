@@ -37,6 +37,14 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "microphone=(*), camera=(), geolocation=()"
 
+# CSP en modo SOLO INFORMAR (no bloquea nada): las infracciones salen en la consola del
+# navegador. Cuando no salga ninguna en un uso normal (login, pago, guías), pasar a
+# `Content-Security-Policy`.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tally.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://tally.so https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com; base-uri 'self'; object-src 'none'"
+
 # ── CORS de las functions ────────────────────────────────────────────────────
 # Lo gestiona cada function con netlify/functions/lib/auth.js (corsHeaders):
 # solo getricoach.com, tricoach-v2.netlify.app, sus deploy previews y localhost.

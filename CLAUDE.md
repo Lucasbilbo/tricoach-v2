@@ -6,6 +6,8 @@
 ## ⚡ RENDIMIENTO (7-dic-2026)
 - `App.jsx` carga con `lazy` Chat, WeeklyPlan, EditProfile, Progress, SessionDetail, UpgradeModal, WelcomeGuide y Onboarding (bundle inicial 650→498 kB); `/app/assets/*` con caché `immutable` en netlify.toml.
 
+- **Seguridad (7-dic)**: auditoría sin fallos graves. Migración 023 (índices + políticas RLS de `messages`/`plans` unificadas + borra `_backup_profiles_20261205`). CSP solo en modo `Report-Only` en netlify.toml: revisar la consola y pasar a bloqueo cuando esté limpia. Leaked-password protection la activa Lucas en Supabase Auth. Las funciones `casa_*` no son de TriCoach: no tocar.
+
 ## 🚪 MOTIVO DE CANCELACIÓN (7 diciembre 2026)
 - Se cancela en el portal de Stripe. Dos fuentes, una tabla `motivos_baja` (**migración 022, pendiente de aplicar por Lucas**): (1) `stripe-webhook` lee `cancellation_details.feedback/comment` de `customer.subscription.updated/deleted` (una fila por suscripción, el 409 se ignora); (2) paso propio en EditProfile ("Quiero cancelar mi suscripción": motivo + texto libre, opcional) → function `motivo-baja`. Ambos avisan a `ALERT_EMAIL` con el motivo. Lectura: `scripts/motivos-baja.sql`. Lógica pura y test: `lib/motivos-baja.js`, `motivos-baja.test.js`. Sin emails ni nombres en la tabla.
 
