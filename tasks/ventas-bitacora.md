@@ -2,6 +2,15 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-07 (lunes) — informe semanal (solo agregados)
+- Altas últimos 7 días: 0 (semana anterior: 1, con onboarding y plan, sin sesión marcada). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con alguna sesión marcada, 2 Pro de pago (3 contando el panel de coach). `profiles.origen`: sin altas que desglosar. Activos en chat 7 días: 0; mensajes 24 h: 0. Cuentas en prueba Pro: 0.
+- Search Console (30-nov a 6-dic): 0 clics, 125 impresiones en 15 páginas (semana anterior: 0 clics, 121, 12 páginas). Más impresiones sin clics: maraton-valencia (34, pos. 51), plan-media-maraton (pos. 61), calculadora-ritmo-maraton (9), entrenamiento-series-running (8). GA4: 10 sesiones (7 directo, 2 orgánico, 1 social orgánico) frente a 15. Sin eventos clave esta semana.
+- Stripe (modo real): 0 cobros en la semana; 6 suscripciones vivas y MRR 6494 (unidad tal cual en la tabla, probablemente céntimos) según `metricas_stripe`, pero `profiles` solo tiene 2 Pro de pago y 3 `stripe_customer_id`: hay que cuadrar (posible suscripción sin perfil ligado o cuentas de prueba).
+- Instagram: primera publicación real programada hoy 17:07 UTC; sin verificar al escribir esto.
+- Lista de guías: `suscriptores_plan` sin filas.
+- PR abierto sin fusionar: #60 (CI en verde). Fusionados desde el viernes: #50 a #58.
+- Criterio de corte 31-ene (30 altas/mes y 20 % con sesión): el ritmo actual (0-1 altas/semana) está muy lejos.
+
 ## 2026-12-06 (domingo, noche) — Pico de enero adelantado
 - 3 guías nuevas: `empezar-a-correr-desde-cero` (plan camina-corre de 8 semanas), `primer-hyrox` (formato, 8 estaciones, 10 semanas) y `no-abandonar-entrenamiento-febrero` (hábito). Añadidas a `GRUPOS` de `enlazado-guias.js`, redirects, sitemap, llms.txt y landing.
 - Fecha verificada en la web oficial: Maratón Madrid 25-abr-2027 (guía `maraton-madrid` y `tasks/carreras-espana.md`). Valencia ya se corrió el 6-dic; la Mitja de Barcelona no se pudo verificar en web oficial: sin fecha.
