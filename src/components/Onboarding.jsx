@@ -206,6 +206,8 @@ export default function Onboarding({ userId, onComplete }) {
   const [mostrarFormCarrera, setMostrarFormCarrera] = useState(true)
   const [submitted, setSubmitted] = useState(false)
   const [generando, setGenerando] = useState(false)
+  const [guardando, setGuardando] = useState(false)
+  const [errorGuardar, setErrorGuardar] = useState(false)
   const [sinCarrera, setSinCarrera] = useState(false)
   const [errores, setErrores] = useState({ nombre: '', deportes: '', nivel: '', carreras: '', disponibilidad: '' })
   const [erroresCarrera, setErroresCarrera] = useState({ nombre: '', tipo: '', fecha: '' })
@@ -272,6 +274,9 @@ export default function Onboarding({ userId, onComplete }) {
       onComplete()
       return
     }
+    if (guardando) return // doble toque: no guardar dos veces
+    setGuardando(true)
+    setErrorGuardar(false)
 
     try {
       const deportesConNivel = deportes.map(d => ({
@@ -290,9 +295,13 @@ export default function Onboarding({ userId, onComplete }) {
         })
         .eq('id', userId)
 
-      if (error) console.error('Error en handleSubmit:', error)
+      if (error) throw error
     } catch (e) {
-      console.error('Exception en handleSubmit:', e)
+      // Antes se seguía adelante con el perfil sin guardar y el plan salía genérico: ahora se avisa y se puede reintentar.
+      console.error('Error en handleSubmit:', e)
+      setErrorGuardar(true)
+      setGuardando(false)
+      return
     }
     track('onboarding_complete', { n_deportes: deportes.length, con_carrera: carreras.length > 0 ? 1 : 0 })
     setSubmitted(true)
@@ -755,7 +764,12 @@ export default function Onboarding({ userId, onComplete }) {
               }
               setErrores(prev => ({ ...prev, disponibilidad: '' }))
               handleSubmit()
-            }} style={PRIMARY_BTN}>¡Crear mi plan!</button>
+            }} disabled={guardando} style={{ ...PRIMARY_BTN, opacity: guardando ? 0.7 : 1 }}>{guardando ? 'Guardando…' : '¡Crear mi plan!'}</button>
+            {errorGuardar && (
+              <p role="alert" style={{ color: 'var(--destructive)', fontSize: 13, textAlign: 'center', marginTop: 10 }}>
+                No se pudieron guardar tus respuestas. Revisa la conexión e inténtalo de nuevo.
+              </p>
+            )}
             <p style={{ fontSize: 12, color: 'var(--muted-foreground)', textAlign: 'center', marginTop: 12, lineHeight: 1.5 }}>
               Incluye 7 días de Pro gratis, sin tarjeta. Lo demás (historial, material, personalidad del coach) lo afinamos en el chat.
             </p>

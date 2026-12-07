@@ -259,3 +259,13 @@ Rama `noche-ventas-2026-12-07`, un PR, un commit por tarea (backlog en `tasks/ba
 - Aviso de instalar solo en iPhone/iPad (el texto era de iOS); aria-label/aria-pressed en los botones de esfuerzo.
 - Lógica pura en `src/lib/hoy.js`, test `hoy.test.js`. Sin emails, Stripe, precios ni migraciones.
 - **Medir**: `scripts/embudo-semanal.sql` (sesión marcada, vuelve en 7 días) y GA4 `session_completed`.
+
+## 2026-12-07 (lunes, madrugada) — Segunda tanda de mejoras de producto (PR sobre el 59)
+Calidad antes que número: 18 cambios con impacto real, sin relleno.
+- **Datos que se perdían en silencio**: guardar una sesión desde el modal, desde Hoy o `completarSesion` ya no cierra sin avisar si falla (el modal se queda abierto con aviso); el onboarding avisa si no puede guardar el perfil y no se guarda dos veces; el login muestra carga y error de Google.
+- **Bug de semana**: "Semana X de Y" (Hoy, Progreso y prompt del coach) saltaba a la siguiente de jueves a domingo (`Math.round`); ahora `semanaDelCiclo` (floor). Progreso ya no usa `toISOString` para "hoy".
+- **Móvil**: campos a 16 px en móvil (iOS hacía zoom al enfocar; el chat estaba a 15 px), el chat ya no cierra el teclado tras cada mensaje, modales con scroll en pantallas pequeñas, botones del Plan con zona de toque de 40 px, sesiones pendientes de Hoy debajo de la de hoy.
+- **Accesibilidad**: `lang="es"` y zoom permitido (antes `user-scalable=no`), anillo de foco con teclado, `prefers-reduced-motion`, navegación inferior con `aria-current`, modales con rol y Escape, etiquetas en botones ✕/chat/micro, etiquetas del perfil asociadas a sus campos, `role="log"` en el chat.
+- **Fiabilidad**: el error de conexión del coach ya no se reenvía al modelo como respuesta suya; la suscripción de Supabase ya no recarga perfil y plan cada vez que la pestaña recupera el foco y se desuscribe.
+- Probado en navegador a 390 px con datos simulados (Hoy, completar, fallo al guardar, sesiones pendientes, sin plan, Plan, Coach, Progreso, Perfil): sin desbordes ni errores de página.
+- Sin emails, Stripe, precios, env ni migraciones.

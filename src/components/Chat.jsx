@@ -81,6 +81,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
   const [shouldAutoSend, setShouldAutoSend] = useState(false)
   const [vozActiva, setVozActiva] = useState(() => localStorage.getItem('tricoach_voz_activa') !== 'false')
   const bottomRef = useRef(null)
+  const inputRef = useRef(null)
   const recognitionRef = useRef(null)
   const transcriptRef = useRef('')
   const vozActivaRef = useRef(vozActiva)
@@ -237,9 +238,11 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
 
     } catch (error) {
       console.error('Error:', error)
-      setMessages((prev) => [...prev, { role: 'assistant', content: 'Hubo un error al conectar con el coach. Inténtalo de nuevo.' }])
+      setMessages((prev) => [...prev, { role: 'assistant', content: 'Hubo un error al conectar con el coach. Inténtalo de nuevo.', local: true }])
     } finally {
       setLoading(false)
+      // En móvil, deshabilitar el campo cerraba el teclado tras cada mensaje
+      inputRef.current?.focus({ preventScroll: true })
     }
   }
 
@@ -613,7 +616,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
       </div>
 
       {/* Messages */}
-      <div style={{
+      <div role="log" aria-live="polite" aria-label="Conversación con el coach" style={{
         flex: 1,
         overflowY: 'auto',
         padding: '16px',
@@ -911,6 +914,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
             {soportaVoz && (
               <button
                 onClick={toggleMic}
+                aria-label={escuchando ? 'Detener grabación' : 'Hablar con el coach'}
                 disabled={loading}
                 title={escuchando ? 'Detener grabación' : 'Hablar con el coach'}
                 style={{
@@ -946,14 +950,18 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                 opacity: loading ? 0.6 : 1,
                 transition: 'border-color 0.2s, background 0.2s',
               }}
+              ref={inputRef}
+              aria-label="Mensaje para tu coach"
+              enterKeyHint="send"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && !loading && !escuchando && sendMessage()}
+              onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && !loading && !escuchando && sendMessage()}
               placeholder={escuchando ? '🎙 Escuchando tu voz...' : 'Escribe un mensaje...'}
-              disabled={loading}
+              readOnly={loading}
             />
             <button
               onClick={sendMessage}
+              aria-label="Enviar mensaje"
               disabled={loading || !input.trim()}
               style={{
                 width: 44, height: 44,
