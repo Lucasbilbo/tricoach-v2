@@ -250,3 +250,12 @@ Rama `noche-ventas-2026-12-07`, un PR, un commit por tarea (backlog en `tasks/ba
 - **Test** `enlaces-internos.test.js`: ningún enlace interno de las páginas apunta a algo que no existe.
 - No se tocó nada de precios, Stripe, env, token de Meta ni emails; no se crearon tareas programadas; sin migraciones nuevas.
 - **Pendiente tras fusionar**: comprobar en Search Console la indexación de las 10 páginas nuevas (IndexNow avisa solo); la cola de Instagram sigue necesitando carruseles desde el 18-ene.
+
+## 2026-12-07 (lunes, madrugada) — Mejoras de producto en "Hoy" (retención)
+- **Semana 2 en un toque**: sin plan de esta semana, "Hoy" crea el plan ahí mismo (`generatePlan`, sin forzar) con el resumen de la semana pasada ("completaste X de Y"). Antes mandaba a otra pantalla; en Free el plan no llega solo.
+- **Sesiones pendientes**: tarjeta "¿Hiciste estas sesiones?" (`SesionesPendientes`) para marcar desde Hoy sesiones pasadas olvidadas ("Sí, la hice" con esfuerzo vía `completarSesion`, o "No pude", guardado en localStorage `sesiones_descartadas`).
+- **Cierre tras completar**: progreso de la semana y botón "Cuéntale al coach cómo ha ido" (→ coach).
+- **Fallos**: si guardar la sesión falla, se avisa y se puede reintentar (antes silencioso). "Hoy" usa el día local del dispositivo (no hay zona horaria en el perfil; Latinoamérica ve su día).
+- Aviso de instalar solo en iPhone/iPad (el texto era de iOS); aria-label/aria-pressed en los botones de esfuerzo.
+- Lógica pura en `src/lib/hoy.js`, test `hoy.test.js`. Sin emails, Stripe, precios ni migraciones.
+- **Medir**: `scripts/embudo-semanal.sql` (sesión marcada, vuelve en 7 días) y GA4 `session_completed`.
