@@ -446,6 +446,7 @@ function App() {
             loading={planLoading}
             onPlanUpdate={setPlan}
             onNavigate={handleNavigate}
+            ultimoPlan={historialPlanes[0] || null}
             cicloCompletado={cicloCompletado}
             onRenovarCiclo={handleRenovarCiclo}
             renovandoCiclo={renovandoCiclo}
