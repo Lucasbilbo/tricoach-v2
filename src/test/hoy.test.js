@@ -43,3 +43,14 @@ describe('Hoy: retención', () => {
     expect(dash.match(/completarSesion\(/g).length).toBe(1)
   })
 })
+
+import { semanaDelCiclo } from '../lib/cycles'
+describe('semana del ciclo', () => {
+  it('cuenta semanas completas: de jueves a domingo sigue siendo la misma semana', () => {
+    expect(semanaDelCiclo('2026-12-07', '2026-12-07')).toBe(1)
+    expect(semanaDelCiclo('2026-12-07', '2026-12-11')).toBe(1)
+    expect(semanaDelCiclo('2026-12-07', '2026-12-13')).toBe(1)
+    expect(semanaDelCiclo('2026-12-07', '2026-12-14')).toBe(2)
+    expect(semanaDelCiclo('2026-12-14', '2026-12-07')).toBe(1)
+  })
+})

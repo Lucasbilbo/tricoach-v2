@@ -1,3 +1,4 @@
+import { semanaDelCiclo } from '../lib/cycles'
 import { evaluarWellness, UMBRALES_WELLNESS } from '../lib/wellness'
 
 function calcularAdherencia(historialPlanes) {
@@ -415,7 +416,7 @@ IMPORTANTE: Tono natural, no clínico. No das listas de macros sin que te pregun
       : 0
 
     const hoyStr = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })
-    const semanaActual = Math.max(1, Math.round((new Date(hoyStr) - new Date(cycle.fecha_inicio)) / (7 * 24 * 60 * 60 * 1000)) + 1)
+    const semanaActual = semanaDelCiclo(cycle.fecha_inicio, hoyStr)
     const faseActual = cycle.fases.find(f => semanaActual >= f.sem_inicio && semanaActual <= f.sem_fin) || cycle.fases[0]
     const semanasRestantes = cycle.semanas_totales - semanaActual
     const esTaper = faseActual.nombre === 'taper'
