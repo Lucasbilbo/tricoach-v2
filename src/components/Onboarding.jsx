@@ -2,20 +2,21 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { fechaCarreraISO } from '../lib/fechas'
 import { track } from '../lib/analytics'
+import Icono, { IconoDeporte } from './Icons'
 
 // ─── Datos estáticos ──────────────────────────────────────────────────────────
 
 const DEPORTES = [
-  { value: 'triatlon', label: 'Triatlón', emoji: '🏊🚴🏃', desc: 'Natación, ciclismo y running' },
-  { value: 'running', label: 'Running', emoji: '🏃', desc: 'Carreras populares y trail' },
-  { value: 'natacion', label: 'Natación', emoji: '🏊', desc: 'Piscina, aguas abiertas, técnica' },
-  { value: 'hyrox', label: 'Hyrox', emoji: '💪', desc: 'Carrera funcional con estaciones' },
+  { value: 'triatlon', label: 'Triatlón', icono: 'triatlon', desc: 'Natación, ciclismo y running' },
+  { value: 'running', label: 'Running', icono: 'running', desc: 'Carreras populares y trail' },
+  { value: 'natacion', label: 'Natación', icono: 'natacion', desc: 'Piscina, aguas abiertas, técnica' },
+  { value: 'hyrox', label: 'Hyrox', icono: 'hyrox', desc: 'Carrera funcional con estaciones' },
 ]
 
 const NIVELES = [
-  { value: 'principiante', label: 'Principiante', emoji: '🌱', desc: 'Empiezo a entrenar' },
-  { value: 'intermedio', label: 'Intermedio', emoji: '🔥', desc: 'Entreno regularmente' },
-  { value: 'avanzado', label: 'Avanzado', emoji: '⚡', desc: 'Compito y me exijo' },
+  { value: 'principiante', label: 'Principiante', icono: 'brote', desc: 'Empiezo a entrenar' },
+  { value: 'intermedio', label: 'Intermedio', icono: 'llama', desc: 'Entreno regularmente' },
+  { value: 'avanzado', label: 'Avanzado', icono: 'rayo', desc: 'Compito y me exijo' },
 ]
 
 const TIPOS_CARRERA = {
@@ -79,7 +80,7 @@ function ProgressDots({ current, total }) {
   )
 }
 
-function OptionCard({ selected, onClick, emoji, label, desc, small }) {
+function OptionCard({ selected, onClick, icono, label, desc, small }) {
   return (
     <button onClick={onClick} style={{
       width: '100%',
@@ -91,11 +92,11 @@ function OptionCard({ selected, onClick, emoji, label, desc, small }) {
       textAlign: 'left',
       display: 'flex',
       alignItems: 'center',
-      gap: emoji ? 14 : 0,
+      gap: icono ? 14 : 0,
       transition: 'border-color 0.15s, background 0.15s',
       fontFamily: 'var(--font-sans)',
     }}>
-      {emoji && <span style={{ fontSize: small ? 20 : 28, lineHeight: 1, flexShrink: 0 }}>{emoji}</span>}
+      {icono && <span style={{ lineHeight: 1, flexShrink: 0, display: 'inline-flex', color: selected ? 'var(--primary)' : 'var(--muted-foreground)' }}>{['brote', 'llama', 'rayo'].includes(icono) ? <Icono nombre={icono} size={small ? 20 : 26} /> : <IconoDeporte deporte={icono} size={small ? 20 : 26} />}</span>}
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: small ? 14 : 15, color: selected ? 'var(--primary)' : 'var(--foreground)' }}>
           {label}
@@ -344,7 +345,7 @@ export default function Onboarding({ userId, onComplete }) {
       gap: 20,
       padding: 32,
     }}>
-      <div style={{ fontSize: 48 }}>🏃</div>
+      <div style={{ color: 'var(--primary)', display: 'flex' }}><Icono nombre="run" size={48} /></div>
       <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 24, fontWeight: 700, textAlign: 'center' }}>
         Preparando tu coach...
       </h2>
@@ -403,7 +404,7 @@ export default function Onboarding({ userId, onComplete }) {
                   key={d.value}
                   selected={deportes.includes(d.value)}
                   onClick={() => toggleDeporte(d.value)}
-                  emoji={d.emoji}
+                  icono={d.icono}
                   label={d.label}
                   desc={d.desc}
                 />
@@ -423,7 +424,7 @@ export default function Onboarding({ userId, onComplete }) {
                       key={n.value}
                       selected={form.nivel === n.value}
                       onClick={() => { handleSelect('nivel', n.value); setErrores(prev => ({ ...prev, nivel: '' })) }}
-                      emoji={n.emoji}
+                      icono={n.icono}
                       label={n.label}
                       desc={n.desc}
                     />
@@ -445,7 +446,7 @@ export default function Onboarding({ userId, onComplete }) {
                   return (
                     <div key={dep} style={{ marginBottom: 14 }}>
                       <p style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>
-                        {deporteObj?.emoji} {deporteObj?.label}
+                        {deporteObj?.label}
                       </p>
                       <div style={{ display: 'flex', gap: 8 }}>
                         {NIVELES.map(n => (
@@ -467,7 +468,7 @@ export default function Onboarding({ userId, onComplete }) {
                               transition: 'all 0.15s',
                             }}
                           >
-                            {n.emoji} {n.label}
+                            {n.label}
                           </button>
                         ))}
                       </div>
@@ -553,7 +554,7 @@ export default function Onboarding({ userId, onComplete }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16, opacity: sinCarrera ? 0.4 : 1, pointerEvents: sinCarrera ? 'none' : 'auto' }}>
                 <div>
                   <input
-                    placeholder="Nombre de la carrera (ej: Media Maratón Valencia)"
+                    placeholder="Nombre de la carrera"
                     value={nuevaCarrera.nombre}
                     onChange={e => { setNuevaCarrera({ ...nuevaCarrera, nombre: e.target.value }); setErroresCarrera(prev => ({ ...prev, nombre: '' })) }}
                     style={{ ...INPUT_STYLE, borderColor: erroresCarrera.nombre ? 'var(--destructive)' : 'var(--border)' }}

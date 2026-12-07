@@ -29,10 +29,10 @@ const labelStyle = {
 }
 
 const DEPORTES_EDIT = [
-  { value: 'triatlon', label: '🏊 Triatlón' },
-  { value: 'running', label: '🏃 Running' },
-  { value: 'natacion', label: '🏊 Natación' },
-  { value: 'hyrox', label: '💪 Hyrox' },
+  { value: 'triatlon', label: 'Triatlón' },
+  { value: 'running', label: 'Running' },
+  { value: 'natacion', label: 'Natación' },
+  { value: 'hyrox', label: 'Hyrox' },
 ]
 
 function initDeportesSeleccionados(profile) {
@@ -549,11 +549,11 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
         <label style={labelStyle}>Estilo del coach</label>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
           {[
-            { value: 'cercano', label: '😊 Cercano' },
-            { value: 'estricto', label: '💪 Estricto' },
-            { value: 'gracioso', label: '😄 Gracioso' },
-            { value: 'motivador', label: '🔥 Motivador' },
-            { value: 'cientifico', label: '🔬 Científico' },
+            { value: 'cercano', label: 'Cercano' },
+            { value: 'estricto', label: 'Estricto' },
+            { value: 'gracioso', label: 'Gracioso' },
+            { value: 'motivador', label: 'Motivador' },
+            { value: 'cientifico', label: 'Científico' },
           ].map(({ value, label }) => (
             <button
               key={value}
@@ -649,7 +649,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
         {/* Mis carreras */}
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: 16, marginBottom: 14 }}>
           <p style={{ fontSize: 13, color: 'var(--muted-foreground)', fontWeight: 600, marginBottom: 12 }}>
-            🏁 Mis carreras
+            Mis carreras
           </p>
 
           {/* Cards de carreras existentes */}
@@ -752,7 +752,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
 
         {/* Nutrición */}
         <p style={{ fontSize: 13, color: 'var(--muted-foreground)', fontWeight: 600, marginBottom: 14, marginTop: 4, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
-          🥗 Nutrición
+          Nutrición
         </p>
 
         <label htmlFor="perfil-campo-15" style={labelStyle}>Peso actual (kg)</label>
@@ -838,7 +838,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
         marginBottom: 12,
       }}>
         <p style={{ fontSize: 13, color: 'var(--muted-foreground)', marginBottom: 8, fontWeight: 600 }}>
-          ⚡ Datos de rendimiento
+          Datos de rendimiento
         </p>
         <p style={{ fontSize: 12, color: 'var(--muted-foreground)', marginBottom: 14, lineHeight: 1.5 }}>
           Estos datos permiten al coach calcular tus zonas de entrenamiento exactas. Cuantos más rellenes, más precisas serán las sesiones y los consejos.
@@ -858,7 +858,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
             fontWeight: 600,
             marginBottom: 16,
           }}>
-            ⚡ Añade tu FC máxima para personalizar las zonas
+            Añade tu FC máxima para personalizar las zonas
           </div>
         )}
 

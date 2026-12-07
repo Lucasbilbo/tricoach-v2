@@ -644,6 +644,8 @@ function App() {
 
       {profile && !profile.onboarding_visto && (
         <WelcomeGuide
+          onNavigate={setCurrentScreen}
+          volverA={currentScreen}
           onComplete={async () => {
             await updateProfile(session.user.id, { onboarding_visto: true })
             setProfile(prev => ({ ...prev, onboarding_visto: true }))
