@@ -74,3 +74,6 @@
 - [Entrenador personal, plan PDF o app de IA](https://getricoach.com/entrenador-personal-plan-pdf-o-app-ia): comparativa honesta entre entrenador personal, plan PDF y app con IA: qué aporta cada uno, sus límites y cómo elegir.
 - [Todas las guías y herramientas](https://getricoach.com/guias): índice de todas las guías y calculadoras gratuitas, agrupadas por tema: correr, triatlón e Hyrox, entrenar mejor y herramientas.
 - [Cuánto correr por semana](https://getricoach.com/cuanto-correr-por-semana): cómo decidir cuánto correr por semana: medir en minutos, subir el volumen poco a poco, descargar y señales para frenar.
+- [Fartlek: cambios de ritmo sin pista](https://getricoach.com/entrenamiento-fartlek): Qué es el fartlek, cuatro sesiones para empezar, esfuerzo por sensaciones y cómo encajarlo en la semana.
+- [Trail running para principiantes](https://getricoach.com/trail-running-para-principiantes): Material, subidas y bajadas, entrenar por esfuerzo, plan de 6 semanas y seguridad en montaña.
+- [Progresión de volumen semanal](https://getricoach.com/calculadora-progresion-volumen-semanal): Calculadora gratuita: cuánto subir tu volumen cada semana, con semanas de descarga.

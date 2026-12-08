@@ -22,6 +22,8 @@ const GRUPOS = [
     ['cadencia-al-correr', 'Cadencia al correr'],
     ['entrenar-3-dias-semana-correr', 'Correr con 3 días a la semana'],
     ['tabla-ritmos-running', 'Tabla de ritmos de running'],
+    ['entrenamiento-fartlek', 'Fartlek'],
+    ['trail-running-para-principiantes', 'Trail running para principiantes'],
   ]],
   ['Triatlón e Hyrox', [
     ['plan-entrenamiento-triatlon', 'Plan de entrenamiento de triatlón'],
@@ -73,6 +75,7 @@ const GRUPOS = [
     ['calculadora-tiempo-triatlon', 'Tiempo de triatlón'],
     ['calculadora-zonas-potencia-ftp', 'Zonas de potencia (FTP)'],
     ['calculadora-tiempo-hyrox', 'Tiempo de Hyrox'],
+    ['calculadora-progresion-volumen-semanal', 'Progresión de volumen semanal'],
   ]],
 ];
 
