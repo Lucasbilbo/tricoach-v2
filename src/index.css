@@ -161,3 +161,25 @@ input:focus, textarea:focus, select:focus {
   border-color: var(--primary) !important;
   box-shadow: 0 0 0 1px rgba(255,107,43,0.12);
 }
+
+/* Teclado: anillo de foco visible en botones y enlaces (los inputs ya tienen el suyo) */
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Quien pide menos movimiento no recibe animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* iOS Safari hace zoom al enfocar un campo con letra menor de 16 px (chat, modal de sesión, notas…):
+   los estilos en línea de 12-15 px lo provocaban. En móvil se fuerzan 16 px. */
+@media (max-width: 768px) {
+  input, textarea, select { font-size: 16px !important; }
+}

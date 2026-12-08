@@ -3,7 +3,7 @@
 a partir de las imágenes static/ig-<id>-<n>.jpg (ejecutar antes generar.py). Salida: static/ig-reel-<id>.mp4.
 Sin audio con derechos: solo texto en pantalla (pista de audio silenciosa para que Instagram lo acepte).
 Uso: python3 scripts/instagram/generar-reels.py   (necesita ffmpeg y Pillow)."""
-import json, os, subprocess, tempfile
+import json, os, sys, subprocess, tempfile
 from PIL import Image
 
 RAIZ = os.path.join(os.path.dirname(__file__), '..', '..')
@@ -64,7 +64,10 @@ def generar(c):
 def main():
     with open(os.path.join(os.path.dirname(__file__), 'carruseles.json'), encoding='utf8') as fh:
         carruseles = json.load(fh)
+    solo = sys.argv[1:]  # opcional: ids a regenerar (así no se reescriben los demás)
     for c in carruseles:
+        if solo and c['id'] not in solo:
+            continue
         ruta, total = generar(c)
         print(f"{c['id']}: {total:.1f} s, {os.path.getsize(ruta)/1e6:.1f} MB")
 

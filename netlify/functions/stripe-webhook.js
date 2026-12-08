@@ -2,6 +2,8 @@ const https = require('https');
 const { emailsEnabled, sendAlertEmail } = require('./lib/email');
 const { buildBienvenidaProHtml } = require('./lib/emails-usuario');
 const { verificarFirma, decidirAccion, quedaSuscripcionViva } = require('./lib/stripe-eventos');
+const { cancelacionDeEvento, htmlAviso } = require('./lib/motivos-baja');
+const { supa } = require('./lib/supa');
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -178,6 +180,28 @@ exports.handler = async (event) => {
       } else {
         console.warn('[stripe-webhook] Email omitido — RESEND_KEY:', !!RESEND_KEY, '| customerEmail:', customerEmail, '| emailsActivos:', emailsEnabled());
       }
+    }
+  }
+
+  // Motivo que el cliente contesta en el portal de Stripe al cancelar: se guarda una vez por suscripción y se avisa a Lucas.
+  const cancelacion = cancelacionDeEvento(stripeEvent);
+  if (cancelacion) {
+    try {
+      const perfil = cancelacion.customerId
+        ? await supa('GET', `profiles?stripe_customer_id=eq.${encodeURIComponent(cancelacion.customerId)}&select=id&limit=1`)
+        : null;
+      const r = await supa('POST', 'motivos_baja', {
+        user_id: perfil?.ok && perfil.data?.[0]?.id ? perfil.data[0].id : null,
+        origen: 'stripe', motivo: cancelacion.motivo, comentario: cancelacion.comentario,
+        stripe_subscription_id: cancelacion.subscriptionId,
+      });
+      if (r.ok) {
+        await sendAlertEmail('TriCoach: motivo de una cancelación', htmlAviso({ origen: 'stripe', ...cancelacion }));
+      } else if (r.status !== 409) { // 409 = ya registrada por un evento anterior
+        console.error('[Stripe] No se pudo guardar el motivo de baja — status:', r.status);
+      }
+    } catch (e) {
+      console.error('[Stripe] Fallo guardando el motivo de baja:', e.message); // nunca bloquea el webhook
     }
   }
 

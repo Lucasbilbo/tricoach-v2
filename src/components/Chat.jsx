@@ -1,3 +1,4 @@
+import Icono from './Icons'
 import { useState, useEffect, useRef } from 'react'
 import { getMessages, saveMessage } from '../lib/messages'
 import { canSendMessage, mensajesHoy, limiteDiario, LIMITE_DIARIO } from '../lib/profiles'
@@ -34,9 +35,9 @@ function renderMarkdown(text) {
 }
 
 const DEPORTE_LABELS = {
-  triatlon: '🏊 Triatlón',
-  running: '🏃 Running',
-  hyrox: '💪 Hyrox',
+  triatlon: 'Triatlón',
+  running: 'Running',
+  hyrox: 'Hyrox',
 }
 
 const SendIcon = () => (
@@ -66,7 +67,7 @@ function textoLimite(profile) {
   return `Has llegado a los ${LIMITE_DIARIO.free} mensajes diarios del plan Free. Con Pro tienes ${LIMITE_DIARIO.pro} al día.`
 }
 
-export default function Chat({ userId, profile, activeCycle, plan, planProximaSemana, historialPlanes, personalidad, onPersonalidadChange, onShowUpgrade, onPlanUpdate, prefillMessage }) {
+export default function Chat({ userId, profile, activeCycle, plan, planProximaSemana, historialPlanes, personalidad, onPersonalidadChange, onShowUpgrade, onPlanUpdate, onNavigate, prefillMessage }) {
   const [messages, setMessages] = useState([])
   const [enviadosHoy, setEnviadosHoy] = useState(0) // mensajes enviados en esta sesión (el perfil cargado no se refresca)
   const [welcomeOnboarding, setWelcomeOnboarding] = useState(null) // nombre del usuario si viene de onboarding
@@ -81,6 +82,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
   const [shouldAutoSend, setShouldAutoSend] = useState(false)
   const [vozActiva, setVozActiva] = useState(() => localStorage.getItem('tricoach_voz_activa') !== 'false')
   const bottomRef = useRef(null)
+  const inputRef = useRef(null)
   const recognitionRef = useRef(null)
   const transcriptRef = useRef('')
   const vozActivaRef = useRef(vozActiva)
@@ -125,6 +127,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
     // generaba y lo que contaba no llegaba al plan.
     if (welcomeOnboarding) {
       setWelcomeOnboarding(null)
+      localStorage.removeItem('onboarding_just_completed')
       const texto = userMessage.trim()
       const soloConfirmacion = GENERAR_RE.test(texto) && texto.split(/\s+/).length <= 3
       const esPregunta = texto.includes('?')
@@ -136,8 +139,8 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
         if (generated?.sesiones) {
           onPlanUpdate?.(generated)
           track('first_plan_generated')
-          const aviso = '✅ ¡Tu plan está listo! Pulsa **Plan** en el menú inferior para verlo.'
-          setMessages(prev => [...prev, { role: 'assistant', content: aviso, local: true }])
+          const aviso = '✅ ¡Tu plan está listo! Empieza por tu primera sesión: al terminarla, márcala como completada y tu coach ajustará el resto de la semana.'
+          setMessages(prev => [...prev, { role: 'assistant', content: aviso, local: true, cta: 'ver-sesion' }])
           // Guardar la conversación de bienvenida: así el coach recuerda lo que contó el atleta
           // (lesiones, semanas con poca disponibilidad) en chats posteriores. Si hizo una pregunta,
           // el flujo normal de abajo guarda su mensaje.
@@ -237,9 +240,11 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
 
     } catch (error) {
       console.error('Error:', error)
-      setMessages((prev) => [...prev, { role: 'assistant', content: 'Hubo un error al conectar con el coach. Inténtalo de nuevo.' }])
+      setMessages((prev) => [...prev, { role: 'assistant', content: 'Hubo un error al conectar con el coach. Inténtalo de nuevo.', local: true }])
     } finally {
       setLoading(false)
+      // En móvil, deshabilitar el campo cerraba el teclado tras cada mensaje
+      inputRef.current?.focus({ preventScroll: true })
     }
   }
 
@@ -257,8 +262,8 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
   useEffect(() => {
     const nombre = localStorage.getItem('onboarding_just_completed')
     if (nombre) {
+      // Se borra al enviar el primer mensaje (no aquí): la guía de bienvenida recorre otras pestañas y el chat se vuelve a montar.
       setWelcomeOnboarding(nombre)
-      localStorage.removeItem('onboarding_just_completed')
     }
   }, [])
 
@@ -564,7 +569,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   flexShrink: 0,
                 }}
               >
-                {vozActiva ? '🔊' : '🔇'}
+                <Icono nombre={vozActiva ? 'altavoz' : 'silencio'} size={20} color="var(--foreground)" />
               </button>
             )}
             {noPaga && onShowUpgrade && (
@@ -601,11 +606,11 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   cursor: 'pointer',
                 }}
               >
-                <option value="cercano">😊 Cercano</option>
-                <option value="estricto">💪 Estricto</option>
-                <option value="gracioso">😄 Gracioso</option>
-                <option value="motivador">🔥 Motivador</option>
-                <option value="cientifico">🔬 Científico</option>
+                <option value="cercano">Cercano</option>
+                <option value="estricto">Estricto</option>
+                <option value="gracioso">Gracioso</option>
+                <option value="motivador">Motivador</option>
+                <option value="cientifico">Científico</option>
               </select>
             )}
           </div>
@@ -613,7 +618,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
       </div>
 
       {/* Messages */}
-      <div style={{
+      <div role="log" aria-live="polite" aria-label="Conversación con el coach" style={{
         flex: 1,
         overflowY: 'auto',
         padding: '16px',
@@ -643,13 +648,13 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                 color: 'var(--foreground)',
               }}
                 dangerouslySetInnerHTML={{ __html: renderMarkdown(
-                  `¡Bienvenido/a ${welcomeOnboarding}! Ya tengo toda la info que necesito para prepararte el plan. Antes de generarlo, ¿hay algo más que deba saber? Lesiones recientes, semanas con menos disponibilidad o cualquier cosa relevante: lo tendré en cuenta en el plan. Si no, escribe **"generar"** y empezamos.`
+                  `¡Bienvenido/a ${welcomeOnboarding}! Ya tengo toda la info que necesito para prepararte el plan. Antes de generarlo, ¿hay algo más que deba saber? Lesiones recientes, semanas con menos disponibilidad o cualquier cosa relevante: lo tendré en cuenta en el plan. Si no, pulsa el botón y empezamos.`
                 )}}
               />
             </div>
           ) : visibleMessages.length === 0 && (
             <div style={{ textAlign: 'center', color: 'var(--muted-foreground)', marginTop: 48 }}>
-              <div style={{ fontSize: 40, marginBottom: 12 }}>💬</div>
+              <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'center', color: 'var(--muted-foreground)' }}><Icono nombre="chat" size={40} strokeWidth={1.5} /></div>
               <p style={{ fontSize: 15, marginBottom: 20 }}>Cuéntame cómo va el entrenamiento</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
                 {sugerencias.map((s, i) => (
@@ -673,6 +678,30 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                   </button>
                 ))}
               </div>
+            </div>
+          )}
+          {welcomeOnboarding && !loading && (
+            <div style={{ margin: '0 0 16px 44px' }}>
+              <button
+                onClick={() => { setInput('generar'); setShouldAutoSend(true) }}
+                style={{
+                  background: 'var(--primary)',
+                  color: 'var(--primary-foreground)',
+                  border: 'none',
+                  borderRadius: 24,
+                  padding: '12px 24px',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 15,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: '0 0 24px rgba(255,107,53,0.3)',
+                }}
+              >
+                Crear mi plan ahora
+              </button>
+              <p style={{ fontSize: 12, color: 'var(--muted-foreground)', marginTop: 8 }}>
+                O cuéntame antes lo que quieras que tenga en cuenta.
+              </p>
             </div>
           )}
           {visibleMessages.map((msg, i) => (
@@ -731,8 +760,28 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                     lineHeight: 1.6,
                     whiteSpace: 'pre-wrap',
                   }}>
-                    {msg.content}
+                    {msg.role === 'user' && msg.content === 'generar' ? 'Crear mi plan' : msg.content}
                   </span>
+                )}
+                {msg.cta === 'ver-sesion' && onNavigate && (
+                  <div style={{ marginTop: 8, marginLeft: 4 }}>
+                    <button
+                      onClick={() => onNavigate('dashboard')}
+                      style={{
+                        background: 'var(--primary)',
+                        color: 'var(--primary-foreground)',
+                        border: 'none',
+                        borderRadius: 20,
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: 14,
+                        fontWeight: 700,
+                        padding: '10px 18px',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Ver mi primera sesión
+                    </button>
+                  </div>
                 )}
                 {/* Botón aplicar cambio al plan */}
                 {plan?.id
@@ -867,6 +916,7 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
             {soportaVoz && (
               <button
                 onClick={toggleMic}
+                aria-label={escuchando ? 'Detener grabación' : 'Hablar con el coach'}
                 disabled={loading}
                 title={escuchando ? 'Detener grabación' : 'Hablar con el coach'}
                 style={{
@@ -902,14 +952,18 @@ export default function Chat({ userId, profile, activeCycle, plan, planProximaSe
                 opacity: loading ? 0.6 : 1,
                 transition: 'border-color 0.2s, background 0.2s',
               }}
+              ref={inputRef}
+              aria-label="Mensaje para tu coach"
+              enterKeyHint="send"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && !loading && !escuchando && sendMessage()}
+              onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && !loading && !escuchando && sendMessage()}
               placeholder={escuchando ? '🎙 Escuchando tu voz...' : 'Escribe un mensaje...'}
-              disabled={loading}
+              readOnly={loading}
             />
             <button
               onClick={sendMessage}
+              aria-label="Enviar mensaje"
               disabled={loading || !input.trim()}
               style={{
                 width: 44, height: 44,

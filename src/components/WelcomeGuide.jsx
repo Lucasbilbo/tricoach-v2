@@ -1,52 +1,58 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import Icono from './Icons'
 
 const STEPS = [
   {
     tab: 'dashboard',
     tabIndex: 0,
-    icon: '🏠',
+    icon: 'casa',
     title: 'Tu entrenamiento de hoy',
     desc: 'Aquí verás exactamente qué tienes que hacer cada día. Márcalo como completado cuando acabes.',
   },
   {
     tab: 'plan',
     tabIndex: 1,
-    icon: '📅',
+    icon: 'calendario',
     title: 'Tu semana completa',
     desc: 'Consulta y ajusta tu plan semanal. Si algo cambia, tu coach lo adapta.',
   },
   {
     tab: 'progress',
     tabIndex: 2,
-    icon: '📈',
+    icon: 'grafico',
     title: 'Sigue tu evolución',
     desc: 'Tu consistencia, volumen y adherencia al plan semana a semana.',
   },
   {
     tab: 'coach',
     tabIndex: 3,
-    icon: '💬',
+    icon: 'chat',
     title: 'Tu entrenador personal',
     desc: 'Pregúntale cualquier cosa — dudas sobre el entreno, cómo te sientes, cambios de última hora.',
   },
   {
     tab: 'profile',
     tabIndex: 4,
-    icon: '👤',
+    icon: 'usuario',
     title: 'Todo sobre ti',
     desc: 'Aquí el coach ve toda tu información. Cuanto más completo, mejor el plan.',
   },
 ]
 
-export default function WelcomeGuide({ onComplete }) {
+export default function WelcomeGuide({ onComplete, onNavigate, volverA }) {
   const [currentStep, setCurrentStep] = useState(0)
   const [visible, setVisible] = useState(true)
+  const [inicio] = useState(volverA) // pantalla en la que estaba la persona antes de la guía
 
   const step = STEPS[currentStep]
+
+  // La pantalla de fondo sigue a la guía: cada paso enseña la pestaña de la que habla.
+  useEffect(() => { onNavigate?.(STEPS[currentStep].tab) }, [currentStep]) // eslint-disable-line react-hooks/exhaustive-deps
   const isLast = currentStep === STEPS.length - 1
 
   function handleNext() {
     if (isLast) {
+      if (inicio) onNavigate?.(inicio)
       onComplete()
       return
     }
@@ -99,7 +105,7 @@ export default function WelcomeGuide({ onComplete }) {
         }}
       >
         {/* Icon */}
-        <div style={{ fontSize: 52, marginBottom: 12, lineHeight: 1 }}>{step.icon}</div>
+        <div style={{ marginBottom: 12, lineHeight: 1, color: 'var(--primary)', display: 'flex', justifyContent: 'center' }}><Icono nombre={step.icon} size={48} strokeWidth={1.6} /></div>
 
         {/* Title */}
         <h2 style={{

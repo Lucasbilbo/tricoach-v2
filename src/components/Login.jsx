@@ -19,13 +19,25 @@ const PUNTOS = [
 
 export default function Login() {
   const [hover, setHover] = useState(false)
+  const [cargando, setCargando] = useState(false)
+  const [error, setError] = useState(false)
 
   const handleGoogleLogin = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin + '/app' },
-    })
-    if (error) console.error('Error al iniciar sesión:', error)
+    if (cargando) return
+    setCargando(true)
+    setError(false)
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + '/app' },
+      })
+      if (error) throw error
+    } catch (e) {
+      // Antes el botón no hacía nada visible si Google fallaba
+      console.error('Error al iniciar sesión:', e)
+      setError(true)
+      setCargando(false)
+    }
   }
 
   return (
@@ -132,8 +144,13 @@ export default function Login() {
           }}
         >
           <GoogleSVG />
-          Iniciar sesión con Google
+          {cargando ? 'Conectando con Google…' : 'Iniciar sesión con Google'}
         </button>
+        {error && (
+          <p role="alert" style={{ color: 'var(--destructive)', fontSize: 13, margin: '12px auto 0', maxWidth: 280 }}>
+            No se pudo conectar con Google. Inténtalo de nuevo en unos segundos.
+          </p>
+        )}
 
         <p style={{
           color: 'var(--foreground)',

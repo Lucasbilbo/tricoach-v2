@@ -260,6 +260,7 @@
 
     /* ── SECTIONS ── */
     .section { padding: clamp(72px,10vw,120px) clamp(20px,5vw,80px); }
+    #opiniones[hidden] { display: none; }
     .section-inner { max-width: 1160px; margin: 0 auto; }
 
     .label {
@@ -1274,6 +1275,38 @@
 </section>
 
 <!-- CTA FINAL -->
+<!-- TESTIMONIOS REALES: oculta hasta que haya al menos uno aprobado a mano (scripts/testimonios.sql) -->
+<section class="section" id="opiniones" hidden style="background: var(--bg-2); border-top: 1px solid var(--border);">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 40px;">
+      <div class="label">Opiniones</div>
+      <h2>Lo que cuentan quienes <em>entrenan con TriCoach</em></h2>
+    </div>
+    <div id="opiniones-lista" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;"></div>
+  </div>
+</section>
+<script>
+(function () {
+  fetch('/.netlify/functions/testimonios-publicos').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !Array.isArray(d.testimonios) || !d.testimonios.length) return;
+    var lista = document.getElementById('opiniones-lista');
+    d.testimonios.forEach(function (t) {
+      var f = document.createElement('figure');
+      f.className = 'faq-item';
+      f.style.margin = '0';
+      var q = document.createElement('blockquote');
+      q.style.cssText = 'margin:0 0 12px; font-size:.95rem; line-height:1.6;';
+      q.textContent = '\u00AB' + t.texto + '\u00BB';
+      var c = document.createElement('figcaption');
+      c.style.cssText = 'font-size:.8rem; opacity:.7;';
+      c.textContent = t.nombre + (t.deporte ? ' \u00B7 ' + t.deporte : '');
+      f.appendChild(q); f.appendChild(c); lista.appendChild(f);
+    });
+    document.getElementById('opiniones').hidden = false;
+  }).catch(function () {});
+})();
+</script>
+
 <section class="section final-cta">
   <div class="final-cta-bg"></div>
   <div class="final-cta-inner reveal">
@@ -1435,6 +1468,18 @@
         <span class="guide-card-title">Empezar en triatlón en enero</span>
         <span class="guide-card-arrow">→</span>
       </a>
+      <a href="/empezar-a-correr-desde-cero" class="guide-card">
+        <span class="guide-card-title">Empezar a correr desde cero</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/primer-hyrox" class="guide-card">
+        <span class="guide-card-title">Tu primer Hyrox</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/no-abandonar-entrenamiento-febrero" class="guide-card">
+        <span class="guide-card-title">Cómo no abandonar el entrenamiento en febrero</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
       <a href="/calculadora-hidratos-carrera" class="guide-card">
         <span class="guide-card-title">Calculadora de hidratos en carrera</span>
         <span class="guide-card-arrow">→</span>
@@ -1459,16 +1504,20 @@
         <span class="guide-card-title">Predictor de tiempos de carrera</span>
         <span class="guide-card-arrow">→</span>
       </a>
-      <a href="/caminar-y-correr-para-empezar" class="guide-card">
-        <span class="guide-card-title">Caminar y correr para empezar</span>
+      <a href="/calculadora-ritmo-media-maraton" class="guide-card">
+        <span class="guide-card-title">Calculadora de ritmo de media maratón</span>
         <span class="guide-card-arrow">→</span>
       </a>
-      <a href="/cuantos-dias-entrenar-a-la-semana" class="guide-card">
-        <span class="guide-card-title">Cuántos días entrenar a la semana</span>
+      <a href="/calculadora-tiempo-triatlon" class="guide-card">
+        <span class="guide-card-title">Calculadora de tiempo de triatlón</span>
         <span class="guide-card-arrow">→</span>
       </a>
-      <a href="/calculadora-zonas-potencia-ciclismo" class="guide-card">
+      <a href="/calculadora-zonas-potencia-ftp" class="guide-card">
         <span class="guide-card-title">Calculadora de zonas de potencia (FTP)</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/calculadora-tiempo-hyrox" class="guide-card">
+        <span class="guide-card-title">Calculadora de tiempo de Hyrox</span>
         <span class="guide-card-arrow">→</span>
       </a>
       <a href="/clubes" class="guide-card">
@@ -1489,6 +1538,46 @@
       </a>
       <a href="/maraton-barcelona" class="guide-card">
         <span class="guide-card-title">Maratón Barcelona</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/cuanto-correr-por-semana" class="guide-card">
+        <span class="guide-card-title">Cuánto correr por semana</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/guias" class="guide-card">
+        <span class="guide-card-title">Todas las guías y herramientas</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/entrenador-personal-plan-pdf-o-app-ia" class="guide-card">
+        <span class="guide-card-title">Entrenador personal, plan PDF o app de IA</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/material-primer-triatlon" class="guide-card">
+        <span class="guide-card-title">Material para tu primer triatlón</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/calendario-carreras-a-b-c" class="guide-card">
+        <span class="guide-card-title">Calendario de carreras A, B y C</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/objetivos-running-nuevo-ano" class="guide-card">
+        <span class="guide-card-title">Objetivos de running para el nuevo año</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/tabla-ritmos-running" class="guide-card">
+        <span class="guide-card-title">Tabla de ritmos de running</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/ftp-ciclismo-como-medirlo" class="guide-card">
+        <span class="guide-card-title">FTP en ciclismo: cómo medirlo</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/entrenar-3-dias-semana-correr" class="guide-card">
+        <span class="guide-card-title">Correr con 3 días a la semana</span>
+        <span class="guide-card-arrow">→</span>
+      </a>
+      <a href="/frecuencia-cardiaca-maxima" class="guide-card">
+        <span class="guide-card-title">Frecuencia cardíaca máxima</span>
         <span class="guide-card-arrow">→</span>
       </a>
     </div>

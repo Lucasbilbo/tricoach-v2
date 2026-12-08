@@ -2,22 +2,21 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
-## 2026-12-08 (martes) — 2 guías, calculadora de potencia y carruseles de la semana del 14
-**Hecho**
-- Datos (agregados): 53 perfiles, todos con `origen` vacío (la columna es nueva). Search Console semana del 30-nov: 0 clics; impresiones sobre todo en `maraton-valencia` (34), `preparar-primer-triatlon` (30), `plan-media-maraton` (23) y `calculadora-ritmo-maraton` (9), todas en posiciones 15-60. GA4: 10 usuarios, casi todo directo; 2 sesiones de búsqueda orgánica entran por `plan-media-maraton`. Sin PRs abiertos al empezar.
-- Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `caminar-y-correr-para-empezar` (plan de 8 semanas) y `cuantos-dias-entrenar-a-la-semana`.
-- Herramienta nueva: `calculadora-zonas-potencia-ciclismo` (FTP con el test de 20 min y 7 zonas en vatios y W/kg; evento GA4 `herramienta_usada`; lógica pura probada en `calculadora-zonas-potencia.test.js`; sin desbordes a 390 px).
-- Redirects, sitemap, `llms.txt`, landing y `lastmod` al día.
-- Instagram: 3 carruseles nuevos con sus 7 imágenes y su Reel: `caminar-correr` (lun 14-dic), `dias-semana` (mié 16) y `ftp-zonas` (vie 18). Los Reels salen el martes 15, jueves 17 y sábado 19. La cola cubre hasta el 18-dic.
+## 2026-12-07 (lunes) — informe semanal (solo agregados)
+- Altas últimos 7 días: 0 (semana anterior: 1, con onboarding y plan, sin sesión marcada). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con alguna sesión marcada, 2 Pro de pago (3 contando el panel de coach). `profiles.origen`: sin altas que desglosar. Activos en chat 7 días: 0; mensajes 24 h: 0. Cuentas en prueba Pro: 0.
+- Search Console (30-nov a 6-dic): 0 clics, 125 impresiones en 15 páginas (semana anterior: 0 clics, 121, 12 páginas). Más impresiones sin clics: maraton-valencia (34, pos. 51), plan-media-maraton (pos. 61), calculadora-ritmo-maraton (9), entrenamiento-series-running (8). GA4: 10 sesiones (7 directo, 2 orgánico, 1 social orgánico) frente a 15. Sin eventos clave esta semana.
+- Stripe (modo real): 0 cobros en la semana; 6 suscripciones vivas y MRR 6494 (unidad tal cual en la tabla, probablemente céntimos) según `metricas_stripe`, pero `profiles` solo tiene 2 Pro de pago y 3 `stripe_customer_id`: hay que cuadrar (posible suscripción sin perfil ligado o cuentas de prueba).
+- Instagram: primera publicación real programada hoy 17:07 UTC; sin verificar al escribir esto.
+- Lista de guías: `suscriptores_plan` sin filas.
+- PR abierto sin fusionar: #60 (CI en verde). Fusionados desde el viernes: #50 a #58.
+- Criterio de corte 31-ene (30 altas/mes y 20 % con sesión): el ritmo actual (0-1 altas/semana) está muy lejos.
 
-**A medias / pendiente**
-- Carreras españolas: Valencia y Madrid siguen sin fecha verificada (ver `tasks/carreras-espana.md`).
-- Motor C (activación), testimonios y desborde de `landing.html` en móvil: sin empezar.
-- Verificar que la primera publicación de Instagram (lun 7-dic) salió bien.
-
-**Siguiente (jueves 10-dic)**
-- 1 guía nueva + optimizar 2 páginas con impresiones y 0 clics (`maraton-valencia`, `plan-media-maraton`: título, descripción, FAQ y enlazado) + 1 mejora de conversión.
-- Carruseles de la semana del 21: dejarlos listos el martes 15 (o el jueves 17 como tarde).
+## 2026-12-06 (domingo, noche) — Pico de enero adelantado
+- 3 guías nuevas: `empezar-a-correr-desde-cero` (plan camina-corre de 8 semanas), `primer-hyrox` (formato, 8 estaciones, 10 semanas) y `no-abandonar-entrenamiento-febrero` (hábito). Añadidas a `GRUPOS` de `enlazado-guias.js`, redirects, sitemap, llms.txt y landing.
+- Fecha verificada en la web oficial: Maratón Madrid 25-abr-2027 (guía `maraton-madrid` y `tasks/carreras-espana.md`). Valencia ya se corrió el 6-dic; la Mitja de Barcelona no se pudo verificar en web oficial: sin fecha.
+- 7 carruseles nuevos con su Reel: lunes/miércoles/viernes 14, 16, 18, 21, 23, 28 y 30 dic (el 25 se salta). Reels el día siguiente.
+- **Para la ejecución del martes 8-dic**: NO repetir estos temas (correr desde cero, primer Hyrox, hábito, calentamiento, RPE, descarga, triatlón en enero como carrusel). Falta cola de carruseles desde el 1-ene.
+- Test `limits.test.js` falla también en main (preexistente).
 
 ## 2026-12-05 (sábado) — Instagram en piloto automático
 **Hecho**
@@ -207,3 +206,80 @@ Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-1
 ## 2026-12-05 (sábado, noche) — Reels automáticos
 - Cada carrusel se convierte en un Reel (vídeo vertical con texto, sin música para evitar problemas de derechos, ~33 s) con `scripts/instagram/generar-reels.py`. Se publica el día siguiente al carrusel (martes, jueves y sábado 17:07 UTC) con `instagram-reel` + `instagram-reel-background`. Primeros Reels: 8, 10 y 12 de diciembre.
 - Sin verificar en producción: depende del mismo token; el primer Reel real es el martes 8-dic ~18:07 (Madrid). Si Instagram rechaza el vídeo, llega aviso por email.
+
+## 2026-12-06 (domingo, noche) — SEO de lo existente
+**Datos (Search Console, semana 23-nov, solo agregados)**: 121 impresiones y 0 clics. Páginas con más impresiones: `maraton-valencia` (33, pos. 54), `plan-media-maraton` (26, pos. 62), `preparar-primer-triatlon` (23, pos. 65), `calculadora-ritmo-maraton` (14, pos. 21), `entrenamiento-series-running` (10, pos. 48). Con posiciones de 20 a 70 el problema no es el CTR sino el posicionamiento y la visibilidad interna; por eso se ataca el enlazado y la cobertura de preguntas, además de títulos.
+**Hecho**
+- Enlazado interno: las guías nuevas tenían 1-3 enlaces entrantes (las antiguas, 45). `scripts/enlazado-guias.js` sustituye el pie de 14 enlaces por un bloque con las 43 guías y herramientas agrupadas por tema, en las 45 páginas. Idempotente; una guía nueva se añade a `GRUPOS`. Test `enlazado-guias.test.js`.
+- FAQPage (JSON-LD) en 5 guías que tenían FAQ visible sin marcar (media maratón, Hyrox, triatlón, primer triatlón, zona 2) y FAQ visible + JSON-LD nueva en Maratón Valencia, Madrid y Barcelona (solo datos que ya estaban en la página).
+- Títulos y descripciones alineados con las consultas reales: `maraton-valencia`, `maraton-madrid`, `maraton-barcelona`, `plan-media-maraton`, `calculadora-ritmo-maraton`, `entrenamiento-series-running`, `natacion-para-triatlon`.
+- Canibalización Valencia vs media maratón: la FAQ de las páginas de maratón remite a `plan-media-maraton` para quien prepara la media.
+- Valencia: la fecha ya no lleva el año (hoy es el primer domingo de diciembre de 2026); confirmar fecha 2027 en la web oficial antes de poner otra.
+**Sin resolver**: no hay acceso directo a qué 18 páginas están sin indexar (la tabla solo guarda las 12 con impresiones); el enlazado y IndexNow (lastmod actualizado en 45 páginas) son la palanca disponible. `limits.test.js` falla en main antes de este cambio (dependiente de fecha/entorno).
+
+
+
+## 2026-12-06 (domingo, noche) — Activación: del alta a la primera sesión
+**Medido (solo agregados, sin coaches ni atletas del dashboard; desde 15-jun):** ~42 altas, ~33 hacen onboarding, ~31 tienen plan, **1 ha marcado alguna sesión**. De las 20 altas con onboarding desde septiembre, solo 4 tenían plan en la primera hora (18 lo tienen algún día), y 3 llegaron a una segunda semana de plan.
+**Lectura:** la fuga está entre "onboarding hecho" y "plan visto/primera sesión marcada". La bienvenida exigía escribir "generar" y luego decía "pulsa Plan en el menú" (sin botón).
+**Hecho (PR de esta noche):**
+- Botón "Crear mi plan ahora" en la bienvenida (un toque, sin teclear).
+- Tras generar el plan, botón "Ver mi primera sesión" → pantalla Hoy.
+- En Hoy, mientras no haya ninguna sesión completada, texto que explica que marcarla son 10 segundos y para qué sirve.
+- Test `activacion-primer-plan.test.js`. Arreglado test `limits.test.js` que fallaba entre 00:00 y 02:00 Madrid (usaba fecha UTC).
+**Propuesto sin activar (requiere decisión de Lucas):** un email único "tu primera sesión te espera" a altas con plan y 0 sesiones marcadas a las 48 h (solo `cuentasActivas`, con baja). No se ha creado.
+**Medir tras el despliegue:** `scripts/embudo-semanal.sql` (plan en 1 h y marcó sesión); comparar altas desde el 7-dic.
+
+## 2026-12-06 (domingo, noche) — Testimonios reales y referidos
+- Testimonios dentro de la app: tarjeta en Hoy/Perfil tras ≥4 sesiones marcadas, consentimiento explícito, estado `pendiente`, aprobación manual con `scripts/testimonios.sql`, sección de la landing oculta hasta que haya uno aprobado. Retirable desde el perfil; Privacidad actualizada. **Falta: aplicar la migración 021** (Lucas, SQL Editor).
+- Referidos: el incentivo (30 días Pro para ambos, sin Stripe) ya existía; añadido envío por WhatsApp cuando el navegador no tiene Web Share. Invitaciones canjeadas al empezar: 0.
+- Sin emails nuevos ni contacto con usuarios.
+
+## 2026-12-06 (domingo, noche) — 4 calculadoras nuevas
+- `calculadora-ritmo-media-maraton` (objetivo → ritmo y parciales 5/10/15/20 km, ritmo constante o salida conservadora ±1 %), `calculadora-tiempo-triatlon` (sprint/olímpico/70.3/Ironman por segmentos + T1/T2), `calculadora-zonas-potencia-ftp` (7 zonas de Coggan desde FTP o test de 20 min, W/kg opcional) y `calculadora-tiempo-hyrox` (suma de 8 km y 8 estaciones, con estación más lenta).
+- Mismo diseño y captura de email que las existentes (`#sub-box` → `suscribir-plan`), evento GA4 `herramienta_usada`. Registradas en `netlify.toml`, `sitemap.xml`, `static/llms.txt`, landing y hashes de lastmod. Sin Strava, sin fechas de carreras, sin cifras inventadas (solo distancias estándar y fórmulas conocidas).
+- Comprobadas en navegador con Playwright (cálculos y sin errores de consola). `npm test`: 553 de 554; falla `limits.test.js` (también falla en `main` sin estos cambios, no relacionado). Build en verde.
+- Pendiente: enlazar las calculadoras desde guías afines (plan-media-maraton, planes de triatlón, bici-para-triatlon, plan-entrenamiento-hyrox) cuando terminen los otros hilos que las tocan, para no chocar.
+
+
+
+## 2026-12-06 (domingo, noche) — Email único "tu primera sesión te espera"
+- Aprobado por Lucas. `netlify/functions/primera-sesion.js` (cron diario 08:47 UTC): altas de hace 48-72 h (no choca con `trial-dia3`, que va desde las 72 h), con plan y sin ninguna sesión marcada, sin baja, `cuentasActivas`, baja en un clic. Registro anti-repetición en `campanas_email` (tabla de la migración 020, ya existente: sin migración ni variables nuevas). Sin oferta de Pro. Recuento sin enviar: POST con `x-internal-secret` y `?modo=recuento`.
+
+
+## 2026-12-07 (lunes, madrugada) — Noche de ventas: 20 tareas en una rama
+Rama `noche-ventas-2026-12-07`, un PR, un commit por tarea (backlog en `tasks/backlog-noche-2026-12-07.md`).
+- **Guías nuevas (9)**, todas con FAQ + JSON-LD, formulario de captura, enlazado de pie y sin fechas de carreras ni Strava: `frecuencia-cardiaca-maxima`, `entrenar-3-dias-semana-correr`, `ftp-ciclismo-como-medirlo`, `tabla-ritmos-running` (tabla calculada, no copiada), `objetivos-running-nuevo-ano`, `calendario-carreras-a-b-c`, `material-primer-triatlon`, `cuanto-correr-por-semana` y la comparativa honesta `entrenador-personal-plan-pdf-o-app-ia` (precios solo los propios: Free, 14,99 €/mes, 119 €/año; sin cifras de otros).
+- **Índice `/guias`** (`guias.html`): todas las guías y herramientas agrupadas, enlazada desde el pie de todas las páginas y la landing.
+- **Enlaces cruzados**: bloque «Para seguir» en 20 guías/calculadoras afines (calculadoras ↔ guías de distancia, FTP ↔ bici, objetivos ↔ febrero, etc.).
+- **CTA a /app** (`utm_source=calculadora&utm_medium=resultado`, evento GA4 `calculadora_cta_app`) bajo el resultado de 10 de las 11 calculadoras (`calculadora-ritmo-maraton` tiene otra estructura y ya tenía CTA general).
+- **Schema**: `WebApplication` gratuita (sin valoraciones) en las 11 calculadoras. Landing, `/precios` y `/clubes` ya tenían schema.
+- **/clubes**: sección con material gratuito para compartir con el club (sin email en frío).
+- **Instagram**: 7 carruseles nuevos (1, 4, 6, 8, 11, 13 y 15 de enero) con imágenes y 7 Reels (publicación el día siguiente). Cola cubierta hasta el 15-ene; el vigilante avisará cuando queden <4 días. `generar.py` y `generar-reels.py` aceptan ids para no reescribir los existentes.
+- **Test** `enlaces-internos.test.js`: ningún enlace interno de las páginas apunta a algo que no existe.
+- No se tocó nada de precios, Stripe, env, token de Meta ni emails; no se crearon tareas programadas; sin migraciones nuevas.
+- **Pendiente tras fusionar**: comprobar en Search Console la indexación de las 10 páginas nuevas (IndexNow avisa solo); la cola de Instagram sigue necesitando carruseles desde el 18-ene.
+
+## 2026-12-07 (lunes, madrugada) — Mejoras de producto en "Hoy" (retención)
+- **Semana 2 en un toque**: sin plan de esta semana, "Hoy" crea el plan ahí mismo (`generatePlan`, sin forzar) con el resumen de la semana pasada ("completaste X de Y"). Antes mandaba a otra pantalla; en Free el plan no llega solo.
+- **Sesiones pendientes**: tarjeta "¿Hiciste estas sesiones?" (`SesionesPendientes`) para marcar desde Hoy sesiones pasadas olvidadas ("Sí, la hice" con esfuerzo vía `completarSesion`, o "No pude", guardado en localStorage `sesiones_descartadas`).
+- **Cierre tras completar**: progreso de la semana y botón "Cuéntale al coach cómo ha ido" (→ coach).
+- **Fallos**: si guardar la sesión falla, se avisa y se puede reintentar (antes silencioso). "Hoy" usa el día local del dispositivo (no hay zona horaria en el perfil; Latinoamérica ve su día).
+- Aviso de instalar solo en iPhone/iPad (el texto era de iOS); aria-label/aria-pressed en los botones de esfuerzo.
+- Lógica pura en `src/lib/hoy.js`, test `hoy.test.js`. Sin emails, Stripe, precios ni migraciones.
+- **Medir**: `scripts/embudo-semanal.sql` (sesión marcada, vuelve en 7 días) y GA4 `session_completed`.
+
+## 2026-12-07 (lunes, madrugada) — Segunda tanda de mejoras de producto (PR sobre el 59)
+Calidad antes que número: 18 cambios con impacto real, sin relleno.
+- **Datos que se perdían en silencio**: guardar una sesión desde el modal, desde Hoy o `completarSesion` ya no cierra sin avisar si falla (el modal se queda abierto con aviso); el onboarding avisa si no puede guardar el perfil y no se guarda dos veces; el login muestra carga y error de Google.
+- **Bug de semana**: "Semana X de Y" (Hoy, Progreso y prompt del coach) saltaba a la siguiente de jueves a domingo (`Math.round`); ahora `semanaDelCiclo` (floor). Progreso ya no usa `toISOString` para "hoy".
+- **Móvil**: campos a 16 px en móvil (iOS hacía zoom al enfocar; el chat estaba a 15 px), el chat ya no cierra el teclado tras cada mensaje, modales con scroll en pantallas pequeñas, botones del Plan con zona de toque de 40 px, sesiones pendientes de Hoy debajo de la de hoy.
+- **Accesibilidad**: `lang="es"` y zoom permitido (antes `user-scalable=no`), anillo de foco con teclado, `prefers-reduced-motion`, navegación inferior con `aria-current`, modales con rol y Escape, etiquetas en botones ✕/chat/micro, etiquetas del perfil asociadas a sus campos, `role="log"` en el chat.
+- **Fiabilidad**: el error de conexión del coach ya no se reenvía al modelo como respuesta suya; la suscripción de Supabase ya no recarga perfil y plan cada vez que la pestaña recupera el foco y se desuscribe.
+- Probado en navegador a 390 px con datos simulados (Hoy, completar, fallo al guardar, sesiones pendientes, sin plan, Plan, Coach, Progreso, Perfil): sin desbordes ni errores de página.
+- Sin emails, Stripe, precios, env ni migraciones.
+
+## 2026-12-07 (lunes) — Cola de Instagram del 18-ene al 26-feb
+- 18 carruseles nuevos (lun/mié/vie del 18-ene al 26-feb) con sus 18 Reels (publicación el día siguiente, hasta el 27-feb). Cada uno enlaza a una guía o calculadora existente: cuánto correr, frío y lluvia, ritmo de carrera, fuerza, lesiones, sueño, primer 5K, cadencia, nutrición, recuperación, natación, bici, taper, series, volver tras parar, comparativa entrenador/PDF/app, zonas de pulso y predictor de tiempos.
+- Contenido solo de lo que dicen las guías (sin cifras de usuarios, sin fechas de carreras, sin Strava, sin precios ni oferta: la campaña de enero va por email). Las de salud avisan de que no sustituyen a un profesional sanitario.
+- Cola cubierta hasta el 26-feb; el vigilante avisará cuando queden <4 días. Falta cola desde el 1-mar.

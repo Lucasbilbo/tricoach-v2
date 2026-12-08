@@ -92,6 +92,17 @@ export function getNumeroSemana(fechaInicio, fechaSemanaActual) {
 }
 
 /**
+ * Semana del ciclo (1-based) para una fecha cualquiera, contando semanas completas desde el lunes de inicio.
+ * Antes la UI usaba Math.round y de jueves a domingo mostraba ya la semana siguiente.
+ * @param {string} fechaInicio YYYY-MM-DD (lunes de inicio del ciclo)
+ * @param {string} hoy YYYY-MM-DD
+ */
+export function semanaDelCiclo(fechaInicio, hoy) {
+  const dias = Math.floor((new Date(hoy + 'T12:00:00') - new Date(String(fechaInicio).slice(0, 10) + 'T12:00:00')) / 86400000)
+  return Math.max(1, Math.floor(dias / 7) + 1)
+}
+
+/**
  * Devuelve true si el ciclo ha terminado.
  * - Ciclos genéricos (sin carrera_nombre ni fecha_carrera): completados al llegar
  *   a la semana final (sem >= semanas_totales).

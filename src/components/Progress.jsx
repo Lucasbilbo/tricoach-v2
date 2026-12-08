@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { semanaDelCiclo } from '../lib/cycles'
+import { hoyLocal } from '../lib/hoy'
 import { getRecentPlans, getHistorialPlanes, calcularConsistencia } from '../lib/plans'
 
 function diasRestantes(fechaCarrera) {
@@ -158,8 +160,8 @@ const FASE_COLORS_PROGRESO = {
 function TimelineMacrociclo({ cycle }) {
   if (!cycle || !Array.isArray(cycle.fases) || cycle.fases.length === 0) return null
 
-  const hoyStr = new Date().toISOString().split('T')[0]
-  const semanaActual = Math.max(1, Math.round((new Date(hoyStr) - new Date(cycle.fecha_inicio)) / (7 * 24 * 60 * 60 * 1000)) + 1)
+  const hoyStr = hoyLocal()
+  const semanaActual = semanaDelCiclo(cycle.fecha_inicio, hoyStr)
 
   return (
     <div style={{

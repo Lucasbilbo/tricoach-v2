@@ -2,7 +2,7 @@
 """Genera las imágenes (JPEG 1080x1350) de los carruseles de Instagram a partir de carruseles.json.
 Salida: static/ig-<id>-<n>.jpg (build-static las publica en la raíz de getricoach.com).
 Uso: python3 scripts/instagram/generar.py   (necesita Pillow y la fuente Inter)."""
-import json, os, textwrap
+import json, os, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = os.path.join(os.path.dirname(__file__), '..', '..')
@@ -74,7 +74,10 @@ def main():
     with open(os.path.join(os.path.dirname(__file__), 'carruseles.json'), encoding='utf8') as fh:
         carruseles = json.load(fh)
     destino = os.path.join(RAIZ, 'static')
+    solo = sys.argv[1:]  # opcional: ids a regenerar (así no se reescriben los demás)
     for c in carruseles:
+        if solo and c['id'] not in solo:
+            continue
         total = len(c['slides'])
         for i, s in enumerate(c['slides'], 1):
             ruta = os.path.join(destino, f"ig-{c['id']}-{i}.jpg")

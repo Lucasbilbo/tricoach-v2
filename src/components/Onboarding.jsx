@@ -2,20 +2,21 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { fechaCarreraISO } from '../lib/fechas'
 import { track } from '../lib/analytics'
+import Icono, { IconoDeporte } from './Icons'
 
 // ─── Datos estáticos ──────────────────────────────────────────────────────────
 
 const DEPORTES = [
-  { value: 'triatlon', label: 'Triatlón', emoji: '🏊🚴🏃', desc: 'Natación, ciclismo y running' },
-  { value: 'running', label: 'Running', emoji: '🏃', desc: 'Carreras populares y trail' },
-  { value: 'natacion', label: 'Natación', emoji: '🏊', desc: 'Piscina, aguas abiertas, técnica' },
-  { value: 'hyrox', label: 'Hyrox', emoji: '💪', desc: 'Carrera funcional con estaciones' },
+  { value: 'triatlon', label: 'Triatlón', icono: 'triatlon', desc: 'Natación, ciclismo y running' },
+  { value: 'running', label: 'Running', icono: 'running', desc: 'Carreras populares y trail' },
+  { value: 'natacion', label: 'Natación', icono: 'natacion', desc: 'Piscina, aguas abiertas, técnica' },
+  { value: 'hyrox', label: 'Hyrox', icono: 'hyrox', desc: 'Carrera funcional con estaciones' },
 ]
 
 const NIVELES = [
-  { value: 'principiante', label: 'Principiante', emoji: '🌱', desc: 'Empiezo a entrenar' },
-  { value: 'intermedio', label: 'Intermedio', emoji: '🔥', desc: 'Entreno regularmente' },
-  { value: 'avanzado', label: 'Avanzado', emoji: '⚡', desc: 'Compito y me exijo' },
+  { value: 'principiante', label: 'Principiante', icono: 'brote', desc: 'Empiezo a entrenar' },
+  { value: 'intermedio', label: 'Intermedio', icono: 'llama', desc: 'Entreno regularmente' },
+  { value: 'avanzado', label: 'Avanzado', icono: 'rayo', desc: 'Compito y me exijo' },
 ]
 
 const TIPOS_CARRERA = {
@@ -79,7 +80,7 @@ function ProgressDots({ current, total }) {
   )
 }
 
-function OptionCard({ selected, onClick, emoji, label, desc, small }) {
+function OptionCard({ selected, onClick, icono, label, desc, small }) {
   return (
     <button onClick={onClick} style={{
       width: '100%',
@@ -91,11 +92,11 @@ function OptionCard({ selected, onClick, emoji, label, desc, small }) {
       textAlign: 'left',
       display: 'flex',
       alignItems: 'center',
-      gap: emoji ? 14 : 0,
+      gap: icono ? 14 : 0,
       transition: 'border-color 0.15s, background 0.15s',
       fontFamily: 'var(--font-sans)',
     }}>
-      {emoji && <span style={{ fontSize: small ? 20 : 28, lineHeight: 1, flexShrink: 0 }}>{emoji}</span>}
+      {icono && <span style={{ lineHeight: 1, flexShrink: 0, display: 'inline-flex', color: selected ? 'var(--primary)' : 'var(--muted-foreground)' }}>{['brote', 'llama', 'rayo'].includes(icono) ? <Icono nombre={icono} size={small ? 20 : 26} /> : <IconoDeporte deporte={icono} size={small ? 20 : 26} />}</span>}
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: small ? 14 : 15, color: selected ? 'var(--primary)' : 'var(--foreground)' }}>
           {label}
@@ -206,6 +207,8 @@ export default function Onboarding({ userId, onComplete }) {
   const [mostrarFormCarrera, setMostrarFormCarrera] = useState(true)
   const [submitted, setSubmitted] = useState(false)
   const [generando, setGenerando] = useState(false)
+  const [guardando, setGuardando] = useState(false)
+  const [errorGuardar, setErrorGuardar] = useState(false)
   const [sinCarrera, setSinCarrera] = useState(false)
   const [errores, setErrores] = useState({ nombre: '', deportes: '', nivel: '', carreras: '', disponibilidad: '' })
   const [erroresCarrera, setErroresCarrera] = useState({ nombre: '', tipo: '', fecha: '' })
@@ -272,6 +275,9 @@ export default function Onboarding({ userId, onComplete }) {
       onComplete()
       return
     }
+    if (guardando) return // doble toque: no guardar dos veces
+    setGuardando(true)
+    setErrorGuardar(false)
 
     try {
       const deportesConNivel = deportes.map(d => ({
@@ -290,9 +296,13 @@ export default function Onboarding({ userId, onComplete }) {
         })
         .eq('id', userId)
 
-      if (error) console.error('Error en handleSubmit:', error)
+      if (error) throw error
     } catch (e) {
-      console.error('Exception en handleSubmit:', e)
+      // Antes se seguía adelante con el perfil sin guardar y el plan salía genérico: ahora se avisa y se puede reintentar.
+      console.error('Error en handleSubmit:', e)
+      setErrorGuardar(true)
+      setGuardando(false)
+      return
     }
     track('onboarding_complete', { n_deportes: deportes.length, con_carrera: carreras.length > 0 ? 1 : 0 })
     setSubmitted(true)
@@ -335,7 +345,7 @@ export default function Onboarding({ userId, onComplete }) {
       gap: 20,
       padding: 32,
     }}>
-      <div style={{ fontSize: 48 }}>🏃</div>
+      <div style={{ color: 'var(--primary)', display: 'flex' }}><Icono nombre="run" size={48} /></div>
       <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 24, fontWeight: 700, textAlign: 'center' }}>
         Preparando tu coach...
       </h2>
@@ -394,7 +404,7 @@ export default function Onboarding({ userId, onComplete }) {
                   key={d.value}
                   selected={deportes.includes(d.value)}
                   onClick={() => toggleDeporte(d.value)}
-                  emoji={d.emoji}
+                  icono={d.icono}
                   label={d.label}
                   desc={d.desc}
                 />
@@ -414,7 +424,7 @@ export default function Onboarding({ userId, onComplete }) {
                       key={n.value}
                       selected={form.nivel === n.value}
                       onClick={() => { handleSelect('nivel', n.value); setErrores(prev => ({ ...prev, nivel: '' })) }}
-                      emoji={n.emoji}
+                      icono={n.icono}
                       label={n.label}
                       desc={n.desc}
                     />
@@ -436,7 +446,7 @@ export default function Onboarding({ userId, onComplete }) {
                   return (
                     <div key={dep} style={{ marginBottom: 14 }}>
                       <p style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>
-                        {deporteObj?.emoji} {deporteObj?.label}
+                        {deporteObj?.label}
                       </p>
                       <div style={{ display: 'flex', gap: 8 }}>
                         {NIVELES.map(n => (
@@ -458,7 +468,7 @@ export default function Onboarding({ userId, onComplete }) {
                               transition: 'all 0.15s',
                             }}
                           >
-                            {n.emoji} {n.label}
+                            {n.label}
                           </button>
                         ))}
                       </div>
@@ -544,7 +554,7 @@ export default function Onboarding({ userId, onComplete }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16, opacity: sinCarrera ? 0.4 : 1, pointerEvents: sinCarrera ? 'none' : 'auto' }}>
                 <div>
                   <input
-                    placeholder="Nombre de la carrera (ej: Media Maratón Valencia)"
+                    placeholder="Nombre de la carrera"
                     value={nuevaCarrera.nombre}
                     onChange={e => { setNuevaCarrera({ ...nuevaCarrera, nombre: e.target.value }); setErroresCarrera(prev => ({ ...prev, nombre: '' })) }}
                     style={{ ...INPUT_STYLE, borderColor: erroresCarrera.nombre ? 'var(--destructive)' : 'var(--border)' }}
@@ -755,7 +765,12 @@ export default function Onboarding({ userId, onComplete }) {
               }
               setErrores(prev => ({ ...prev, disponibilidad: '' }))
               handleSubmit()
-            }} style={PRIMARY_BTN}>¡Crear mi plan!</button>
+            }} disabled={guardando} style={{ ...PRIMARY_BTN, opacity: guardando ? 0.7 : 1 }}>{guardando ? 'Guardando…' : '¡Crear mi plan!'}</button>
+            {errorGuardar && (
+              <p role="alert" style={{ color: 'var(--destructive)', fontSize: 13, textAlign: 'center', marginTop: 10 }}>
+                No se pudieron guardar tus respuestas. Revisa la conexión e inténtalo de nuevo.
+              </p>
+            )}
             <p style={{ fontSize: 12, color: 'var(--muted-foreground)', textAlign: 'center', marginTop: 12, lineHeight: 1.5 }}>
               Incluye 7 días de Pro gratis, sin tarjeta. Lo demás (historial, material, personalidad del coach) lo afinamos en el chat.
             </p>

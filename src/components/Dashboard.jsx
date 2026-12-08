@@ -1,7 +1,12 @@
 import InvitarCard from './InvitarCard'
+import TestimonioCard from './TestimonioCard'
+import { testimonioCerrado } from '../lib/testimonio'
 import { haCompletadoSesion, invitacionHoyCerrada } from '../lib/invitacion'
 import { useState } from 'react'
-import { completarSesion, autoAdjustPlan } from '../lib/plans'
+import { completarSesion, autoAdjustPlan, generatePlan } from '../lib/plans'
+import { semanaDelCiclo } from '../lib/cycles'
+import SesionesPendientes from './SesionesPendientes'
+import { diaHoy, hoyLocal, sesionesPendientes, claveDescarte, textoSemanaPasada, mensajeCierre } from '../lib/hoy'
 import { checkShouldAdjust } from '../lib/autoAdjust'
 import { getHoyMadrid } from '../lib/fechas'
 import CicloCompletadoBanner from './CicloCompletadoBanner'
@@ -136,7 +141,13 @@ function SportIcon({ tipo, size = 18, color = 'currentColor', opacity = 1 }) {
   )
 }
 
-export default function Dashboard({ userId, plan, profile, activeCycle, loading, onPlanUpdate, onNavigate, cicloCompletado, onRenovarCiclo, renovandoCiclo }) {
+export default function Dashboard({ userId, plan, profile, activeCycle, loading, onPlanUpdate, onNavigate, cicloCompletado, onRenovarCiclo, renovandoCiclo, ultimoPlan }) {
+  const [errorGuardar, setErrorGuardar] = useState(false)
+  const [generando, setGenerando] = useState(false)
+  const [errorGenerar, setErrorGenerar] = useState(false)
+  const [descartadas, setDescartadas] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('sesiones_descartadas') || '[]') } catch { return [] }
+  })
   const [completando, setCompletando] = useState(false)
   const [rpe, setRpe] = useState(6)
   const [showMovilidad, setShowMovilidad] = useState(false)
@@ -146,17 +157,18 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
   const [intervalsLoading, setIntervalsLoading] = useState(false)
   const [intervalsToast, setIntervalsToast] = useState(null)
   const [showPwaBanner, setShowPwaBanner] = useState(() => {
-    const esMovil = /iPhone|iPad|Android/i.test(navigator.userAgent)
+    const esMovil = /iPhone|iPad/i.test(navigator.userAgent) // el texto es de iOS (Compartir → Añadir)
     const esStandalone = window.matchMedia?.('(display-mode: standalone)').matches ?? false
     const yaVisto = localStorage.getItem('pwa_banner_visto')
     return esMovil && !esStandalone && !yaVisto
   })
 
-  const today = DIAS_SEMANA[new Date().getDay()]
+  const today = diaHoy()
   const sesionHoy = plan?.sesiones?.find(s => s.dia === today) || null
   const esDescanso = sesionHoy?.tipo?.toLowerCase() === 'descanso' || sesionHoy?.tipo?.toLowerCase() === 'rest'
   const esSesionTest = sesionHoy?.tipo_semana === 'diagnostico' && !esDescanso && sesionHoy?.intensidad !== 'suave'
 
+  const primeraSesionPendiente = !!plan?.sesiones && !plan.sesiones.some(s => s.completada)
   const todayIdx = DIAS_ORDEN.indexOf(today)
   const siguiente = plan?.sesiones?.find(s => {
     const idx = DIAS_ORDEN.indexOf(s.dia)
@@ -240,26 +252,58 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
     }
   }
 
-  async function handleCompletar() {
-    if (!plan?.id || !sesionHoy) return
-    try {
-      const updated = await completarSesion(plan.id, sesionHoy.dia, { rpe })
-      onPlanUpdate(updated)
-      // Auto-adjust: evaluate on saved plan (includes the new RPE)
-      const { shouldAdjust, reason, signal } = checkShouldAdjust(updated, profile)
-      if (shouldAdjust) {
-        const result = await autoAdjustPlan(userId, plan.id, signal)
-        if (result?.sesiones) {
-          onPlanUpdate(result)
-          setAdjustBanner({ reason, mensaje: result.mensaje || 'Tu coach ha ajustado el plan para los próximos días.' })
-        }
+  // Única vía: completarSesion. Tras guardar evalúa el auto-ajuste (igual que antes).
+  async function completarYAjustar(dia, campos) {
+    const updated = await completarSesion(plan.id, dia, campos)
+    if (!updated) throw new Error('No se pudo guardar')
+    onPlanUpdate(updated)
+    const { shouldAdjust, reason, signal } = checkShouldAdjust(updated, profile)
+    if (shouldAdjust) {
+      const result = await autoAdjustPlan(userId, plan.id, signal)
+      if (result?.sesiones) {
+        onPlanUpdate(result)
+        setAdjustBanner({ reason, mensaje: result.mensaje || 'Tu coach ha ajustado el plan para los próximos días.' })
       }
-    } catch (e) {
-      console.error(e)
-    } finally {
-      setCompletando(false)
     }
   }
+
+  async function handleCompletar() {
+    if (!plan?.id || !sesionHoy) return
+    setErrorGuardar(false)
+    try {
+      await completarYAjustar(sesionHoy.dia, { rpe })
+      setCompletando(false)
+    } catch (e) {
+      console.error(e)
+      setErrorGuardar(true) // se queda el selector abierto para reintentar
+    }
+  }
+
+  function descartarPendiente(dia) {
+    const next = [...descartadas, claveDescarte(plan.id, dia)].slice(-30)
+    setDescartadas(next)
+    try { localStorage.setItem('sesiones_descartadas', JSON.stringify(next)) } catch { /* sin almacenamiento */ }
+  }
+
+  async function handleGenerarSemana() {
+    if (generando) return
+    setGenerando(true)
+    setErrorGenerar(false)
+    try {
+      const nuevo = await generatePlan(userId, null, null, null, false)
+      if (!nuevo?.sesiones) throw new Error(nuevo?.error || 'sin plan')
+      onPlanUpdate(nuevo)
+    } catch (e) {
+      console.error(e)
+      setErrorGenerar(true)
+    } finally {
+      setGenerando(false)
+    }
+  }
+
+  const pendientes = plan ? sesionesPendientes(plan, hoyLocal(), descartadas) : []
+  const cierre = sesionHoy?.completada ? mensajeCierre(plan) : null
+  const resumenPasada = textoSemanaPasada(ultimoPlan)
 
   const sportColor = SPORT_COLORS[sesionHoy?.tipo] || '#374151'
 
@@ -427,26 +471,43 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
               </svg>
             </div>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 20, marginBottom: 8 }}>
-              Sin plan esta semana
+              {ultimoPlan ? 'Empieza tu nueva semana' : 'Sin plan esta semana'}
             </h3>
-            <p style={{ color: 'var(--muted-foreground)', fontSize: 14, marginBottom: 24 }}>
-              Genera tu plan personalizado para empezar
+            <p style={{ color: 'var(--muted-foreground)', fontSize: 14, marginBottom: resumenPasada ? 8 : 24 }}>
+              Tu coach crea tu plan personalizado en unos segundos.
             </p>
+            {resumenPasada && (
+              <p data-testid="resumen-semana-pasada" style={{ color: 'var(--foreground)', fontSize: 14, marginBottom: 24 }}>{resumenPasada}</p>
+            )}
+            {errorGenerar && (
+              <p role="alert" style={{ color: 'var(--destructive)', fontSize: 13, marginBottom: 12 }}>
+                No se pudo crear el plan. Inténtalo de nuevo.
+              </p>
+            )}
             <button
-              onClick={() => onNavigate('plan')}
+              onClick={handleGenerarSemana}
+              disabled={generando}
               style={{
                 background: 'var(--primary)',
                 color: 'var(--primary-foreground)',
                 border: 'none',
                 borderRadius: 24,
                 padding: '12px 28px',
+                minHeight: 44,
                 fontFamily: 'var(--font-sans)',
                 fontSize: 15,
                 fontWeight: 600,
-                cursor: 'pointer',
+                cursor: generando ? 'wait' : 'pointer',
+                opacity: generando ? 0.7 : 1,
               }}
             >
-              Generar mi plan
+              {generando ? 'Creando tu plan…' : ultimoPlan ? 'Crear mi semana' : 'Generar mi plan'}
+            </button>
+            <button
+              onClick={() => onNavigate('plan')}
+              style={{ display: 'block', margin: '12px auto 0', background: 'none', border: 'none', color: 'var(--muted-foreground)', fontSize: 13, cursor: 'pointer', textDecoration: 'underline', minHeight: 44 }}
+            >
+              Añadir una nota para esta semana
             </button>
           </div>
         )}
@@ -472,7 +533,7 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
 
         {/* Macrocycle bar */}
         {!loading && activeCycle && (() => {
-          const semanaActual = Math.max(1, Math.round((new Date() - new Date(activeCycle.fecha_inicio)) / (7 * 24 * 60 * 60 * 1000)) + 1)
+          const semanaActual = semanaDelCiclo(activeCycle.fecha_inicio, hoyLocal())
           const faseActual = activeCycle.fases?.find(f => semanaActual >= f.sem_inicio && semanaActual <= f.sem_fin) || activeCycle.fases?.[0]
           const esDescargaW = faseActual && faseActual.nombre !== 'taper' && semanaActual % 4 === 0
           const semanasRestantes = Math.max(0, activeCycle.semanas_totales - semanaActual)
@@ -759,12 +820,32 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                     </svg>
                     Completada{sesionHoy.rpe ? ` · RPE ${sesionHoy.rpe}` : ''}
                   </div>
+                  {cierre && (
+                    <p data-testid="cierre-sesion" style={{ fontSize: 14, color: 'var(--foreground)', marginBottom: 6 }}>{cierre}</p>
+                  )}
+                  {onNavigate && (
+                    <button
+                      type="button"
+                      data-testid="contar-al-coach"
+                      onClick={() => onNavigate('coach')}
+                      style={{ background: 'var(--secondary)', border: '1px solid var(--border)', borderRadius: 99, color: 'var(--foreground)', fontSize: 13, fontWeight: 600, padding: '0 16px', minHeight: 44, cursor: 'pointer', margin: '6px 0 10px' }}
+                    >
+                      Cuéntale al coach cómo ha ido
+                    </button>
+                  )}
                   {siguiente && (
                     <p style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>
                       Próxima: {siguiente.tipo} ({siguiente.duracion_min} min)
                     </p>
                   )}
                 </div>
+              )}
+
+              {/* Primera sesión: explicar que marcarla es rápido y para qué sirve */}
+              {primeraSesionPendiente && !sesionHoy.completada && !esDescanso && !completando && (
+                <p data-testid="hint-primera-sesion" style={{ fontSize: 13, color: 'var(--muted-foreground)', marginBottom: 12, maxWidth: 320, lineHeight: 1.5 }}>
+                  Esta es tu primera sesión. Al terminar, márcala en 10 segundos: así tu coach ajusta el resto de la semana a cómo te ha ido.
+                </p>
               )}
 
               {/* Complete button / RPE picker */}
@@ -778,6 +859,8 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                       {[1,2,3,4,5,6,7,8,9,10].map(n => (
                         <button
                           key={n}
+                          aria-label={`Esfuerzo ${n} de 10`}
+                          aria-pressed={rpe === n}
                           onClick={() => setRpe(n)}
                           style={{
                             width: 38, height: 38,
@@ -794,6 +877,9 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                         >{n}</button>
                       ))}
                     </div>
+                    {errorGuardar && (
+                      <p role="alert" style={{ fontSize: 13, color: 'var(--destructive)' }}>No se pudo guardar. Revisa la conexión e inténtalo de nuevo.</p>
+                    )}
                     <div style={{ display: 'flex', gap: 8, width: '100%' }}>
                       <button
                         onClick={handleCompletar}
@@ -813,7 +899,8 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                         Guardar
                       </button>
                       <button
-                        onClick={() => setCompletando(false)}
+                        aria-label="Cancelar"
+                        onClick={() => { setCompletando(false); setErrorGuardar(false) }}
                         style={{
                           background: 'var(--secondary)',
                           border: '1px solid var(--border)',
@@ -867,6 +954,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
                 )
               )}
             </div>
+
+            {/* Sesiones pasadas sin marcar: debajo de la de hoy para no tapar la acción principal */}
+            <SesionesPendientes
+              sesiones={pendientes}
+              onMarcar={(dia, r) => completarYAjustar(dia, { rpe: r })}
+              onDescartar={descartarPendiente}
+            />
 
             {/* ── TRACKER SEMANAL ── */}
             {plan.sesiones && (() => {
@@ -985,6 +1079,13 @@ export default function Dashboard({ userId, plan, profile, activeCycle, loading,
             {haCompletadoSesion(plan) && !invitacionHoyCerrada() && (
               <div style={{ marginBottom: 16 }}>
                 <InvitarCard userId={userId} esProDePago={profile?.plan === 'pro'} variante="hoy" />
+              </div>
+            )}
+
+            {/* ── OPINIÓN (solo con sesiones marcadas; el servidor decide y se puede cerrar 30 días) ── */}
+            {haCompletadoSesion(plan) && !testimonioCerrado() && (
+              <div style={{ marginBottom: 16 }}>
+                <TestimonioCard userId={userId} nombreInicial={profile?.nombre} variante="hoy" />
               </div>
             )}
 

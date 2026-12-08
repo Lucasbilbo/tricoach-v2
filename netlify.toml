@@ -37,6 +37,14 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "microphone=(*), camera=(), geolocation=()"
 
+# CSP en modo SOLO INFORMAR (no bloquea nada): las infracciones salen en la consola del
+# navegador. Cuando no salga ninguna en un uso normal (login, pago, guías), pasar a
+# `Content-Security-Policy`.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tally.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://tally.so https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com; base-uri 'self'; object-src 'none'"
+
 # ── CORS de las functions ────────────────────────────────────────────────────
 # Lo gestiona cada function con netlify/functions/lib/auth.js (corsHeaders):
 # solo getricoach.com, tricoach-v2.netlify.app, sus deploy previews y localhost.
@@ -62,9 +70,19 @@
 [functions."trial-dia3"]
   schedule = "12 9 * * *"
 
+# Email único "tu primera sesión te espera" a las 48-72 h del alta (registro en campanas_email, migración 020).
+[functions."primera-sesion"]
+  schedule = "47 8 * * *"
+
 # Secuencia de 4 emails a quien confirmó su email en una guía (suscriptores_plan, migración 015). Solo estado confirmado.
 [functions."secuencia-guias"]
   schedule = "7 10 * * *"
+
+# Campaña de enero (oferta anual a Free activos): APAGADA, sin schedule a propósito (ver functions/campana-enero.js).
+# Para activarla (solo con OK de Lucas, y antes aplicar migración 020): añadir
+#   [functions."campana-enero"]
+#     schedule = "17 10 * * *"
+# y crear CAMPANA_ENERO_ENABLED=true en Netlify. Solo envía del 11 al 25 de enero de 2027 (hora de Madrid).
 
 # Email único tras caducar la prueba Pro, a los 3-4 días (profiles.trial_reactivacion_enviada_at, migración 011).
 [functions."trial-reactivacion"]
@@ -393,6 +411,50 @@
   status = 200
 
 [[redirects]]
+  from = "/calculadora-ritmo-media-maraton.html"
+  to = "/calculadora-ritmo-media-maraton"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-ritmo-media-maraton"
+  to = "/calculadora-ritmo-media-maraton.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-tiempo-triatlon.html"
+  to = "/calculadora-tiempo-triatlon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-tiempo-triatlon"
+  to = "/calculadora-tiempo-triatlon.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-zonas-potencia-ftp.html"
+  to = "/calculadora-zonas-potencia-ftp"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-zonas-potencia-ftp"
+  to = "/calculadora-zonas-potencia-ftp.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-tiempo-hyrox.html"
+  to = "/calculadora-tiempo-hyrox"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-tiempo-hyrox"
+  to = "/calculadora-tiempo-hyrox.html"
+  status = 200
+
+[[redirects]]
   from = "/recuperacion-entrenamiento.html"
   to = "/recuperacion-entrenamiento"
   status = 301
@@ -638,34 +700,150 @@
   status = 200
 
 [[redirects]]
-  from = "/caminar-y-correr-para-empezar.html"
-  to = "/caminar-y-correr-para-empezar"
+  from = "/empezar-a-correr-desde-cero.html"
+  to = "/empezar-a-correr-desde-cero"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/caminar-y-correr-para-empezar"
-  to = "/caminar-y-correr-para-empezar.html"
+  from = "/empezar-a-correr-desde-cero"
+  to = "/empezar-a-correr-desde-cero.html"
   status = 200
 
 [[redirects]]
-  from = "/cuantos-dias-entrenar-a-la-semana.html"
-  to = "/cuantos-dias-entrenar-a-la-semana"
+  from = "/primer-hyrox.html"
+  to = "/primer-hyrox"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cuantos-dias-entrenar-a-la-semana"
-  to = "/cuantos-dias-entrenar-a-la-semana.html"
+  from = "/primer-hyrox"
+  to = "/primer-hyrox.html"
   status = 200
 
 [[redirects]]
-  from = "/calculadora-zonas-potencia-ciclismo.html"
-  to = "/calculadora-zonas-potencia-ciclismo"
+  from = "/no-abandonar-entrenamiento-febrero.html"
+  to = "/no-abandonar-entrenamiento-febrero"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/calculadora-zonas-potencia-ciclismo"
-  to = "/calculadora-zonas-potencia-ciclismo.html"
+  from = "/no-abandonar-entrenamiento-febrero"
+  to = "/no-abandonar-entrenamiento-febrero.html"
   status = 200
+
+[[redirects]]
+  from = "/frecuencia-cardiaca-maxima.html"
+  to = "/frecuencia-cardiaca-maxima"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/frecuencia-cardiaca-maxima"
+  to = "/frecuencia-cardiaca-maxima.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrenar-3-dias-semana-correr.html"
+  to = "/entrenar-3-dias-semana-correr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenar-3-dias-semana-correr"
+  to = "/entrenar-3-dias-semana-correr.html"
+  status = 200
+
+[[redirects]]
+  from = "/ftp-ciclismo-como-medirlo.html"
+  to = "/ftp-ciclismo-como-medirlo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ftp-ciclismo-como-medirlo"
+  to = "/ftp-ciclismo-como-medirlo.html"
+  status = 200
+
+[[redirects]]
+  from = "/tabla-ritmos-running.html"
+  to = "/tabla-ritmos-running"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tabla-ritmos-running"
+  to = "/tabla-ritmos-running.html"
+  status = 200
+
+[[redirects]]
+  from = "/objetivos-running-nuevo-ano.html"
+  to = "/objetivos-running-nuevo-ano"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/objetivos-running-nuevo-ano"
+  to = "/objetivos-running-nuevo-ano.html"
+  status = 200
+
+[[redirects]]
+  from = "/calendario-carreras-a-b-c.html"
+  to = "/calendario-carreras-a-b-c"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendario-carreras-a-b-c"
+  to = "/calendario-carreras-a-b-c.html"
+  status = 200
+
+[[redirects]]
+  from = "/material-primer-triatlon.html"
+  to = "/material-primer-triatlon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/material-primer-triatlon"
+  to = "/material-primer-triatlon.html"
+  status = 200
+
+[[redirects]]
+  from = "/entrenador-personal-plan-pdf-o-app-ia.html"
+  to = "/entrenador-personal-plan-pdf-o-app-ia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenador-personal-plan-pdf-o-app-ia"
+  to = "/entrenador-personal-plan-pdf-o-app-ia.html"
+  status = 200
+
+[[redirects]]
+  from = "/guias.html"
+  to = "/guias"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guias"
+  to = "/guias.html"
+  status = 200
+
+[[redirects]]
+  from = "/cuanto-correr-por-semana.html"
+  to = "/cuanto-correr-por-semana"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cuanto-correr-por-semana"
+  to = "/cuanto-correr-por-semana.html"
+  status = 200
+
+# Los ficheros de la app llevan hash en el nombre: se pueden cachear un año.
+[[headers]]
+  for = "/app/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

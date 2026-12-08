@@ -3,6 +3,28 @@
 > Última actualización: 5 noviembre 2026 (reactivación del coach)
 > Última auditoría: noviembre 2026 (doc "Auditoría TriCoach v2 — noviembre 2026" en el Project)
 
+## ⚡ RENDIMIENTO (7-dic-2026)
+- `App.jsx` carga con `lazy` Chat, WeeklyPlan, EditProfile, Progress, SessionDetail, UpgradeModal, WelcomeGuide y Onboarding (bundle inicial 650→498 kB); `/app/assets/*` con caché `immutable` en netlify.toml.
+
+- **Seguridad (7-dic)**: auditoría sin fallos graves. Migración 023 (índices + políticas RLS de `messages`/`plans` unificadas + borra `_backup_profiles_20261205`). CSP solo en modo `Report-Only` en netlify.toml: revisar la consola y pasar a bloqueo cuando esté limpia. Leaked-password protection la activa Lucas en Supabase Auth. Las funciones `casa_*` no son de TriCoach: no tocar.
+
+## 🚪 MOTIVO DE CANCELACIÓN (7 diciembre 2026)
+- Se cancela en el portal de Stripe. Dos fuentes, una tabla `motivos_baja` (**migración 022, pendiente de aplicar por Lucas**): (1) `stripe-webhook` lee `cancellation_details.feedback/comment` de `customer.subscription.updated/deleted` (una fila por suscripción, el 409 se ignora); (2) paso propio en EditProfile ("Quiero cancelar mi suscripción": motivo + texto libre, opcional) → function `motivo-baja`. Ambos avisan a `ALERT_EMAIL` con el motivo. Lectura: `scripts/motivos-baja.sql`. Lógica pura y test: `lib/motivos-baja.js`, `motivos-baja.test.js`. Sin emails ni nombres en la tabla.
+
+## 🔁 HOY PARA RETENER (7 diciembre 2026) — detalle en `tasks/ventas-bitacora.md`
+- `Dashboard` crea el plan de la semana en un toque (con resumen de la pasada), `SesionesPendientes` marca sesiones olvidadas (siempre por `completarSesion`), cierre con "Cuéntale al coach", aviso si guardar falla. Lógica pura en `src/lib/hoy.js` (día local del dispositivo, no Madrid: el perfil no tiene zona horaria). Test `hoy.test.js`.
+
+- **Segunda tanda (7-dic)**: nunca cerrar un modal en silencio si guardar falla (`completarSesion` lanza si Supabase da error); semana del ciclo con `semanaDelCiclo` (cycles.js), no `Math.round`; inputs a 16 px en móvil (regla en index.css); `lang="es"` y viewport sin bloqueo de zoom; modales con `role="dialog"` + `useEscape`.
+
+## 🌙 NOCHE DE VENTAS (7 diciembre 2026) — detalle en `tasks/ventas-bitacora.md`
+- 9 guías nuevas (FC máxima, 3 días, FTP, tabla de ritmos, objetivos de año, calendario A/B/C, material del primer triatlón, cuánto correr, comparativa entrenador/PDF/app), índice `/guias`, bloque «Para seguir» de enlaces cruzados en 20 páginas, CTA a /app con UTM bajo las calculadoras, `WebApplication` en las 11 calculadoras y cola de Instagram hasta el 15-ene (7 carruseles + 7 Reels).
+- Los generadores de Instagram aceptan ids (`python3 scripts/instagram/generar.py <id>…`) para no reescribir los existentes. `enlaces-internos.test.js` falla si una página enlaza a algo inexistente. Una guía nueva sigue el mismo flujo de siempre (redirects, sitemap, llms.txt, landing, `GRUPOS`, `enlazado-guias`, `actualizar-lastmod`).
+
+## 💬 TESTIMONIOS REALES (6 diciembre 2026)
+- **Flujo**: `TestimonioCard` (Hoy y Perfil) pide opinión solo si el servidor cuenta ≥4 sesiones marcadas no-descanso (`lib/testimonios.js`). Function `testimonio` (`estado` / `enviar` / `retirar`, usuario del token) guarda en la tabla `testimonios` (**migración 021, pendiente de aplicar por Lucas**) con `consentimiento_at` y estado `pendiente`. Se borra con la cuenta (CASCADE) y la persona puede retirarla.
+- **Publicación**: nada sale sin aprobación manual: `scripts/testimonios.sql` (ver pendientes, `UPDATE … estado='aprobado'`). `testimonios-publicos` (GET, solo aprobados, sin ids ni emails) alimenta la sección `#opiniones` de la landing, oculta mientras no haya ninguno. Jamás escribir testimonios a mano ni inventarlos. Cierre de 30 días en localStorage `testimonio_cerrado`. GA4 `testimonio_enviado`. No envía emails.
+- **Referidos**: sin cambios de incentivo (ya son 30 días Pro para ambos, sin tocar Stripe); `InvitarCard` ofrece WhatsApp cuando no hay Web Share.
+
 ## 🤖 AUTOPILOTO (5 diciembre 2026) — plan en `tasks/plan-autopiloto-2026-12-04.md`
 - **Medición solo-agregados**: `metricas-semana` (cron lunes 05:17 UTC; Search Console + GA4 → `metricas_semana(semana, fuente, datos jsonb)`, migración 017), `stripe-diario` (cron 06:37 UTC → `metricas_stripe(dia, datos)`, migración 018; MRR solo cuenta `livemode !== false`, la fila lleva `en_modo_real`), y `profiles.origen` (migración 019; `src/lib/origen.js` guarda la primera visita en sessionStorage sin cookies y `createProfile` la escribe con fallback si la columna no existe). `lib/google-api.js` firma el JWT RS256 con crypto de Node. Env `GOOGLE_SA_JSON` = solo `client_email` + `private_key` (compacto). Nunca sacar emails ni nombres en informes.
 - **Límite de 4 KB de variables de entorno en Lambda**: si el deploy de Netlify falla por tamaño, quitar variables sin uso (`VITE_*` que no se usen) o compactar JSONs; el plan no permite limitar ámbitos.
@@ -13,6 +35,9 @@
 - **Invitar en "Hoy"**: `InvitarCard variante="hoy"` en Dashboard, solo con ≥1 sesión completada que no sea descanso (`haCompletadoSesion`); cierre de 14 días en localStorage (`invitar_hoy_cerrado`). Evento `invitacion_compartida` con `desde: 'hoy'`.
 - **Vigilante** (`vigilante`, cron `43 7 * * *`): avisa por email (`sendAlertEmail` → `ALERT_EMAIL`) si `stripe-diario` lleva >2 días sin escribir, falta la fila semanal de Search Console/GA4 (a partir del martes), la cola de Instagram se queda vacía en los próximos 4 días o falta `INSTAGRAM_TOKEN`. `instagram-publicar` también avisa en el momento si el fallo es del día de publicación. Si todo va bien, no manda nada. Lógica pura `evaluar()` con test.
 - **`lastmod` del sitemap automático**: tras tocar cualquier página (`*.html` del sitemap, incluida `landing.html`) ejecutar `node scripts/actualizar-lastmod.js` y subir `sitemap.xml` + `scripts/lastmod-hashes.json`; el test `lastmod-sitemap.test.js` falla si se olvida. Una página nueva: añadirla al sitemap y ejecutar el script (guarda su hash y respeta el lastmod que le pusiste).
+- **Campaña de enero (6-dic-2026) — CONSTRUIDA Y APAGADA**: `campana-enero.js` (oferta del plan anual, 119 € frente a 12 × 14,99 €: "ahorras 61 €", sin cupón ni precio nuevo) a Free activos (`cuentasActivas`, prueba acabada, `emails_baja_at` nulo, `bajaUserId`). Triple candado: sin `schedule` en netlify.toml, exige `CAMPANA_ENERO_ENABLED=true` + `EMAILS_ENABLED`, y solo envía del 11 al 25-ene-2027. Una vez por cuenta con la tabla `campanas_email` (**migración 020, aplicada el 6-dic**). `POST ?modo=recuento` con `x-internal-secret` cuenta sin enviar. No escribe a la lista de las guías (consintió contenido, no ofertas). Decidido por Lucas el 6-dic: oferta solo del plan anual (119 €), sin cupón. Test: `campana-enero.test.js`. `limits.test.js` falla desde antes (depende de la fecha).
+- **Enlazado del pie** (6-dic): `node scripts/enlazado-guias.js` regenera en las 45 páginas el bloque con todas las guías (entre `guias-hub` marcadores). Guía nueva: añadirla a `GRUPOS` y ejecutarlo, luego `actualizar-lastmod`; `enlazado-guias.test.js` lo exige. Las guías con FAQ visible deben llevar FAQPage.
+- **Activación (6-dic-2026)**: medido ~1 de 42 altas marca una sesión; solo 4 de 20 tenían plan en la primera hora. La bienvenida del chat tiene botón "Crear mi plan ahora" (sin teclear "generar"), el aviso de plan listo lleva botón "Ver mi primera sesión" (`cta: 'ver-sesion'`, `Chat` recibe `onNavigate`) y "Hoy" explica la primera sesión mientras ninguna esté completada. Test `activacion-primer-plan.test.js`. Email único `primera-sesion` (cron diario 08:47 UTC, `lib/emails-activacion.js`): altas de 48-72 h con plan y 0 sesiones marcadas, `cuentasActivas`, baja en un clic, registro en `campanas_email` (campaña `primera-sesion-48h`); respeta `EMAILS_ENABLED`; sin variables ni migración nuevas.
 - **Guías de triatlón por distancia**: `plan-triatlon-sprint`, `plan-triatlon-olimpico`, `plan-triatlon-70-3`. Sin fechas de carreras sin verificar.
 - Copia previa de la migración 019: `_backup_profiles_20261205` (borrar cuando Lucas confirme).
 
@@ -132,7 +157,7 @@ El coach sabe lo que entrena el usuario por el check-in de la sesión (hecho, es
 - Frontend: React + Vite (JavaScript, NO TypeScript)
 - Auth + DB: Supabase (URL: https://luqpjgzpydquqturgjmt.supabase.co) — RLS activado
 - Backend: Netlify Functions (CommonJS — require/exports.handler, NUNCA import/export)
-- Tests: Vitest — **550 tests pasando** (57 archivos, cargan sin .env) + Playwright E2E (3 specs)
+- Tests: Vitest — **678 tests pasando** (63 archivos, cargan sin .env) + Playwright E2E (3 specs)
 - Deploy: Netlify (producción: https://getricoach.com — la app vive en `/app`; `tricoach-v2.netlify.app` sigue como alias)
 - Pagos: Stripe (checkout + webhooks)
 - Email: Resend (coach@getricoach.com)
@@ -241,7 +266,7 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
 
 ### Tests
 - Ejecutar `npm test` al terminar SIEMPRE
-- **550 tests deben pasar** (57 archivos — actualizado noviembre 2026) — si alguno falla, arreglarlo antes de terminar
+- **678 tests deben pasar** (64 archivos — actualizado 7-dic-2026) — si alguno falla, arreglarlo antes de terminar
 - No borrar ni modificar tests existentes sin motivo explícito
 
 ## Estado del proyecto — Fases completadas
@@ -603,7 +628,7 @@ Helpers canónicos en `src/lib/fechas.js` — usar SIEMPRE estos, no reimplement
 Usados en `WeeklyPlan.jsx` y `autoAdjust.js`. `buildSystemPrompt.js` mantiene su copia interna deliberadamente (cubierto por 32 tests, no tocar sin motivo).
 Al abrir `ModalCompletarSesion`, WeeklyPlan adjunta `fecha` a la sesión (`{ ...sesion, fecha: sesionFecha }`) — necesario para el auto-import de Strava del modal.
 
-## Tests — 550 pasando (57 archivos) + 3 specs E2E Playwright
+## Tests — 678 pasando (64 archivos) + 3 specs E2E Playwright
 
 Tests más pesados (referencia rápida):
 - `systemPrompt.test.js` — buildSystemPrompt (32 tests)

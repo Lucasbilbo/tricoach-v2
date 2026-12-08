@@ -1,26 +1,27 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { supabase } from './lib/supabase'
 import { getProfile, createProfile, updateProfile } from './lib/profiles'
 import { getPlanActual, getPlanProximaSemana, getHistorialPlanes, generatePlan, completarSesion, getNextWeekStart, esFormatoAntiguo } from './lib/plans'
 import { esCicloCompletado } from './lib/cycles'
 import Login from './components/Login'
-import Onboarding from './components/Onboarding'
-import Chat from './components/Chat'
-import WeeklyPlan from './components/WeeklyPlan'
-import EditProfile from './components/EditProfile'
+const Onboarding = lazy(() => import('./components/Onboarding'))
+const Chat = lazy(() => import('./components/Chat'))
+const WeeklyPlan = lazy(() => import('./components/WeeklyPlan'))
+const EditProfile = lazy(() => import('./components/EditProfile'))
 import StravaConnect from './components/StravaConnect'
 import BottomNav from './components/BottomNav'
 import CookieBanner from './components/CookieBanner'
-import UpgradeModal from './components/UpgradeModal'
+const UpgradeModal = lazy(() => import('./components/UpgradeModal'))
 import Dashboard from './components/Dashboard'
-import Progress from './components/Progress'
-import SessionDetail from './components/SessionDetail'
+const Progress = lazy(() => import('./components/Progress'))
+const SessionDetail = lazy(() => import('./components/SessionDetail'))
 import ErrorBoundary from './components/ErrorBoundary'
-import WelcomeGuide from './components/WelcomeGuide'
+const WelcomeGuide = lazy(() => import('./components/WelcomeGuide'))
 import { enPrueba, diasPruebaRestantes } from './lib/planEfectivo'
 import TrialBanner from './components/TrialBanner'
 import { track } from './lib/analytics'
 import InvitarCard from './components/InvitarCard'
+import TestimonioCard from './components/TestimonioCard'
 import { guardarInvitacion, canjearPendiente } from './lib/invitacion'
 import { recordarOrigen } from './lib/origen'
 
@@ -278,13 +279,19 @@ function App() {
       setLoading(false)
     })
 
-    supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      if (session) {
+    // Supabase emite SIGNED_IN cada vez que la pestaña recupera el foco y TOKEN_REFRESHED cada hora:
+    // solo se recarga perfil y plan si cambia la persona, y se cancela la suscripción al desmontar.
+    let uidActual = null
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(prev => (prev?.user?.id === session?.user?.id && session ? prev : session))
+      if (!session) uidActual = null
+      if (session && session.user.id !== uidActual) {
+        uidActual = session.user.id
         loadOrCreateProfile(session.user)
         getPlanActual(session.user.id).then(setPlan).catch(() => {})
       }
     })
+    return () => sub?.subscription?.unsubscribe?.()
   }, [])
 
   useEffect(() => {
@@ -334,18 +341,21 @@ function App() {
 
   if (!profile?.deporte) {
     return (
-      <Onboarding
-        userId={session.user.id}
-        onComplete={async () => {
-          await loadOrCreateProfile(session.user)
-          setCurrentScreen('coach')
-        }}
-      />
+      <Suspense fallback={null}>
+        <Onboarding
+          userId={session.user.id}
+          onComplete={async () => {
+            await loadOrCreateProfile(session.user)
+            setCurrentScreen('coach')
+          }}
+        />
+      </Suspense>
     )
   }
 
   return (
     <div style={{ background: 'var(--background)', minHeight: '100vh' }}>
+      <Suspense fallback={null}>
       {upgradeSuccess && (
         <div style={{
           position: 'fixed',
@@ -445,6 +455,7 @@ function App() {
             loading={planLoading}
             onPlanUpdate={setPlan}
             onNavigate={handleNavigate}
+            ultimoPlan={historialPlanes[0] || null}
             cicloCompletado={cicloCompletado}
             onRenovarCiclo={handleRenovarCiclo}
             renovandoCiclo={renovandoCiclo}
@@ -465,6 +476,7 @@ function App() {
             onPersonalidadChange={handlePersonalidadChange}
             onShowUpgrade={() => setShowUpgradeModal(true)}
             onPlanUpdate={handleCoachPlanUpdate}
+            onNavigate={handleNavigate}
             prefillMessage={chatPrefill}
           />
         </ErrorBoundary>
@@ -596,6 +608,7 @@ function App() {
             )}
 
             <InvitarCard userId={session.user.id} esProDePago={profile?.plan === 'pro'} />
+            <TestimonioCard userId={session.user.id} nombreInicial={profile?.nombre} variante="perfil" />
           </div>
 
           <EditProfile
@@ -631,6 +644,8 @@ function App() {
 
       {profile && !profile.onboarding_visto && (
         <WelcomeGuide
+          onNavigate={setCurrentScreen}
+          volverA={currentScreen}
           onComplete={async () => {
             await updateProfile(session.user.id, { onboarding_visto: true })
             setProfile(prev => ({ ...prev, onboarding_visto: true }))
@@ -639,7 +654,8 @@ function App() {
       )}
 
       <BottomNav currentScreen={currentScreen} onNavigate={handleNavigate} />
-      <CookieBanner />
+      {/* Mientras dura la guía de bienvenida el aviso de cookies espera: tapaba la barra inferior que la guía señala */}
+      {!(profile && !profile.onboarding_visto) && <CookieBanner />}
 
       {selectedSession && (
         <SessionDetail
@@ -667,6 +683,7 @@ function App() {
           onClose={() => setShowUpgradeModal(false)}
         />
       )}
+      </Suspense>
     </div>
   )
 }

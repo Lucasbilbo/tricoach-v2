@@ -1,3 +1,4 @@
+import { useEscape } from '../lib/useEscape'
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { enPrueba, diasPruebaRestantes } from '../lib/planEfectivo'
@@ -28,10 +29,10 @@ const labelStyle = {
 }
 
 const DEPORTES_EDIT = [
-  { value: 'triatlon', label: '🏊 Triatlón' },
-  { value: 'running', label: '🏃 Running' },
-  { value: 'natacion', label: '🏊 Natación' },
-  { value: 'hyrox', label: '💪 Hyrox' },
+  { value: 'triatlon', label: 'Triatlón' },
+  { value: 'running', label: 'Running' },
+  { value: 'natacion', label: 'Natación' },
+  { value: 'hyrox', label: 'Hyrox' },
 ]
 
 function initDeportesSeleccionados(profile) {
@@ -83,6 +84,10 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
   const [nuevaCarrera, setNuevaCarrera] = useState({ nombre: '', fecha: '', tipo: 'running' })
   const [saving, setSaving] = useState(false)
   const [abriendoPortal, setAbriendoPortal] = useState(false)
+  const [cancelando, setCancelando] = useState(false) // paso propio antes del portal: ¿por qué te vas?
+  const [motivoBaja, setMotivoBaja] = useState('')
+  const [comentarioBaja, setComentarioBaja] = useState('')
+  useEscape(() => setCancelando(false))
   const [savingRendimiento, setSavingRendimiento] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
@@ -112,6 +117,21 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
       showToast('No se pudo abrir la gestión de la suscripción. Escribe a coach@getricoach.com.', 'error')
     }
     setAbriendoPortal(false)
+  }
+
+  // Cuenta el motivo (opcional) y sigue al portal de Stripe. Si guardar falla, no se bloquea la cancelación.
+  async function continuarCancelacion(contar) {
+    if (contar && (motivoBaja || comentarioBaja.trim())) {
+      try {
+        await fetch('/.netlify/functions/motivo-baja', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: profile.id, motivo: motivoBaja, comentario: comentarioBaja }),
+        })
+      } catch { /* el motivo es opcional */ }
+    }
+    setCancelando(false)
+    handlePortal()
   }
 
   async function handleSave() {
@@ -432,11 +452,51 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
             <p style={{ fontSize: 12, color: 'var(--muted-foreground)', marginTop: 6 }}>
               Tarjeta, facturas y cancelación, en la página segura de Stripe.
             </p>
+            <button
+              onClick={() => setCancelando(true)}
+              disabled={abriendoPortal}
+              style={{ background: 'none', border: 'none', padding: 0, color: 'var(--muted-foreground)', fontFamily: 'var(--font-sans)', fontSize: 12, textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              Quiero cancelar mi suscripción
+            </button>
+            {cancelando && (
+              <div role="dialog" aria-modal="true" aria-labelledby="cancelar-titulo" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+                <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20, width: '100%', maxWidth: 420 }}>
+                  <h2 id="cancelar-titulo" style={{ fontSize: 22, marginBottom: 6 }}>Sentimos que te vayas</h2>
+                  <p style={{ fontSize: 13, color: 'var(--muted-foreground)', marginBottom: 12 }}>
+                    Si quieres, cuéntanos por qué. Lo leemos y nos ayuda a mejorar. Es opcional.
+                  </p>
+                  <label htmlFor="baja-motivo" style={labelStyle}>Motivo</label>
+                  <select id="baja-motivo" style={inputStyle} value={motivoBaja} onChange={e => setMotivoBaja(e.target.value)}>
+                    <option value="">Prefiero no decirlo</option>
+                    <option value="too_expensive">Es demasiado caro</option>
+                    <option value="unused">No lo uso lo suficiente</option>
+                    <option value="missing_features">Faltan funciones que necesito</option>
+                    <option value="low_quality">La calidad no me convence</option>
+                    <option value="too_complex">Es demasiado complicado</option>
+                    <option value="switched_service">Me paso a otro servicio</option>
+                    <option value="other">Otro motivo</option>
+                  </select>
+                  <label htmlFor="baja-comentario" style={{ ...labelStyle, marginTop: 10 }}>
+                    {motivoBaja === 'other' ? 'Cuéntanos cuál' : 'Algo más que quieras decirnos'}
+                  </label>
+                  <textarea id="baja-comentario" style={{ ...inputStyle, minHeight: 80, resize: 'vertical' }} maxLength={600} value={comentarioBaja} onChange={e => setComentarioBaja(e.target.value)} />
+                  <div style={{ display: 'flex', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
+                    <button onClick={() => continuarCancelacion(true)} style={{ background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 14px', fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                      Continuar a Stripe
+                    </button>
+                    <button onClick={() => setCancelando(false)} style={{ background: 'var(--secondary)', color: 'var(--foreground)', border: '1px solid var(--border)', borderRadius: 8, padding: '10px 14px', fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
+                      Volver
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        <label style={labelStyle}>Nombre</label>
-        <input style={inputStyle} value={nombre} onChange={e => setNombre(e.target.value)} />
+        <label htmlFor="perfil-campo-1" style={labelStyle}>Nombre</label>
+        <input id="perfil-campo-1" style={inputStyle} value={nombre} onChange={e => setNombre(e.target.value)} />
 
         <label style={labelStyle}>Deportes</label>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14 }}>
@@ -470,30 +530,30 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
           })}
         </div>
 
-        <label style={labelStyle}>Nivel</label>
-        <select style={inputStyle} value={nivel} onChange={e => setNivel(e.target.value)}>
+        <label htmlFor="perfil-campo-2" style={labelStyle}>Nivel</label>
+        <select id="perfil-campo-2" style={inputStyle} value={nivel} onChange={e => setNivel(e.target.value)}>
           <option value="principiante">Principiante</option>
           <option value="intermedio">Intermedio</option>
           <option value="avanzado">Avanzado</option>
         </select>
 
-        <label style={labelStyle}>Objetivo</label>
-        <input style={inputStyle} value={objetivo} onChange={e => setObjetivo(e.target.value)} />
+        <label htmlFor="perfil-campo-3" style={labelStyle}>Objetivo</label>
+        <input id="perfil-campo-3" style={inputStyle} value={objetivo} onChange={e => setObjetivo(e.target.value)} />
 
-        <label style={labelStyle}>Fecha de carrera</label>
-        <input type="date" style={inputStyle} value={fechaCarrera} onChange={e => setFechaCarrera(e.target.value)} />
+        <label htmlFor="perfil-campo-4" style={labelStyle}>Fecha de carrera</label>
+        <input id="perfil-campo-4" type="date" style={inputStyle} value={fechaCarrera} onChange={e => setFechaCarrera(e.target.value)} />
 
-        <label style={labelStyle}>Nombre del coach</label>
-        <input style={inputStyle} value={nombreCoach} onChange={e => setNombreCoach(e.target.value)} placeholder="Ej: Alex" />
+        <label htmlFor="perfil-campo-5" style={labelStyle}>Nombre del coach</label>
+        <input id="perfil-campo-5" style={inputStyle} value={nombreCoach} onChange={e => setNombreCoach(e.target.value)} placeholder="Ej: Alex" />
 
         <label style={labelStyle}>Estilo del coach</label>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
           {[
-            { value: 'cercano', label: '😊 Cercano' },
-            { value: 'estricto', label: '💪 Estricto' },
-            { value: 'gracioso', label: '😄 Gracioso' },
-            { value: 'motivador', label: '🔥 Motivador' },
-            { value: 'cientifico', label: '🔬 Científico' },
+            { value: 'cercano', label: 'Cercano' },
+            { value: 'estricto', label: 'Estricto' },
+            { value: 'gracioso', label: 'Gracioso' },
+            { value: 'motivador', label: 'Motivador' },
+            { value: 'cientifico', label: 'Científico' },
           ].map(({ value, label }) => (
             <button
               key={value}
@@ -551,32 +611,32 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
           Un email por la tarde los días que tengas una sesión sin marcar. Se guarda al pulsar Guardar.
         </p>
 
-        <label style={labelStyle}>Historial deportivo</label>
-        <textarea
+        <label htmlFor="perfil-campo-11" style={labelStyle}>Historial deportivo</label>
+        <textarea id="perfil-campo-11"
           style={{ ...inputStyle, resize: 'vertical', minHeight: 72 }}
           value={historialDeportivo}
           onChange={e => setHistorialDeportivo(e.target.value)}
           placeholder="Ej: 3 años corriendo, primer triatlón en 2023..."
         />
 
-        <label style={labelStyle}>Lesiones o limitaciones</label>
-        <textarea
+        <label htmlFor="perfil-campo-12" style={labelStyle}>Lesiones o limitaciones</label>
+        <textarea id="perfil-campo-12"
           style={{ ...inputStyle, resize: 'vertical', minHeight: 56 }}
           value={lesiones}
           onChange={e => setLesiones(e.target.value)}
           placeholder="Ej: Tendinitis rodilla derecha, evitar impactos altos"
         />
 
-        <label style={labelStyle}>Disponibilidad semanal</label>
-        <input
+        <label htmlFor="perfil-campo-13" style={labelStyle}>Disponibilidad semanal</label>
+        <input id="perfil-campo-13"
           style={inputStyle}
           value={disponibilidad}
           onChange={e => setDisponibilidad(e.target.value)}
           placeholder="Ej: 8 horas/semana, mañanas entre semana"
         />
 
-        <label style={labelStyle}>Edad</label>
-        <input
+        <label htmlFor="perfil-campo-14" style={labelStyle}>Edad</label>
+        <input id="perfil-campo-14"
           type="number"
           min={18}
           max={80}
@@ -589,7 +649,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
         {/* Mis carreras */}
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: 16, marginBottom: 14 }}>
           <p style={{ fontSize: 13, color: 'var(--muted-foreground)', fontWeight: 600, marginBottom: 12 }}>
-            🏁 Mis carreras
+            Mis carreras
           </p>
 
           {/* Cards de carreras existentes */}
@@ -615,6 +675,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
                   <button
                     type="button"
                     onClick={() => setCarreras(prev => prev.filter((_, idx) => idx !== i))}
+                    aria-label="Quitar carrera"
                     style={{
                       background: 'none',
                       border: '1px solid #2a2a2a',
@@ -691,11 +752,11 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
 
         {/* Nutrición */}
         <p style={{ fontSize: 13, color: 'var(--muted-foreground)', fontWeight: 600, marginBottom: 14, marginTop: 4, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
-          🥗 Nutrición
+          Nutrición
         </p>
 
-        <label style={labelStyle}>Peso actual (kg)</label>
-        <input
+        <label htmlFor="perfil-campo-15" style={labelStyle}>Peso actual (kg)</label>
+        <input id="perfil-campo-15"
           type="number"
           min={30}
           max={200}
@@ -706,8 +767,8 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
           placeholder="Ej: 72.5 — para personalizar gramos"
         />
 
-        <label style={labelStyle}>Objetivo nutricional</label>
-        <select style={inputStyle} value={objetivoNutricional} onChange={e => setObjetivoNutricional(e.target.value)}>
+        <label htmlFor="perfil-campo-6" style={labelStyle}>Objetivo nutricional</label>
+        <select id="perfil-campo-6" style={inputStyle} value={objetivoNutricional} onChange={e => setObjetivoNutricional(e.target.value)}>
           <option value="">Sin preferencia</option>
           <option value="rendimiento">Rendimiento deportivo</option>
           <option value="perdida_grasa">Pérdida de grasa + rendimiento</option>
@@ -715,16 +776,16 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
           <option value="ganancia_muscular">Ganancia muscular</option>
         </select>
 
-        <label style={labelStyle}>Preferencias alimentarias</label>
-        <textarea
+        <label htmlFor="perfil-campo-16" style={labelStyle}>Preferencias alimentarias</label>
+        <textarea id="perfil-campo-16"
           style={{ ...inputStyle, resize: 'vertical', minHeight: 56 }}
           value={preferenciasAlimentarias}
           onChange={e => setPreferenciasAlimentarias(e.target.value)}
           placeholder="Ej: mediterránea, vegetariana, no me gusta el picante..."
         />
 
-        <label style={labelStyle}>Intolerancias / alergias</label>
-        <textarea
+        <label htmlFor="perfil-campo-17" style={labelStyle}>Intolerancias / alergias</label>
+        <textarea id="perfil-campo-17"
           style={{ ...inputStyle, resize: 'vertical', minHeight: 56, marginBottom: 20 }}
           value={intolerancias}
           onChange={e => setIntolerancias(e.target.value)}
@@ -777,7 +838,7 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
         marginBottom: 12,
       }}>
         <p style={{ fontSize: 13, color: 'var(--muted-foreground)', marginBottom: 8, fontWeight: 600 }}>
-          ⚡ Datos de rendimiento
+          Datos de rendimiento
         </p>
         <p style={{ fontSize: 12, color: 'var(--muted-foreground)', marginBottom: 14, lineHeight: 1.5 }}>
           Estos datos permiten al coach calcular tus zonas de entrenamiento exactas. Cuantos más rellenes, más precisas serán las sesiones y los consejos.
@@ -797,12 +858,12 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
             fontWeight: 600,
             marginBottom: 16,
           }}>
-            ⚡ Añade tu FC máxima para personalizar las zonas
+            Añade tu FC máxima para personalizar las zonas
           </div>
         )}
 
-        <label style={labelStyle}>FC máxima (bpm)</label>
-        <input
+        <label htmlFor="perfil-campo-18" style={labelStyle}>FC máxima (bpm)</label>
+        <input id="perfil-campo-18"
           type="number"
           min={150}
           max={220}
@@ -815,8 +876,8 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
           Si no la sabes, haz un test de 20min a máximo esfuerzo
         </p>
 
-        <label style={labelStyle}>Pace 5K (min:seg/km)</label>
-        <input
+        <label htmlFor="perfil-campo-19" style={labelStyle}>Pace 5K (min:seg/km)</label>
+        <input id="perfil-campo-19"
           style={{ ...inputStyle, marginBottom: 4 }}
           value={pace5k}
           onChange={e => setPace5k(e.target.value)}
@@ -826,8 +887,8 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
           Tu mejor tiempo reciente en 5K
         </p>
 
-        <label style={labelStyle}>Pace 10K (min:seg/km)</label>
-        <input
+        <label htmlFor="perfil-campo-20" style={labelStyle}>Pace 10K (min:seg/km)</label>
+        <input id="perfil-campo-20"
           style={inputStyle}
           value={pace10k}
           onChange={e => setPace10k(e.target.value)}
@@ -836,8 +897,8 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
 
         {deportesSeleccionados.includes('triatlon') && (
           <>
-            <label style={labelStyle}>FTP bici (vatios)</label>
-            <input
+            <label htmlFor="perfil-campo-21" style={labelStyle}>FTP bici (vatios)</label>
+            <input id="perfil-campo-21"
               type="number"
               min={50}
               max={600}
@@ -851,8 +912,8 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
 
         {(deportesSeleccionados.includes('triatlon') || deportesSeleccionados.includes('natacion')) && (
           <>
-            <label style={labelStyle}>Ritmo natación cada 100m (min:seg)</label>
-            <input
+            <label htmlFor="perfil-campo-22" style={labelStyle}>Ritmo natación cada 100m (min:seg)</label>
+            <input id="perfil-campo-22"
               style={inputStyle}
               value={ritmoNatacion}
               onChange={e => setRitmoNatacion(e.target.value)}
@@ -918,8 +979,8 @@ export default function EditProfile({ profile, onUpdate, onClose, onShowUpgrade,
             </div>
           ) : (
             <>
-              <label style={labelStyle}>Athlete ID</label>
-              <input
+              <label htmlFor="perfil-campo-23" style={labelStyle}>Athlete ID</label>
+              <input id="perfil-campo-23"
                 style={inputStyle}
                 value={intervalsAthleteId}
                 onChange={e => setIntervalsAthleteId(e.target.value)}
