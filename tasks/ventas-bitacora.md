@@ -2,6 +2,23 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-08 (martes) — 2 guías, calculadora de potencia y carruseles de la semana del 14
+**Hecho**
+- Datos (agregados): 53 perfiles, todos con `origen` vacío (la columna es nueva). Search Console semana del 30-nov: 0 clics; impresiones sobre todo en `maraton-valencia` (34), `preparar-primer-triatlon` (30), `plan-media-maraton` (23) y `calculadora-ritmo-maraton` (9), todas en posiciones 15-60. GA4: 10 usuarios, casi todo directo; 2 sesiones de búsqueda orgánica entran por `plan-media-maraton`. Sin PRs abiertos al empezar.
+- Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `caminar-y-correr-para-empezar` (plan de 8 semanas) y `cuantos-dias-entrenar-a-la-semana`.
+- Herramienta nueva: `calculadora-zonas-potencia-ciclismo` (FTP con el test de 20 min y 7 zonas en vatios y W/kg; evento GA4 `herramienta_usada`; lógica pura probada en `calculadora-zonas-potencia.test.js`; sin desbordes a 390 px).
+- Redirects, sitemap, `llms.txt`, landing y `lastmod` al día.
+- Instagram: 3 carruseles nuevos con sus 7 imágenes y su Reel: `caminar-correr` (lun 14-dic), `dias-semana` (mié 16) y `ftp-zonas` (vie 18). Los Reels salen el martes 15, jueves 17 y sábado 19. La cola cubre hasta el 18-dic.
+
+**A medias / pendiente**
+- Carreras españolas: Valencia y Madrid siguen sin fecha verificada (ver `tasks/carreras-espana.md`).
+- Motor C (activación), testimonios y desborde de `landing.html` en móvil: sin empezar.
+- Verificar que la primera publicación de Instagram (lun 7-dic) salió bien.
+
+**Siguiente (jueves 10-dic)**
+- 1 guía nueva + optimizar 2 páginas con impresiones y 0 clics (`maraton-valencia`, `plan-media-maraton`: título, descripción, FAQ y enlazado) + 1 mejora de conversión.
+- Carruseles de la semana del 21: dejarlos listos el martes 15 (o el jueves 17 como tarde).
+
 ## 2026-12-05 (sábado) — Instagram en piloto automático
 **Hecho**
 - Cuenta de Instagram profesional creada por Lucas y app de Meta "Getricoach" (portfolio Getricoach, caso de uso Instagram, token de usuario del sistema sin caducidad en Netlify como `INSTAGRAM_TOKEN`). Acceso de solo lectura a Search Console y GA4 con cuenta de servicio (`GOOGLE_SA_JSON`) y Bing configurado; la función que los lee, pendiente.

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de zonas de potencia (FTP) para ciclismo y triatlón | TriCoach AI</title>
+  <meta name="description" content="Calculadora gratuita de FTP y zonas de potencia en ciclismo: calcula tu FTP a partir del test de 20 minutos y obtén tus 7 zonas en vatios y W/kg." />
+  <meta name="keywords" content="calculadora FTP, zonas de potencia ciclismo, test FTP 20 minutos, zonas de entrenamiento bici, potencia umbral funcional, vatios por kilo" />
+  <link rel="canonical" href="https://getricoach.com/calculadora-zonas-potencia-ciclismo" />
+  <link rel="alternate" hreflang="es" href="https://getricoach.com/calculadora-zonas-potencia-ciclismo" />
+  <link rel="alternate" hreflang="x-default" href="https://getricoach.com/calculadora-zonas-potencia-ciclismo" />
+  <meta property="og:title" content="Calculadora de zonas de potencia (FTP) para ciclismo y triatlón" />
+  <meta property="og:description" content="Calculadora gratuita de FTP y zonas de potencia en ciclismo: calcula tu FTP a partir del test de 20 minutos y obtén tus 7 zonas en vatios y W/kg." />
+  <meta property="og:url" content="https://getricoach.com/calculadora-zonas-potencia-ciclismo" />
+  <meta property="og:image" content="https://getricoach.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://getricoach.com/og-image.png" />
+  <meta property="og:type" content="article" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKG9V6M7KF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HKG9V6M7KF');
+  </script>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "Calculadora de zonas de potencia (FTP)", "description": "Calculadora gratuita de FTP y zonas de potencia en ciclismo: calcula tu FTP a partir del test de 20 minutos y obtén tus 7 zonas en vatios y W/kg.", "url": "https://getricoach.com/calculadora-zonas-potencia-ciclismo", "inLanguage": "es", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "TriCoach AI", "url": "https://getricoach.com"}, "publisher": {"@type": "Organization", "name": "TriCoach AI", "url": "https://getricoach.com"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TriCoach AI", "item": "https://getricoach.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora de zonas de potencia (FTP)", "item": "https://getricoach.com/calculadora-zonas-potencia-ciclismo"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la FTP en ciclismo?", "acceptedAnswer": {"@type": "Answer", "text": "La FTP (potencia umbral funcional) es la potencia máxima que, de forma aproximada, puedes sostener durante una hora. Se usa como referencia para definir las zonas de entrenamiento en la bici."}}, {"@type": "Question", "name": "¿Cómo calculo mi FTP sin medidor de potencia?", "acceptedAnswer": {"@type": "Answer", "text": "Sin medidor de potencia no puedes calcularla directamente. Puedes guiarte por el pulso y por el esfuerzo percibido, o usar un rodillo que mida la potencia. Con la calculadora de zonas de pulso y la escala RPE tienes alternativas válidas."}}, {"@type": "Question", "name": "¿Por qué se multiplica por 0,95 la potencia del test de 20 minutos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el esfuerzo máximo sostenido durante 20 minutos suele ser algo superior al que puedes mantener durante una hora. El 95 % es una aproximación habitual, no una ley: puede variar de una persona a otra."}}, {"@type": "Question", "name": "¿Cada cuánto debo repetir el test de FTP?", "acceptedAnswer": {"@type": "Answer", "text": "Cada seis a ocho semanas suele ser suficiente, siempre en condiciones parecidas y con el mismo equipo. Repetirlo con más frecuencia añade fatiga y no aporta mucha información."}}, {"@type": "Question", "name": "¿Qué zona de potencia es mejor para un triatlón?", "acceptedAnswer": {"@type": "Answer", "text": "Para la mayor parte del tiempo en bici, las zonas 2 y 3. En pruebas largas se busca llegar a la carrera con piernas, así que el esfuerzo en bici suele quedar por debajo de la FTP."}}, {"@type": "Question", "name": "¿Los W/kg son más importantes que los vatios?", "acceptedAnswer": {"@type": "Answer", "text": "Los W/kg sirven para comparar rendimiento en subidas y entre personas de peso distinto. Para definir tus zonas, lo que importa son los vatios absolutos de tu FTP."}}, {"@type": "Question", "name": "¿Guarda la herramienta mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. El cálculo se hace en tu navegador y no se envía ni se guarda ningún dato."}}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080808; --bg-2: #0d0d0d; --bg-3: #131313; --bg-4: #191919;
+      --orange: #FF6B2B; --orange-dim: rgba(255,107,43,0.12); --orange-border: rgba(255,107,43,0.25);
+      --white: #fff; --white-80: rgba(255,255,255,0.8); --white-60: rgba(255,255,255,0.6);
+      --white-40: rgba(255,255,255,0.4); --white-20: rgba(255,255,255,0.2);
+      --border: rgba(255,255,255,0.08); --border-2: rgba(255,255,255,0.12);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px,5vw,80px); height: 64px;
+      background: rgba(8,8,8,0.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.35); } }
+    .nav-cta { padding: 8px 20px; background: var(--orange); color: white; border-radius: 6px; font-size: .86rem; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+    .nav-cta:hover { opacity: .88; }
+
+    .hero-article {
+      padding: clamp(60px,8vw,100px) clamp(20px,5vw,80px) clamp(48px,6vw,72px);
+      max-width: 860px; margin: 0 auto; text-align: center;
+    }
+    .breadcrumb { font-size: .78rem; color: var(--white-40); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--orange); text-decoration: none; }
+    .label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--orange); }
+
+    .hero-article p { font-size: 1.1rem; color: var(--white-60); line-height: 1.75; max-width: 640px; margin: 0 auto 36px; }
+
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: .8rem; color: var(--white-40); flex-wrap: wrap; }
+    .meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--white-20); }
+
+    .content { max-width: 760px; margin: 0 auto; padding: 0 clamp(20px,5vw,80px) clamp(72px,10vw,120px); }
+
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin: 56px 0 16px; }
+    h2 em { font-style: italic; color: var(--orange); }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin: 32px 0 10px; }
+
+    p { font-size: 1rem; color: var(--white-60); line-height: 1.8; margin-bottom: 18px; }
+    strong { color: var(--white-80); font-weight: 600; }
+
+    .info-box {
+      border: 1px solid var(--orange-border); border-radius: 12px;
+      background: var(--orange-dim); padding: 24px 28px; margin: 32px 0;
+    }
+    .info-box-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+    .info-box p { color: var(--white-80); margin: 0; font-size: .95rem; }
+
+    .zones-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 28px 0; }
+    .zones-table th { padding: 13px 18px; background: var(--bg-4); font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--white-40); text-align: left; }
+    .zones-table td { padding: 13px 18px; font-size: .9rem; color: var(--white-60); border-top: 1px solid var(--border); }
+    .zones-table tr.highlight td { background: var(--orange-dim); color: var(--white-80); font-weight: 500; }
+    .zone-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: .75rem; font-weight: 700; }
+    .z1 { background: rgba(34,197,94,.15); color: #22c55e; }
+    .z2 { background: var(--orange-dim); color: var(--orange); }
+    .z3 { background: rgba(234,179,8,.15); color: #eab308; }
+    .z4 { background: rgba(239,68,68,.15); color: #ef4444; }
+    .z5 { background: rgba(168,85,247,.15); color: #a855f7; }
+
+    .calculator {
+      border: 1px solid var(--border-2); border-radius: 16px;
+      background: var(--bg-2); padding: 32px; margin: 36px 0;
+    }
+    .calculator h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin: 0 0 8px; }
+    .calc-sub { font-size: .88rem; color: var(--white-40); margin-bottom: 24px !important; }
+
+    .calc-row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px; }
+    .calc-field { flex: 1; min-width: 140px; }
+    .calc-field label { display: block; font-size: .8rem; font-weight: 600; color: var(--white-40); margin-bottom: 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .calc-field input {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 1rem;
+      outline: none; transition: border-color .2s;
+    }
+    .calc-field input:focus { border-color: var(--orange); }
+    .calc-field select {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 1rem;
+      outline: none; cursor: pointer;
+    }
+
+    .btn-calc {
+      padding: 12px 28px; background: var(--orange); color: white;
+      border: none; border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: opacity .2s; white-space: nowrap;
+    }
+    .btn-calc:hover { opacity: .88; }
+
+    .calc-results { display: none; margin-top: 20px; }
+    .calc-results.show { display: block; }
+    .result-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+    @media (max-width: 600px) { .result-grid { grid-template-columns: repeat(2,1fr); } }
+    .result-zone {
+      padding: 14px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-3);
+      text-align: center;
+    }
+    .result-zone.active { border-color: var(--orange); background: var(--orange-dim); }
+    .result-zone-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--white-40); margin-bottom: 6px; }
+    .result-zone-range { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .result-zone-name { font-size: .72rem; color: var(--white-40); margin-top: 4px; }
+    .result-zone.active .result-zone-label { color: var(--orange); }
+    .result-zone.active .result-zone-range { color: var(--white); }
+
+    .week-example {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-2); overflow: hidden; margin: 28px 0;
+    }
+    .week-header { padding: 14px 20px; background: var(--bg-4); border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--white-40); }
+    .week-row { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--border); }
+    .week-row:first-of-type { border-top: none; }
+    .week-day { font-size: .82rem; font-weight: 600; color: var(--white-40); width: 80px; flex-shrink: 0; }
+    .week-session { flex: 1; }
+    .week-session-name { font-size: .9rem; font-weight: 500; margin-bottom: 2px; }
+    .week-session-desc { font-size: .78rem; color: var(--white-40); }
+    .week-badge { padding: 3px 9px; border-radius: 4px; font-size: .72rem; font-weight: 600; }
+
+    .cta-box {
+      border: 1px solid var(--orange-border); border-radius: 16px;
+      background: var(--orange-dim); padding: 36px; margin: 48px 0;
+      text-align: center;
+    }
+    .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+    .cta-box p { font-size: .95rem; color: var(--white-60); margin-bottom: 24px; line-height: 1.65; }
+    .btn-primary { padding: 14px 32px; background: var(--orange); color: white; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; box-shadow: 0 0 32px rgba(255,107,43,.28); transition: all .2s; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(255,107,43,.4); }
+    .cta-note { font-size: .78rem; color: var(--white-40); margin-top: 12px !important; }
+
+    .related { border-top: 1px solid var(--border); padding: clamp(48px,8vw,80px) clamp(20px,5vw,80px); }
+    .related-inner { max-width: 760px; margin: 0 auto; }
+    .related h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card { padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2); text-decoration: none; transition: border-color .2s, transform .2s; }
+    .related-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+    .related-card-label { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+    .related-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px clamp(20px,5vw,80px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--bg); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 7px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-link { font-size: .78rem; color: var(--white-40); text-decoration: none; transition: color .2s; }
+    .footer-link:hover { color: var(--white-60); }
+    .footer-note { font-size: .74rem; color: var(--white-40); }
+
+    #beta-badge { position: fixed; bottom: 80px; right: 20px; z-index: 9999; background: rgba(255,107,43,.12); border: 1px solid rgba(255,107,43,.35); color: var(--orange); padding: 8px 14px; border-radius: 100px; font-size: .74rem; font-weight: 600; letter-spacing: .07em; cursor: pointer; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 6px; transition: all .2s; font-family: 'Source Sans 3', sans-serif; }
+    #beta-badge:hover { background: rgba(255,107,43,.22); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  
+    ul.lista, ol.lista { margin: 0 0 18px 22px; color: var(--white-60); line-height: 1.8; } ul.lista li, ol.lista li { margin-bottom: 6px; } ul.lista strong { color: var(--white-80); }
+    .calc-note { font-size: .8rem; color: var(--white-40); margin-top: 14px; line-height: 1.6; }
+
+    @media (max-width: 600px) { table { display: block; max-width: 100%; overflow-x: auto; } }
+      .sub-box { max-width: 640px; margin: 28px auto; padding: 22px; border: 1px solid var(--white-10, #2a2a2a); border-radius: 14px; }
+    .sub-box h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .sub-box p { font-size: .88rem; color: var(--white-60); margin-bottom: 14px; line-height: 1.55; }
+    .sub-box form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sub-box input[type=email] { flex: 1 1 200px; min-width: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #333; background: #111; color: #f5f0e8; font-size: 16px; }
+    .sub-box button { padding: 12px 22px; border: 0; border-radius: 24px; background: var(--orange); color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; }
+    .sub-box .sub-msg { font-size: .85rem; margin-top: 10px; min-height: 1em; }
+    .sub-box .sub-hp { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"><span class="logo-dot"></span>TriCoach AI</a>
+  <a href="https://getricoach.com/app" class="nav-cta">Empezar gratis →</a>
+</nav>
+
+<div class="hero-article">
+  <div class="breadcrumb"><a href="/">TriCoach AI</a> → Guías de entrenamiento</div>
+  <div class="label">Herramienta gratuita</div>
+  <h1>Calculadora de zonas de <em>potencia</em> (FTP)</h1>
+  <p>Calcula tu FTP con el test de 20 minutos y obtén tus siete zonas de potencia en vatios. Gratis, sin registro, en tu navegador.</p>
+  <div class="article-meta">
+    <span>TriCoach AI</span>
+    <span class="meta-sep"></span>
+    <span>Actualizado 2026</span>
+    <span class="meta-sep"></span>
+    <span>6 min de lectura</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="calculator reveal">
+    <h3>Calculadora de zonas de potencia (FTP)</h3>
+    <p class="calc-sub">Introduce la potencia media de tu test de 20 minutos, o tu FTP si ya la conoces. Todo se calcula en tu navegador.</p>
+    <div class="calc-row">
+      <div class="calc-field"><label for="fp-modo">Quiero partir de</label>
+        <select id="fp-modo">
+          <option value="test" selected>Test de 20 min (potencia media)</option>
+          <option value="ftp">Mi FTP ya conocida</option>
+        </select>
+      </div>
+      <div class="calc-field"><label for="fp-w" id="fp-w-l">Potencia media 20 min (W)</label><input id="fp-w" type="number" min="50" max="600" step="1" placeholder="220" inputmode="numeric" /></div>
+      <div class="calc-field"><label for="fp-kg">Peso (kg, opcional)</label><input id="fp-kg" type="number" min="30" max="200" step="0.1" placeholder="70" inputmode="decimal" /></div>
+      <button class="btn-calc" id="fp-btn" type="button">Calcular zonas</button>
+    </div>
+    <div class="calc-results" id="fp-res" aria-live="polite">
+      <p id="fp-resumen" style="color:var(--white-80);margin-bottom:16px"></p>
+      <table class="zones-table" id="fp-tabla" style="margin:12px 0"></table>
+      <p id="fp-nota" class="calc-note"></p>
+    </div>
+  </div>
+
+  <div class="info-box reveal">
+    <div class="info-box-label">Resumen rápido</div>
+    <p>La FTP (potencia umbral funcional) es la potencia que puedes sostener durante aproximadamente una hora. Una forma práctica de estimarla es hacer un test de 20 minutos al máximo esfuerzo sostenible y multiplicar la potencia media por 0,95. Con ese dato se calculan siete zonas de entrenamiento como porcentaje de la FTP. Necesitas un medidor de potencia o un rodillo que la mida.</p>
+  </div>
+
+  <h2>Qué es la FTP <em>y para qué sirve</em></h2>
+  <p>La FTP, por sus siglas en inglés, es una referencia de tu capacidad aeróbica sobre la bici. No es un dato mágico: es un número de partida que permite repartir el esfuerzo de forma coherente. Con él, «rodaje suave» deja de ser una sensación y pasa a ser un rango de vatios; «sesión de umbral» tiene un objetivo concreto, y puedes comprobar si de verdad progresas.</p>
+  <p>La potencia tiene una ventaja sobre el pulso: responde al instante, no depende del calor, del café ni de la deshidratación, y no sufre el retraso del pulso cuando empiezas un esfuerzo. Aun así, la mejor medida es la combinación de potencia, pulso y sensaciones, tal como se explica en la guía de <a href="/escala-rpe-entrenamiento" style="color:var(--orange)">escala RPE</a>.</p>
+
+  <h2>Cómo hacer <em>el test de 20 minutos</em></h2>
+  <ol class="lista">
+    <li><strong>Descansa antes.</strong> Haz el test en un día fresco, sin una sesión dura el día anterior.</li>
+    <li><strong>Calienta bien.</strong> Unos 15 a 20 minutos suaves, con dos o tres arranques cortos de 30 a 60 segundos algo más fuertes y recuperación fácil entre ellos.</li>
+    <li><strong>Pedalea 20 minutos al máximo que puedas sostener.</strong> Hazlo a un ritmo constante: si sales demasiado fuerte, te hundirás en los últimos minutos y el resultado no valdrá.</li>
+    <li><strong>Anota la potencia media</strong> de esos 20 minutos y escríbela en la calculadora. La herramienta le aplica el 95 %.</li>
+    <li><strong>Vuelve a pedalear suave</strong> diez minutos para recuperar.</li>
+  </ol>
+  <p>Hazlo en las mismas condiciones cada vez (mismo rodillo o mismo tramo de carretera, a ser posible) para que los resultados sean comparables. Repetirlo cada seis a ocho semanas suele bastar.</p>
+
+  <h2>Las siete zonas <em>de potencia</em></h2>
+  <p>Estas son las zonas que usa la calculadora, definidas como porcentaje de la FTP. Es un modelo muy extendido; hay variantes con cinco o seis zonas, así que si tu plan usa otro reparto, sigue el de tu plan.</p>
+  <table class="zones-table">
+    <tr><th>Zona</th><th>% de la FTP</th><th>Para qué sirve</th></tr>
+    <tr><td>Z1 · Recuperación activa</td><td>hasta el 55 %</td><td>Pedaleo muy fácil entre días duros</td></tr>
+    <tr><td>Z2 · Resistencia</td><td>56 – 75 %</td><td>Base aeróbica, rodajes largos y sesiones suaves</td></tr>
+    <tr><td>Z3 · Tempo</td><td>76 – 90 %</td><td>Esfuerzo sostenido y controlado; útil en bloques específicos</td></tr>
+    <tr><td>Z4 · Umbral</td><td>91 – 105 %</td><td>Bloques de 8 a 20 minutos cerca de tu FTP</td></tr>
+    <tr><td>Z5 · VO₂máx</td><td>106 – 120 %</td><td>Intervalos de 3 a 8 minutos</td></tr>
+    <tr><td>Z6 · Capacidad anaeróbica</td><td>121 – 150 %</td><td>Esfuerzos de 30 segundos a 3 minutos</td></tr>
+    <tr><td>Z7 · Potencia neuromuscular</td><td>más del 150 %</td><td>Sprints muy cortos</td></tr>
+  </table>
+  <p>Para un triatlón, casi todo tu tiempo en bici debería estar en las zonas 1 a 3, con sesiones puntuales de umbral. La guía de <a href="/bici-para-triatlon" style="color:var(--orange)">bici para triatlón</a> explica cómo repartir esas sesiones y cuánto esfuerzo guardar para correr después.</p>
+
+  <h2>Cómo usar <em>tus zonas</em></h2>
+  <ul class="lista">
+    <li><strong>Rodajes suaves:</strong> en la zona 2, a un ritmo en el que puedas hablar. Es donde se construye la base. Si quieres entender por qué, mira la guía de <a href="/entrenamiento-zona-2" style="color:var(--orange)">entrenamiento en zona 2</a>.</li>
+    <li><strong>Bloques de umbral:</strong> por ejemplo, dos bloques de 10 a 15 minutos en la zona 4 con cinco minutos de recuperación. Se hacen una vez por semana, como máximo, y solo si tienes base.</li>
+    <li><strong>Intervalos cortos:</strong> la zona 5 se reserva para sesiones muy puntuales. Si estás empezando, puedes prescindir de ella.</li>
+    <li><strong>Triatlón:</strong> en la bici de un olímpico o un 70.3, el objetivo suele estar en la zona 2 alta o la zona 3, para llegar con piernas a la carrera. Consulta las guías de <a href="/plan-triatlon-olimpico" style="color:var(--orange)">triatlón olímpico</a> y <a href="/plan-triatlon-70-3" style="color:var(--orange)">70.3</a>.</li>
+  </ul>
+
+  <h2>Limitaciones <em>que conviene conocer</em></h2>
+  <ul class="lista">
+    <li><strong>Es una estimación.</strong> El 95 % de la potencia de 20 minutos es una aproximación habitual, y puede quedarse corta o larga según tu perfil. Un test bien hecho y repetido en el tiempo es más útil que un número exacto.</li>
+    <li><strong>Depende de la calidad del medidor.</strong> Calibra el medidor antes del test y usa siempre el mismo.</li>
+    <li><strong>No sustituye las sensaciones.</strong> Un día de mal sueño o mucho calor, tus vatios cómodos son menores. Ajusta con el esfuerzo percibido.</li>
+    <li><strong>Si empiezas, no la necesitas.</strong> Con las primeras semanas de bici puedes guiarte por sensaciones y por la <a href="/calculadora-zonas-pulso" style="color:var(--orange)">calculadora de zonas de pulso</a>, y hacer el test cuando lleves un tiempo.</li>
+  </ul>
+  <p>Si tienes una condición médica o llevas tiempo sin hacer ejercicio, no hagas un test máximo sin hablar antes con tu médico.</p>
+
+  <script>
+  (function(){
+    var ZONAS=[
+      ['Z1','Recuperación activa',0,0.55],
+      ['Z2','Resistencia',0.56,0.75],
+      ['Z3','Tempo',0.76,0.90],
+      ['Z4','Umbral',0.91,1.05],
+      ['Z5','VO\u2082m\u00e1x',1.06,1.20],
+      ['Z6','Capacidad anaer\u00f3bica',1.21,1.50],
+      ['Z7','Neuromuscular',1.51,null]
+    ];
+    function calcFtp(modo,w){return modo==='test'?Math.round(w*0.95):Math.round(w);}
+    function calcZonas(ftp){
+      return ZONAS.map(function(z){
+        return {id:z[0],nombre:z[1],min:z[2]===0?0:Math.round(ftp*z[2]),max:z[3]===null?null:Math.round(ftp*z[3])};
+      });
+    }
+    window.__ftpZonas={calcFtp:calcFtp,calcZonas:calcZonas};
+  })();
+  </script>
+  <script>
+  (function(){
+    var $=function(id){return document.getElementById(id)};
+    var L=window.__ftpZonas;
+    function cambiarModo(){
+      $('fp-w-l').textContent=$('fp-modo').value==='test'?'Potencia media 20 min (W)':'FTP (W)';
+      $('fp-w').placeholder=$('fp-modo').value==='test'?'220':'210';
+    }
+    function calcular(){
+      var res=$('fp-res'),resumen=$('fp-resumen'),tabla=$('fp-tabla'),nota=$('fp-nota');
+      res.classList.add('show');tabla.innerHTML='';nota.textContent='';
+      var modo=$('fp-modo').value;
+      var w=parseFloat(String($('fp-w').value).replace(',','.'));
+      if(isNaN(w)||w<50||w>600){resumen.textContent='Introduce una potencia entre 50 y 600 W.';return;}
+      var kg=parseFloat(String($('fp-kg').value).replace(',','.'));
+      var ftp=L.calcFtp(modo,w);
+      var txt='Tu FTP estimada es de '+ftp+' W';
+      if(!isNaN(kg)&&kg>=30&&kg<=200){txt+=' ('+(ftp/kg).toFixed(2).replace('.',',')+' W/kg)';}
+      resumen.textContent=txt+'.';
+      var html='<tr><th>Zona</th><th>Vatios</th><th>Descripci\u00f3n</th></tr>';
+      L.calcZonas(ftp).forEach(function(z,i){
+        var rango=z.max===null?'m\u00e1s de '+(z.min-1)+' W':(z.min===0?'hasta '+z.max+' W':z.min+' \u2013 '+z.max+' W');
+        html+='<tr'+(i===1?' class="highlight"':'')+'><td>'+z.id+'</td><td>'+rango+'</td><td>'+z.nombre+'</td></tr>';
+      });
+      tabla.innerHTML=html;
+      nota.textContent=modo==='test'?'FTP = 95 % de la potencia media de 20 minutos. Es una estimaci\u00f3n: repite el test en las mismas condiciones cada seis a ocho semanas.':'Zonas calculadas como porcentaje de la FTP que has indicado.';
+      if(typeof gtag==='function'){try{gtag('event','herramienta_usada',{herramienta:'zonas_potencia_ftp'});}catch(e){}}
+    }
+    $('fp-modo').addEventListener('change',cambiarModo);
+    $('fp-btn').addEventListener('click',calcular);
+    ['fp-w','fp-kg'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')calcular();});});
+  })();
+  </script>
+
+  <div class="cta-box reveal">
+    <h3>¿Quieres un plan que se adapte a ti?</h3>
+    <p>TriCoach AI arma tu semana según tu nivel, tus lesiones y tu disponibilidad, la ajusta con lo que vas haciendo y el coach resuelve tus dudas por chat.</p>
+    <a href="https://getricoach.com/app" class="btn-primary">Empezar gratis →</a>
+    <p class="cta-note">7 días de prueba Pro sin tarjeta · Después, plan gratuito · 100% en español</p>
+  </div>
+
+  <h2>Preguntas <em>frecuentes</em></h2>
+  <h3>¿Qué es la FTP en ciclismo?</h3>
+  <p>La FTP (potencia umbral funcional) es la potencia máxima que, de forma aproximada, puedes sostener durante una hora. Se usa como referencia para definir las zonas de entrenamiento en la bici.</p>
+  <h3>¿Cómo calculo mi FTP sin medidor de potencia?</h3>
+  <p>Sin medidor de potencia no puedes calcularla directamente. Puedes guiarte por el pulso y por el esfuerzo percibido, o usar un rodillo que mida la potencia. Con la calculadora de zonas de pulso y la escala RPE tienes alternativas válidas.</p>
+  <h3>¿Por qué se multiplica por 0,95 la potencia del test de 20 minutos?</h3>
+  <p>Porque el esfuerzo máximo sostenido durante 20 minutos suele ser algo superior al que puedes mantener durante una hora. El 95 % es una aproximación habitual, no una ley: puede variar de una persona a otra.</p>
+  <h3>¿Cada cuánto debo repetir el test de FTP?</h3>
+  <p>Cada seis a ocho semanas suele ser suficiente, siempre en condiciones parecidas y con el mismo equipo. Repetirlo con más frecuencia añade fatiga y no aporta mucha información.</p>
+  <h3>¿Qué zona de potencia es mejor para un triatlón?</h3>
+  <p>Para la mayor parte del tiempo en bici, las zonas 2 y 3. En pruebas largas se busca llegar a la carrera con piernas, así que el esfuerzo en bici suele quedar por debajo de la FTP.</p>
+  <h3>¿Los W/kg son más importantes que los vatios?</h3>
+  <p>Los W/kg sirven para comparar rendimiento en subidas y entre personas de peso distinto. Para definir tus zonas, lo que importa son los vatios absolutos de tu FTP.</p>
+  <h3>¿Guarda la herramienta mis datos?</h3>
+  <p>No. El cálculo se hace en tu navegador y no se envía ni se guarda ningún dato.</p>
+
+  <div class="sub-box" id="sub-box">
+    <h3>Recibe más herramientas y guías en tu email</h3>
+    <p>Calculadoras nuevas, consejos de entrenamiento y cómo probar el coach de TriCoach AI. Confirmas tu email y te das de baja con un clic cuando quieras.</p>
+    <form id="sub-form" novalidate>
+      <input type="email" name="email" placeholder="tu@email.com" autocomplete="email" required aria-label="Tu email" />
+      <input type="text" name="website" class="sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit">Quiero recibirlas</button>
+    </form>
+    <p class="sub-msg" id="sub-msg" role="status"></p>
+  </div>
+  <script>
+    (function () {
+      var f = document.getElementById('sub-form'); if (!f) return;
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('sub-msg');
+        var email = f.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { msg.textContent = 'Revisa el email.'; return; }
+        msg.textContent = 'Enviando…';
+        fetch('/.netlify/functions/suscribir-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, origen: location.pathname.replace(/^\/|\.html$/g, ''), website: f.website.value }) })
+          .then(function (r) { if (!r.ok) throw new Error(); msg.textContent = 'Te hemos enviado un email: pulsa el enlace para confirmar.'; f.reset(); if (window.gtag) gtag('event', 'suscripcion_solicitada'); })
+          .catch(function () { msg.textContent = 'No hemos podido guardarlo. Inténtalo de nuevo en un rato.'; });
+      });
+    })();
+  </script>
+
+</div>
+
+<div class="related">
+  <div class="related-inner">
+    <h3>Guías relacionadas</h3>
+    <div class="related-grid">
+      <a href="/bici-para-triatlon" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Bici para triatlón</h4>
+      </a>
+      <a href="/calculadora-zonas-pulso" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Calculadora de zonas de pulso</h4>
+      </a>
+      <a href="/entrenamiento-zona-2" class="related-card">
+        <div class="related-card-label">Guía</div>
+        <h4>Entrenamiento en zona 2</h4>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><span style="width:7px;height:7px;border-radius:50%;background:var(--orange)"></span>TriCoach AI</div>
+  <div class="footer-links">
+    <a href="/" class="footer-link">Inicio</a>
+    <a href="/plan-entrenamiento-triatlon" class="footer-link">Triatlón</a>
+    <a href="mailto:coach@getricoach.com" class="footer-link">Contacto</a>
+    <a href="https://tally.so/r/VL8pyl" target="_blank" class="footer-link">Reportar problema</a>
+  </div>
+  <nav aria-label="Guías de entrenamiento" style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:900px;margin:0 auto 14px"><a href="/plan-entrenamiento-triatlon" class="footer-link">Plan de entrenamiento de triatlón</a><a href="/preparar-primer-triatlon" class="footer-link">Triatlón para principiantes</a><a href="/plan-media-maraton" class="footer-link">Plan de entrenamiento media maratón</a><a href="/plan-entrenamiento-hyrox" class="footer-link">Plan de entrenamiento Hyrox</a><a href="/maraton-valencia" class="footer-link">Maratón Valencia</a><a href="/maraton-madrid" class="footer-link">Maratón Madrid</a><a href="/maraton-barcelona" class="footer-link">Maratón Barcelona</a><a href="/plan-entrenamiento-10k" class="footer-link">Plan de entrenamiento 10K</a><a href="/plan-primer-maraton" class="footer-link">Maratón para principiantes</a><a href="/calculadora-ritmo-maraton" class="footer-link">Calculadora de ritmo de maratón</a><a href="/natacion-para-triatlon" class="footer-link">Natación para triatlón</a><a href="/plan-entrenamiento-5k" class="footer-link">Plan de entrenamiento 5K</a><a href="/bici-para-triatlon" class="footer-link">Bici para triatlón</a><a href="/recuperacion-entrenamiento" class="footer-link">Recuperación entre entrenamientos</a><a href="/entrenamiento-fuerza-corredores" class="footer-link">Fuerza para corredores</a><a href="/nutricion-carrera-larga" class="footer-link">Nutrición en carreras largas</a><a href="/volver-a-entrenar-tras-parar" class="footer-link">Volver a entrenar tras un parón</a><a href="/calculadora-zonas-pulso" class="footer-link">Calculadora de zonas de pulso</a></nav>
+  <p class="footer-note">© 2026 TriCoach AI</p>
+</footer>
+
+<div id="beta-badge" onclick="window.open('https://tally.so/r/VL8pyl','_blank')">
+  <span style="width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;display:inline-block"></span>
+  BETA · Reportar problema
+</div>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

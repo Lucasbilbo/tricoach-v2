@@ -46,5 +46,53 @@
     ],
     "caption": "Las transiciones son la cuarta y la quinta parte del triatlón, y para un principiante ahorrar un minuto en cada una es más fácil que ganarlo nadando o corriendo.\n\nT1: casco abrochado antes de tocar la bici. T2: casco fuera solo después de colgarla. Y lee siempre el reglamento de tu prueba, porque las normas varían.\n\nLa guía paso a paso está en el enlace de la bio.\n\n¿Qué es lo que más se te complica en T1?",
     "hashtags": "#triatlon #transiciones #T1 #T2 #primertriatlon #triatleta #entrenamientotriatlon #tricoachai"
+  },
+  {
+    "id": "caminar-correr",
+    "fecha": "2026-12-14",
+    "guia": "caminar-y-correr-para-empezar",
+    "slides": [
+      { "tipo": "portada", "kicker": "GUÍA · RUNNING", "titulo": "Empieza a correr sin lesionarte", "sub": "El método de caminar y correr" },
+      { "kicker": "LA IDEA", "titulo": "Trote corto, caminata larga", "texto": "Alternas, por ejemplo, 1 minuto trotando y 2 caminando. Con las semanas el trote se alarga y la caminata se acorta." },
+      { "kicker": "POR QUÉ FUNCIONA", "titulo": "El corazón se adapta antes", "texto": "Tendones, articulaciones y huesos tardan más. Dosis pequeñas de impacto evitan las molestias típicas del principiante." },
+      { "kicker": "EL RITMO", "titulo": "Tan lento que puedas hablar", "texto": "Si solo te salen una o dos palabras seguidas, vas demasiado rápido. Apunta a un esfuerzo de 4 o 5 sobre 10." },
+      { "kicker": "LA FRECUENCIA", "titulo": "Tres días, con descanso entre ellos", "texto": "Lunes, miércoles y fin de semana, por ejemplo. El descanso es cuando el cuerpo se adapta." },
+      { "kicker": "SEÑAL DE ALERTA", "titulo": "Dolor en el mismo punto", "texto": "Una molestia leve y general es normal. Un dolor localizado que va a más es motivo para parar y, si sigue, consultar." },
+      { "tipo": "cierre", "titulo": "Plan de 8 semanas", "texto": "La progresión semana a semana, los errores comunes y cuándo pasar a correr seguido, en la guía.", "enlace": "getricoach.com/caminar-y-correr-para-empezar" }
+    ],
+    "caption": "Empezar a correr no es aguantar 20 minutos seguidos el primer día. El método de caminar y correr reparte el impacto en bloques cortos: 1 minuto de trote, 2 de caminata, y a partir de ahí se va alargando el trote.\n\nLo importante: trotes lentos, en los que puedas hablar, tres días por semana y descanso entre ellos. Si algo te duele siempre en el mismo sitio, para y consúltalo.\n\nEl plan de 8 semanas completo está en la guía, en el enlace de la bio.\n\n¿Cuál fue tu mayor dificultad al empezar a correr?",
+    "hashtags": "#correr #empezaracorrer #running #runningprincipiantes #caminarcorrer #saludydeporte #entrenamiento #tricoachai"
+  },
+  {
+    "id": "dias-semana",
+    "fecha": "2026-12-16",
+    "guia": "cuantos-dias-entrenar-a-la-semana",
+    "slides": [
+      { "tipo": "portada", "kicker": "GUÍA · ENTRENAMIENTO", "titulo": "¿Cuántos días entrenar a la semana?", "sub": "No hay un número mágico" },
+      { "kicker": "LA PREGUNTA", "titulo": "¿Cuántos puedes sostener?", "texto": "Entrenar cuatro días durante seis meses rinde más que entrenar seis durante tres semanas y parar por lesión." },
+      { "kicker": "SI EMPIEZAS", "titulo": "Tres días, alternos", "texto": "Todo suave y con caminatas si hace falta. Es suficiente para mejorar y para crear el hábito." },
+      { "kicker": "CON BASE", "titulo": "De tres a cinco días", "texto": "Rodajes suaves, una sesión de calidad, una tirada larga y algo de fuerza, según el objetivo." },
+      { "kicker": "LA CLAVE", "titulo": "La mayoría, suave", "texto": "Solo una o dos sesiones por semana deben ser exigentes. Cinco días duros no son más entreno, son más fatiga." },
+      { "kicker": "SEÑALES", "titulo": "Cuándo te estás pasando", "texto": "Cansancio que no se va, rendimiento que baja, peor sueño o molestias repetidas en el mismo sitio." },
+      { "tipo": "cierre", "titulo": "Semanas tipo de 3, 4 y 5 días", "texto": "Ejemplos de reparto, descanso y cuándo añadir una sesión, en la guía.", "enlace": "getricoach.com/cuantos-dias-entrenar-a-la-semana" }
+    ],
+    "caption": "No hay un número mágico de días de entreno: depende de tu nivel, tu objetivo, tu tiempo y cómo recuperas. Para casi todo el mundo, entre tres y cinco días funcionan bien.\n\nLa pregunta útil es cuántos días puedes sostener de forma constante. Y que la mayoría de las sesiones sean suaves, con uno o dos días de descanso.\n\nLa guía con semanas tipo de 3, 4 y 5 días está en el enlace de la bio.\n\n¿Cuántos días entrenas tú ahora?",
+    "hashtags": "#entrenamiento #running #triatlon #descanso #planificacion #runners #entrenar #tricoachai"
+  },
+  {
+    "id": "ftp-zonas",
+    "fecha": "2026-12-18",
+    "guia": "calculadora-zonas-potencia-ciclismo",
+    "slides": [
+      { "tipo": "portada", "kicker": "HERRAMIENTA · CICLISMO", "titulo": "Tus zonas de potencia", "sub": "Calcula tu FTP con un test de 20 minutos" },
+      { "kicker": "QUÉ ES", "titulo": "La FTP", "texto": "Una referencia de la potencia que puedes sostener durante aproximadamente una hora. Con ella se calculan las zonas." },
+      { "kicker": "EL TEST", "titulo": "20 minutos a ritmo constante", "texto": "Calienta bien y pedalea 20 minutos al máximo sostenible. Si sales demasiado fuerte, te hundes al final." },
+      { "kicker": "EL CÁLCULO", "titulo": "Potencia media por 0,95", "texto": "Es una estimación habitual, no una ley. Repítelo cada seis a ocho semanas en las mismas condiciones." },
+      { "kicker": "LAS ZONAS", "titulo": "Siete, como porcentaje de la FTP", "texto": "De la recuperación activa (hasta el 55 %) a los sprints (más del 150 %). La zona 2 va del 56 al 75 %." },
+      { "kicker": "EN TRIATLÓN", "titulo": "Casi todo, entre Z1 y Z3", "texto": "Con sesiones puntuales de umbral. Guarda fuerzas para la carrera a pie." },
+      { "tipo": "cierre", "titulo": "Calcula las tuyas gratis", "texto": "Mete la potencia media de tu test y te damos las siete zonas en vatios. Sin registro.", "enlace": "getricoach.com/calculadora-zonas-potencia-ciclismo" }
+    ],
+    "caption": "La FTP es una referencia de la potencia que puedes sostener durante aproximadamente una hora. Una forma práctica de estimarla es el test de 20 minutos: potencia media por 0,95.\n\nCon ese número salen siete zonas de entrenamiento. En triatlón, casi todo tu tiempo en bici debería estar entre la zona 1 y la 3.\n\nLa calculadora gratuita está en el enlace de la bio: pones los vatios y te da las zonas.\n\n¿Entrenas la bici con vatios, con pulso o por sensaciones?",
+    "hashtags": "#ciclismo #FTP #potencia #triatlon #entrenamientociclismo #bici #zonasdepotencia #tricoachai"
   }
 ]

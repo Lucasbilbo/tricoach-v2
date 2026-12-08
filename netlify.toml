@@ -636,3 +636,36 @@
   from = "/empezar-triatlon-en-enero"
   to = "/empezar-triatlon-en-enero.html"
   status = 200
+
+[[redirects]]
+  from = "/caminar-y-correr-para-empezar.html"
+  to = "/caminar-y-correr-para-empezar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/caminar-y-correr-para-empezar"
+  to = "/caminar-y-correr-para-empezar.html"
+  status = 200
+
+[[redirects]]
+  from = "/cuantos-dias-entrenar-a-la-semana.html"
+  to = "/cuantos-dias-entrenar-a-la-semana"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cuantos-dias-entrenar-a-la-semana"
+  to = "/cuantos-dias-entrenar-a-la-semana.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-zonas-potencia-ciclismo.html"
+  to = "/calculadora-zonas-potencia-ciclismo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-zonas-potencia-ciclismo"
+  to = "/calculadora-zonas-potencia-ciclismo.html"
+  status = 200
