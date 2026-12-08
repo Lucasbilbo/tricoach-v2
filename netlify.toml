@@ -847,3 +847,36 @@
   for = "/app/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/entrenamiento-fartlek.html"
+  to = "/entrenamiento-fartlek"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenamiento-fartlek"
+  to = "/entrenamiento-fartlek.html"
+  status = 200
+
+[[redirects]]
+  from = "/trail-running-para-principiantes.html"
+  to = "/trail-running-para-principiantes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/trail-running-para-principiantes"
+  to = "/trail-running-para-principiantes.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-progresion-volumen-semanal.html"
+  to = "/calculadora-progresion-volumen-semanal"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-progresion-volumen-semanal"
+  to = "/calculadora-progresion-volumen-semanal.html"
+  status = 200

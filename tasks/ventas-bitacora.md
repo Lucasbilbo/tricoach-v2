@@ -2,6 +2,20 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-08 (martes) — fartlek, trail running y planificador de volumen
+**Hecho**
+- Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `entrenamiento-fartlek` y `trail-running-para-principiantes`. Herramienta nueva: `calculadora-progresion-volumen-semanal` (subida por % con semanas de descarga; lógica pura probada en `calculadora-progresion-volumen.test.js`; sin desbordes a 390 px). Añadidas a `GRUPOS` de `scripts/enlazado-guias.js`, `guias.html`, landing, redirects, sitemap y `llms.txt`; `enlazado-guias.js` y `actualizar-lastmod.js` ejecutados.
+- Datos (agregados, semana 30-nov): 0 clics; impresiones sobre todo en `maraton-valencia` (34), `preparar-primer-triatlon` (30), `plan-media-maraton` (23). GA4: 10 usuarios, casi todo directo. `profiles.origen` todavía vacío en los 53 perfiles (columna nueva).
+- Instagram: no hizo falta añadir carruseles; la cola ya llega hasta el 26-feb (35 carruseles con Reel).
+- **Lección**: empecé el trabajo sobre un clon sin `git fetch` y produje un primer lote (caminar y correr, días de entreno, calculadora FTP y 3 carruseles) que ya existía en main por otras sesiones (`empezar-a-correr-desde-cero`, `entrenar-3-dias-semana-correr`, `calculadora-zonas-potencia-ftp`, cola de Instagram). Se descartó entero. Al empezar una sesión: `git fetch` y leer la bitácora de main antes de elegir temas.
+
+**A medias / pendiente**
+- Valencia ya se corrió el 6-dic; Mitja de Barcelona sin fecha verificada.
+- Motor C (activación), testimonios y desborde de `landing.html` en móvil: sin empezar.
+
+**Siguiente (jueves 10-dic)**
+- 1 guía nueva + optimizar `maraton-valencia` y `plan-media-maraton` (impresiones sin clics: título, descripción, FAQ, enlazado) + 1 mejora de conversión. La cola de Instagram está cubierta hasta el 26-feb.
+
 ## 2026-12-07 (lunes) — informe semanal (solo agregados)
 - Altas últimos 7 días: 0 (semana anterior: 1, con onboarding y plan, sin sesión marcada). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con alguna sesión marcada, 2 Pro de pago (3 contando el panel de coach). `profiles.origen`: sin altas que desglosar. Activos en chat 7 días: 0; mensajes 24 h: 0. Cuentas en prueba Pro: 0.
 - Search Console (30-nov a 6-dic): 0 clics, 125 impresiones en 15 páginas (semana anterior: 0 clics, 121, 12 páginas). Más impresiones sin clics: maraton-valencia (34, pos. 51), plan-media-maraton (pos. 61), calculadora-ritmo-maraton (9), entrenamiento-series-running (8). GA4: 10 sesiones (7 directo, 2 orgánico, 1 social orgánico) frente a 15. Sin eventos clave esta semana.
