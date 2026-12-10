@@ -110,14 +110,20 @@ async function ejecutar({ fetchFn = fetch, env = process.env, ahora = new Date()
   const hoy = hoyMadrid(ahora);
   const carrusel = id ? lista.find(c => c.id === id) : carruselDeHoy(lista, hoy);
   const cuenta = await descubrirCuenta(fetchFn, token, env);
-  if (!cuenta.userId) return { status: 502, cuerpo: { error: 'No se pudo identificar la cuenta de Instagram', intentos: cuenta.intentos } };
+  if (!cuenta.userId) {
+    console.error('[instagram-publicar] no se pudo identificar la cuenta', JSON.stringify(cuenta.intentos));
+    return { status: 502, cuerpo: { error: 'No se pudo identificar la cuenta de Instagram', intentos: cuenta.intentos } };
+  }
   if (modo === 'diagnostico') return { status: 200, cuerpo: { ok: true, host: cuenta.host, usuario: cuenta.username || null, hoy, carrusel_hoy: carruselDeHoy(lista, hoy)?.id || null } };
   if (!carrusel) return { status: 200, cuerpo: { nada_que_publicar: true, hoy } };
   const faltan = await imagenesDisponibles(fetchFn, carrusel);
   if (faltan.length) return { status: 500, cuerpo: { error: 'Faltan imágenes publicadas', faltan: faltan.length } };
   if (modo === 'simular') return { status: 200, cuerpo: { ok: true, simulacro: true, carrusel: carrusel.id, imagenes: carrusel.slides.length } };
   const previos = await api(fetchFn, cuenta.host, `${cuenta.userId}/media`, { params: { fields: 'timestamp', limit: '5' }, token });
-  if (!previos.ok) return { status: 502, cuerpo: { error: 'No se pudo comprobar lo ya publicado', status: previos.status } };
+  if (!previos.ok) {
+    console.error('[instagram-publicar] no se pudo comprobar lo ya publicado, status', previos.status, previos.data?.error?.message?.slice(0, 160) || '');
+    return { status: 502, cuerpo: { error: 'No se pudo comprobar lo ya publicado', status: previos.status } };
+  }
   if (yaPublicadoHoy(previos.data?.data, hoy)) return { status: 200, cuerpo: { ya_publicado_hoy: true, hoy } };
   const r = await publicarCarrusel({ fetchFn, token, host: cuenta.host, userId: cuenta.userId, carrusel, esperar });
   if (!r.ok) {
