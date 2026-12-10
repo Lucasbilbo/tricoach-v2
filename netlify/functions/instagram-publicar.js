@@ -71,10 +71,31 @@ async function descubrirCuenta(fetchFn, token, env = process.env) {
       continue;
     }
     if (env.INSTAGRAM_USER_ID) return { host, userId: env.INSTAGRAM_USER_ID };
-    const paginas = await api(fetchFn, host, 'me/accounts', { params: { fields: 'instagram_business_account{id,username}', limit: '50' }, token });
-    intentos.push({ host, paso: 'me/accounts', status: paginas.status, error: paginas.data?.error?.message?.slice(0, 160) });
-    const cuenta = (paginas.data?.data || []).map(p => p.instagram_business_account).find(c => c && c.id);
-    if (paginas.ok && cuenta) return { host, userId: String(cuenta.id), username: cuenta.username };
+    const probar = async (ruta, fields) => {
+      const r2 = await api(fetchFn, host, ruta, { params: { fields, limit: '50' }, token });
+      intentos.push({ host, paso: ruta, status: r2.status, n: Array.isArray(r2.data?.data) ? r2.data.data.length : null, error: r2.data?.error?.message?.slice(0, 160) });
+      return r2.ok && Array.isArray(r2.data?.data) ? r2.data.data : [];
+    };
+    const IG = 'id,username';
+    const deCuenta = c => (c && c.id ? { host, userId: String(c.id), username: c.username } : null);
+    // 1) Páginas del usuario con su cuenta de Instagram enlazada.
+    const paginas = await probar('me/accounts', `instagram_business_account{${IG}},connected_instagram_account{${IG}}`);
+    for (const pg of paginas) {
+      const hallada = deCuenta(pg.instagram_business_account) || deCuenta(pg.connected_instagram_account);
+      if (hallada) return hallada;
+    }
+    // 2) Cuentas de Instagram asignadas directamente (usuario del sistema de un Business Manager).
+    for (const ruta of ['me/assigned_instagram_accounts', 'me/instagram_accounts']) {
+      const hallada = deCuenta((await probar(ruta, IG))[0]);
+      if (hallada) return hallada;
+    }
+    // 3) Business Managers a los que tiene acceso.
+    for (const b of (await probar('me/businesses', 'id')).slice(0, 5)) {
+      for (const ruta of ['owned_instagram_accounts', 'instagram_business_accounts']) {
+        const hallada = deCuenta((await probar(`${b.id}/${ruta}`, IG))[0]);
+        if (hallada) return hallada;
+      }
+    }
   }
   return { intentos };
 }
