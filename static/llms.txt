@@ -77,3 +77,4 @@
 - [Fartlek: cambios de ritmo sin pista](https://getricoach.com/entrenamiento-fartlek): Qué es el fartlek, cuatro sesiones para empezar, esfuerzo por sensaciones y cómo encajarlo en la semana.
 - [Trail running para principiantes](https://getricoach.com/trail-running-para-principiantes): Material, subidas y bajadas, entrenar por esfuerzo, plan de 6 semanas y seguridad en montaña.
 - [Progresión de volumen semanal](https://getricoach.com/calculadora-progresion-volumen-semanal): Calculadora gratuita: cuánto subir tu volumen cada semana, con semanas de descarga.
+- [Ironman para principiantes](https://getricoach.com/ironman-para-principiantes): Cómo preparar un triatlón de distancia completa: requisitos, semanas, horas de entreno, nutrición y estrategia.

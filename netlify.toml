@@ -880,3 +880,14 @@
   from = "/calculadora-progresion-volumen-semanal"
   to = "/calculadora-progresion-volumen-semanal.html"
   status = 200
+
+[[redirects]]
+  from = "/ironman-para-principiantes.html"
+  to = "/ironman-para-principiantes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ironman-para-principiantes"
+  to = "/ironman-para-principiantes.html"
+  status = 200

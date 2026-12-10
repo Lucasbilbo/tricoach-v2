@@ -40,6 +40,7 @@ const GRUPOS = [
     ['primer-hyrox', 'Tu primer Hyrox'],
     ['ftp-ciclismo-como-medirlo', 'FTP en ciclismo: cómo medirlo'],
     ['material-primer-triatlon', 'Material para tu primer triatlón'],
+    ['ironman-para-principiantes', 'Ironman para principiantes'],
   ]],
   ['Entrenar mejor', [
     ['entrenamiento-zona-2', 'Entrenamiento en zona 2'],
