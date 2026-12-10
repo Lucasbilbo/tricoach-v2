@@ -55,14 +55,26 @@ async function api(fetchFn, host, ruta, { method = 'GET', params = {}, token }) 
 }
 
 // Encuentra host e id de la cuenta. Solo devuelve datos no sensibles.
+// Dos tipos de token: de Instagram (graph.instagram.com, `me` es la cuenta) y de Facebook/usuario del
+// sistema (graph.facebook.com, `me` es el usuario y la cuenta de Instagram cuelga de una página suya).
 async function descubrirCuenta(fetchFn, token, env = process.env) {
   if (env.INSTAGRAM_USER_ID && env.INSTAGRAM_HOST) return { host: env.INSTAGRAM_HOST, userId: env.INSTAGRAM_USER_ID };
   const intentos = [];
   for (const host of env.INSTAGRAM_HOST ? [env.INSTAGRAM_HOST] : HOSTS) {
-    const r = await api(fetchFn, host, 'me', { params: { fields: 'user_id,username' }, token });
+    const esFacebook = host.includes('graph.facebook.com');
+    const r = await api(fetchFn, host, 'me', { params: { fields: esFacebook ? 'id,name' : 'user_id,username' }, token });
     intentos.push({ host, status: r.status, error: r.data?.error?.message?.slice(0, 160) });
-    const id = env.INSTAGRAM_USER_ID || r.data?.user_id || r.data?.id;
-    if (r.ok && id) return { host, userId: String(id), username: r.data.username };
+    if (!r.ok) continue;
+    if (!esFacebook) {
+      const id = env.INSTAGRAM_USER_ID || r.data?.user_id || r.data?.id;
+      if (id) return { host, userId: String(id), username: r.data.username };
+      continue;
+    }
+    if (env.INSTAGRAM_USER_ID) return { host, userId: env.INSTAGRAM_USER_ID };
+    const paginas = await api(fetchFn, host, 'me/accounts', { params: { fields: 'instagram_business_account{id,username}', limit: '50' }, token });
+    intentos.push({ host, paso: 'me/accounts', status: paginas.status, error: paginas.data?.error?.message?.slice(0, 160) });
+    const cuenta = (paginas.data?.data || []).map(p => p.instagram_business_account).find(c => c && c.id);
+    if (paginas.ok && cuenta) return { host, userId: String(cuenta.id), username: cuenta.username };
   }
   return { intentos };
 }
