@@ -2,6 +2,23 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-10 (jueves) — Ironman, optimización por consultas reales y CTA etiquetados
+**Hecho**
+- Antes de empezar: `git pull` y bitácora de main (lección del martes). Sin PRs abiertos.
+- Datos (Search Console, semana 30-nov, solo agregados): 0 clics. Consultas con impresiones: «entrenamiento para ironman principiantes» (13), «plan de entrenamiento valencia» (8), «preparación para maratón/media maratón en Valencia» (12), «entrenamiento triatlón en casa» (9), «entrenamiento media maratón en Zaragoza» (9). Todas en posiciones 40-80.
+- Guía nueva: `ironman-para-principiantes` (distancia completa: requisitos previos, semanas, horas, nutrición, estrategia, errores; 1.600 palabras, FAQ y JSON-LD). Añadida a `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`.
+- Optimizadas `maraton-valencia` (título «Plan de entrenamiento para el Maratón Valencia: 16 semanas», descripción, párrafo de enlazado y 3 FAQ nuevas con JSON-LD) y `plan-media-maraton` (título con «21 km», párrafo «vale para cualquier ciudad», 3 FAQ nuevas con JSON-LD). Sin fechas nuevas de carrera.
+- Conversión: `scripts/cta-guias.js` (idempotente) etiqueta los CTA a /app de 51 guías con `utm_source=guia&utm_medium=nav|inline|fin&utm_campaign=<slug>` (así `profiles.origen` dirá qué guía trae altas) y añade un CTA corto bajo el «Resumen rápido» en 45 guías. Test `cta-guias.test.js`. Guía nueva: ejecutar `node scripts/cta-guias.js` después de crearla.
+- Instagram: cola ya cubierta hasta el 26-feb; nada que añadir.
+
+**A medias / pendiente**
+- «Entrenamiento triatlón en casa» (9 impresiones): guía pendiente (rodillo, cinta, natación en seco).
+- Valencia ya se corrió; Mitja de Barcelona sin fecha verificada.
+- Cuando haya altas con `origen`, ver cuáles vienen de qué guía.
+
+**Siguiente (martes 15-dic)**
+- 2 guías + 1 herramienta: triatlón en casa, y lo que indiquen las consultas (media maratón/maratón por ciudad sin inventar fechas). Cola de Instagram: dejarla viva más allá del 26-feb en las próximas semanas.
+
 ## 2026-12-08 (martes) — fartlek, trail running y planificador de volumen
 **Hecho**
 - Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `entrenamiento-fartlek` y `trail-running-para-principiantes`. Herramienta nueva: `calculadora-progresion-volumen-semanal` (subida por % con semanas de descarga; lógica pura probada en `calculadora-progresion-volumen.test.js`; sin desbordes a 390 px). Añadidas a `GRUPOS` de `scripts/enlazado-guias.js`, `guias.html`, landing, redirects, sitemap y `llms.txt`; `enlazado-guias.js` y `actualizar-lastmod.js` ejecutados.
