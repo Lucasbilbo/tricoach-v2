@@ -2,6 +2,13 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-14 (lunes) — informe semanal (solo agregados)
+- Altas últimos 7 días: 0 (semana anterior: 0). Mes en curso: 0. `profiles.origen` sin altas que desglosar. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con sesión marcada. Activos en chat 7 días: 1. Cuentas en prueba Pro: 0. Lista de las guías: 0 suscriptores.
+- Search Console (7 a 13-dic): 3 clics, 249 impresiones (semana anterior: 0 y 125). Clics en la home (2) y `plan-triatlon-70-3` (1). Impresiones sin clics: `entrenamiento-series-running` (40, pos. 35), `calculadora-conversor-ritmo-velocidad` (33, pos. 52), `maraton-valencia` (24), `plan-media-maraton` (20). GA4: 20 sesiones (8 directo, 7 orgánico, 4 referral) frente a 10; evento `coach_reply` ×1. Sin `invitacion_compartida` ni tráfico `utm_source=instagram` visible.
+- Stripe real: 0 cobros. Las 5 suscripciones de Lucas se cancelaron el 7-dic y la de la clienta/cliente real el 9-dic: 0 vivas y MRR 0 desde el 9-dic. Pro de pago en perfiles: 1.
+- Instagram: no consta ninguna publicación; hubo 3 fixes seguidos (#70-72, 10-dic) para localizar la cuenta con el token. Sin acceso a logs, sin verificar.
+- Producción (7 a 14-dic): #62 a #72 fusionados (motivo de cancelación, carga diferida, cola IG hasta el 26-feb, guías fartlek/trail/Ironman, calculadora de volumen, CTA con UTM por guía, migración 023). Sin PRs abiertos al empezar.
+
 ## 2026-12-10 (jueves) — Ironman, optimización por consultas reales y CTA etiquetados
 **Hecho**
 - Antes de empezar: `git pull` y bitácora de main (lección del martes). Sin PRs abiertos.
