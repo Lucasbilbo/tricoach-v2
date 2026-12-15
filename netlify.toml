@@ -891,3 +891,36 @@
   from = "/ironman-para-principiantes"
   to = "/ironman-para-principiantes.html"
   status = 200
+
+[[redirects]]
+  from = "/entrenamiento-triatlon-en-casa.html"
+  to = "/entrenamiento-triatlon-en-casa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenamiento-triatlon-en-casa"
+  to = "/entrenamiento-triatlon-en-casa.html"
+  status = 200
+
+[[redirects]]
+  from = "/correr-en-cinta.html"
+  to = "/correr-en-cinta"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/correr-en-cinta"
+  to = "/correr-en-cinta.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-ritmo-tiempo-distancia.html"
+  to = "/calculadora-ritmo-tiempo-distancia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-ritmo-tiempo-distancia"
+  to = "/calculadora-ritmo-tiempo-distancia.html"
+  status = 200
