@@ -2,6 +2,20 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-15 (martes) — triatlón en casa, correr en cinta y calculadora de ritmo/tiempo/distancia
+**Hecho**
+- Antes de empezar: `git pull` y bitácora de main. Sin PRs abiertos.
+- Datos (Search Console, 7 a 13-dic, agregados): 3 clics, 249 impresiones. Consultas nuevas con impresiones: «8 km en minutos», «3 kilómetros cuántos minutos son», «convertir ritmo a velocidad», «ajuste de zapatillas para correr», «calculadora tiempos triatlón» y, de la semana anterior, «entrenamiento triatlón en casa». GA4: 8 usuarios de España, 7 sesiones de búsqueda orgánica.
+- Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `entrenamiento-triatlon-en-casa` (rodillo, cinta, natación en seco, semana tipo) y `correr-en-cinta` (inclinación, de min/km a km/h, 4 sesiones, cuándo salir a la calle).
+- Herramienta nueva: `calculadora-ritmo-tiempo-distancia` (tiempo, ritmo o distancia a partir de los otros dos; cubre «8 km en minutos»; lógica pura con test; CTA de resultado con UTM y `WebApplication`). Añadidos también el CTA de resultado y `WebApplication` a `calculadora-progresion-volumen-semanal`.
+- Todo registrado en `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`; `cta-guias.js`, `enlazado-guias.js` y `actualizar-lastmod.js` ejecutados.
+- Instagram: la cola llega al 26-feb, sin cambios.
+
+**A medias / pendiente**
+- Jueves 17-dic: 1 guía + optimizar `entrenamiento-series-running` (40 impresiones, pos. 35), `calculadora-conversor-ritmo-velocidad` (33, pos. 52) y la guía de zapatillas («ajuste de zapatillas») + 1 mejora de conversión.
+- Instagram sigue sin verificarse de extremo a extremo (informe del 14-dic). Valencia ya se corrió; Mitja de Barcelona sin fecha verificada.
+- Ampliar la cola de Instagram a partir del 1-mar a lo largo de enero.
+
 ## 2026-12-14 (lunes) — informe semanal (solo agregados)
 - Altas últimos 7 días: 0 (semana anterior: 0). Mes en curso: 0. `profiles.origen` sin altas que desglosar. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con sesión marcada. Activos en chat 7 días: 1. Cuentas en prueba Pro: 0. Lista de las guías: 0 suscriptores.
 - Search Console (7 a 13-dic): 3 clics, 249 impresiones (semana anterior: 0 y 125). Clics en la home (2) y `plan-triatlon-70-3` (1). Impresiones sin clics: `entrenamiento-series-running` (40, pos. 35), `calculadora-conversor-ritmo-velocidad` (33, pos. 52), `maraton-valencia` (24), `plan-media-maraton` (20). GA4: 20 sesiones (8 directo, 7 orgánico, 4 referral) frente a 10; evento `coach_reply` ×1. Sin `invitacion_compartida` ni tráfico `utm_source=instagram` visible.
