@@ -166,17 +166,34 @@ async function ejecutar({ fetchFn = fetch, env = process.env, ahora = new Date()
   return { status: 200, cuerpo: { publicado: true, carrusel: carrusel.id } };
 }
 
+// El carrusel de 7 imágenes tarda más de ~15 s en procesarse en Instagram y el scheduler de Netlify corta la
+// función a los 15 s (visto el 14 y el 16-dic: 499 ×3 y nada publicado). Por eso lo programado solo lanza
+// `instagram-publicar-background` (hasta 15 min), igual que los Reels. Los modos manuales de comprobación
+// (?modo=diagnostico / simular) siguen siendo síncronos porque no esperan a Instagram.
 exports.handler = async (event) => {
   const bloqueo = guardScheduled(event);
   if (bloqueo) return bloqueo;
   const q = event.queryStringParameters || {};
   const manual = isInternalCall(event);
-  const r = await ejecutar({ modo: manual ? (q.modo || 'auto') : 'auto', id: manual ? q.id : undefined });
-  if (!manual && r.status >= 500) {
-    // Un fallo el día de publicación se avisa en el momento (no esperar al vigilante del día siguiente).
-    await sendAlertEmail('⚠️ TriCoach: Instagram no ha podido publicar', `<p>La publicación programada de hoy ha fallado.</p><p><code>${JSON.stringify(r.cuerpo).replace(/</g, '&lt;')}</code></p><p>Revisa los logs de <code>instagram-publicar</code> en Netlify. Si es el token, genera uno nuevo (no caduca si es de usuario del sistema).</p>`);
+  const modo = manual ? (q.modo || 'auto') : 'auto';
+  if (modo === 'diagnostico' || modo === 'simular') {
+    const r = await ejecutar({ modo, id: q.id });
+    return { statusCode: r.status, body: JSON.stringify(r.cuerpo) };
   }
-  return { statusCode: r.status, body: JSON.stringify(r.cuerpo) };
+  const hoy = hoyMadrid();
+  if (!(manual && q.id) && !carruselDeHoy(cola, hoy)) return { statusCode: 200, body: JSON.stringify({ nada_que_publicar: true, hoy }) };
+  const secreto = process.env.INTERNAL_API_SECRET;
+  if (!secreto) return { statusCode: 200, body: JSON.stringify({ pausado: true, motivo: 'sin INTERNAL_API_SECRET' }) };
+  const base = process.env.URL || SITIO;
+  const query = manual && q.id ? `?modo=publicar&id=${encodeURIComponent(q.id)}` : '';
+  try {
+    const r = await fetch(`${base}/.netlify/functions/instagram-publicar-background${query}`, { method: 'POST', headers: { 'x-internal-secret': secreto } });
+    return { statusCode: 200, body: JSON.stringify({ lanzado: true, status: r.status }) };
+  } catch (e) {
+    console.error('[instagram-publicar] no se pudo lanzar el segundo plano:', e.message);
+    if (!manual) await sendAlertEmail('⚠️ TriCoach: Instagram no ha podido publicar', '<p>No se pudo lanzar la publicación en segundo plano del carrusel de hoy.</p>');
+    return { statusCode: 502, body: JSON.stringify({ error: 'No se pudo lanzar la publicación' }) };
+  }
 };
 
 exports.hoyMadrid = hoyMadrid;
