@@ -924,3 +924,14 @@
   from = "/calculadora-ritmo-tiempo-distancia"
   to = "/calculadora-ritmo-tiempo-distancia.html"
   status = 200
+
+[[redirects]]
+  from = "/entrenamiento-cuestas-running.html"
+  to = "/entrenamiento-cuestas-running"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenamiento-cuestas-running"
+  to = "/entrenamiento-cuestas-running.html"
+  status = 200

@@ -2,6 +2,21 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-17 (jueves) — cuestas, tres páginas optimizadas y CTA en la calculadora de maratón
+**Hecho**
+- Antes de empezar: `git fetch`, bitácora de main y PRs (ninguno abierto).
+- Guía nueva: `entrenamiento-cuestas-running` (pendiente, tres tipos de sesión, sesión de ejemplo, progresión; 1.600 palabras, FAQ y JSON-LD). Registrada en `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`; `cta-guias.js`, `enlazado-guias.js` y `actualizar-lastmod.js` ejecutados.
+- Optimizadas por impresiones sin clics: `entrenamiento-series-running` (título «ritmos, descansos y 4 sesiones», sección de series de 400/800/1.000 m y 4 FAQ), `calculadora-conversor-ritmo-velocidad` (título «Convertir ritmo a velocidad», ejemplos de conversión y 3 FAQ) y `como-elegir-zapatillas-running` (sección «cómo debe ajustar» y 3 FAQ). Enlazadas con la calculadora de ritmo, tiempo y distancia.
+- Conversión: `calculadora-ritmo-maraton` era la única calculadora sin CTA de resultado; ahora lo lleva en las dos salidas (UTM `calculadora`/`resultado`/campaña). Test `calculadoras-cta.test.js` exige CTA con UTM y `WebApplication` en todas las `calculadora-*`.
+- Instagram: la cola sigue hasta el 26-feb.
+
+**A medias / pendiente**
+- Instagram sin verificar de extremo a extremo. Mitja de Barcelona sin fecha verificada.
+- Ampliar la cola de Instagram a partir del 1-mar durante enero.
+
+**Siguiente (martes 22-dic)**
+- 2 guías + 1 herramienta según Search Console del 14 al 20-dic; revisar si las páginas optimizadas ganan clics.
+
 ## 2026-12-15 (martes) — triatlón en casa, correr en cinta y calculadora de ritmo/tiempo/distancia
 **Hecho**
 - Antes de empezar: `git pull` y bitácora de main. Sin PRs abiertos.
