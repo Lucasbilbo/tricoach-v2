@@ -25,6 +25,7 @@ const GRUPOS = [
     ['entrenamiento-fartlek', 'Fartlek'],
     ['trail-running-para-principiantes', 'Trail running para principiantes'],
     ['correr-en-cinta', 'Correr en cinta'],
+    ['entrenamiento-cuestas-running', 'Cuestas para correr'],
   ]],
   ['Triatlón e Hyrox', [
     ['plan-entrenamiento-triatlon', 'Plan de entrenamiento de triatlón'],
