@@ -2,6 +2,14 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-21 (lunes) — informe semanal (solo agregados)
+- Altas últimos 7 días: 0 (semana anterior: 0). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con sesión marcada, 1 Pro de pago. Activos en chat 7 días: 0. Cuentas en prueba Pro: 0. Lista de las guías: 0 suscriptores. `profiles.origen`: sin altas que desglosar.
+- Search Console (14 a 20-dic): 0 clics, 197 impresiones (semana anterior: 3 y 249). Más impresiones sin clics: `calculadora-conversor-ritmo-velocidad` (39, pos. 14, antes 52), `entrenamiento-series-running` (29, pos. 21, antes 35), `maraton-valencia` (20, pos. 66). Las dos optimizadas el 17-dic suben de posición. GA4: 10 sesiones (5 directo, 5 orgánico) frente a 20; sin eventos clave ni tráfico `utm_source=instagram`.
+- Stripe real: 0 cobros, 0 suscripciones vivas, MRR 0 toda la semana.
+- Instagram: no consta tráfico ni publicación verificada; #75 (17-dic) movió el carrusel a segundo plano porque el scheduler cortaba a los 15 s. Sin acceso a logs.
+- Producción (14 a 21-dic): #73 a #76 fusionados (bitácora, guías de triatlón en casa, cinta, calculadora ritmo/tiempo/distancia, cuestas, optimización de 3 páginas, CTA en calculadora de maratón, fix de Instagram). Sin PRs abiertos al empezar.
+- Criterio de corte 31-ene (30 altas/mes y 20 % con sesión): ritmo actual 0 altas/semana.
+
 ## 2026-12-17 (jueves) — cuestas, tres páginas optimizadas y CTA en la calculadora de maratón
 **Hecho**
 - Antes de empezar: `git fetch`, bitácora de main y PRs (ninguno abierto).
