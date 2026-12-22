@@ -2,6 +2,23 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-22 (martes) — qué comer antes de correr, estiramientos, calculadora de calorías y cola de Instagram hasta el 5-mar
+**Hecho**
+- Antes de empezar: `git fetch`, bitácora de main y PRs; fusionado #77 (informe del 21-dic, solo bitácora).
+- Datos (informe del 21-dic): las dos páginas optimizadas el 17-dic suben de posición (conversor 52→14, series 35→21), todavía sin clics. 0 altas.
+- Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `que-comer-antes-de-correr` (tiempos, ideas, cafeína, ayunas; con aviso de consultar a un profesional) y `estiramientos-despues-de-correr` (qué dice la evidencia, rutina de 7 estiramientos).
+- Herramienta nueva: `calculadora-calorias-correr` (≈1,036 × kg × km, rango ±15 %; lógica pura con test; CTA de resultado con UTM y `WebApplication`).
+- Registradas en `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`; `cta-guias`, `enlazado-guias` y `actualizar-lastmod` ejecutados. 792 tests y build en verde.
+- Instagram: 3 carruseles nuevos (cuestas 1-mar, comer antes 3-mar, calorías 5-mar) con imágenes y Reels; la cola llega al 5-mar.
+
+**A medias / pendiente**
+- Instagram sin verificar de extremo a extremo. Mitja de Barcelona sin fecha verificada.
+- Ampliar la cola desde el 8-mar durante enero.
+- Nota: `generar-reels.py` sin ids regenera todos los vídeos (tarda minutos y cambia los MP4 existentes): pasar siempre los ids.
+
+**Siguiente (jueves 24-dic)**
+- 1 guía + optimizar 2 páginas con impresiones sin clics (`maraton-valencia`, pos. 66, y la que indique Search Console) + 1 mejora de conversión.
+
 ## 2026-12-21 (lunes) — informe semanal (solo agregados)
 - Altas últimos 7 días: 0 (semana anterior: 0). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con sesión marcada, 1 Pro de pago. Activos en chat 7 días: 0. Cuentas en prueba Pro: 0. Lista de las guías: 0 suscriptores. `profiles.origen`: sin altas que desglosar.
 - Search Console (14 a 20-dic): 0 clics, 197 impresiones (semana anterior: 3 y 249). Más impresiones sin clics: `calculadora-conversor-ritmo-velocidad` (39, pos. 14, antes 52), `entrenamiento-series-running` (29, pos. 21, antes 35), `maraton-valencia` (20, pos. 66). Las dos optimizadas el 17-dic suben de posición. GA4: 10 sesiones (5 directo, 5 orgánico) frente a 20; sin eventos clave ni tráfico `utm_source=instagram`.

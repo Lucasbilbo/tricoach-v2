@@ -66,6 +66,8 @@ const GRUPOS = [
     ['entrenador-personal-plan-pdf-o-app-ia', 'Entrenador personal, plan PDF o app de IA'],
     ['guias', 'Todas las guías y herramientas'],
     ['cuanto-correr-por-semana', 'Cuánto correr por semana'],
+    ['que-comer-antes-de-correr', 'Qué comer antes de correr'],
+    ['estiramientos-despues-de-correr', 'Estiramientos después de correr'],
   ]],
   ['Calculadoras gratuitas', [
     ['calculadora-ritmo-maraton', 'Calculadora de ritmo de maratón'],
@@ -81,6 +83,7 @@ const GRUPOS = [
     ['calculadora-tiempo-hyrox', 'Tiempo de Hyrox'],
     ['calculadora-progresion-volumen-semanal', 'Progresión de volumen semanal'],
     ['calculadora-ritmo-tiempo-distancia', 'Ritmo, tiempo y distancia'],
+    ['calculadora-calorias-correr', 'Calorías al correr'],
   ]],
 ];
 

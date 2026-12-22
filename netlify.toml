@@ -935,3 +935,36 @@
   from = "/entrenamiento-cuestas-running"
   to = "/entrenamiento-cuestas-running.html"
   status = 200
+
+[[redirects]]
+  from = "/que-comer-antes-de-correr.html"
+  to = "/que-comer-antes-de-correr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/que-comer-antes-de-correr"
+  to = "/que-comer-antes-de-correr.html"
+  status = 200
+
+[[redirects]]
+  from = "/estiramientos-despues-de-correr.html"
+  to = "/estiramientos-despues-de-correr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/estiramientos-despues-de-correr"
+  to = "/estiramientos-despues-de-correr.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-calorias-correr.html"
+  to = "/calculadora-calorias-correr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-calorias-correr"
+  to = "/calculadora-calorias-correr.html"
+  status = 200
