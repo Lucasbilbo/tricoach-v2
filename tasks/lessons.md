@@ -123,3 +123,6 @@ exports.handler = async (event) => {
   // ...
 };
 ```
+
+## Lambda llama al handler con tres argumentos (22-dic-2026)
+`exports.handler = async (event, _ctx, db = supa)` pasa los tests y da 502 en producción: el tercero es el callback. Inyectar dobles solo en una función aparte (`manejar`). Tras desplegar una function pública, comprobarla con una petición real.

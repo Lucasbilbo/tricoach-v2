@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { fechaCarreraISO } from '../lib/fechas'
 import { track } from '../lib/analytics'
+import { semanaPendiente, olvidarSemana } from '../lib/semanaPrevia'
 import Icono, { IconoDeporte } from './Icons'
 
 // ─── Datos estáticos ──────────────────────────────────────────────────────────
@@ -188,20 +189,21 @@ const SKIP_BTN = {
 
 export default function Onboarding({ userId, onComplete }) {
   const [step, setStep] = useState(1)
+  const [previa] = useState(semanaPendiente) // lo elegido en la semana de muestra de la web: no se vuelve a preguntar
   const [form, setForm] = useState({
     nombre: '',
-    deporte: '',
-    nivel: '',
+    deporte: previa?.deporte || '',
+    nivel: previa?.nivel || '',
     personalidad: 'cercano',
     nombre_coach: '',
     historial_deportivo: '',
     lesiones: '',
     equipamiento: [],
   })
-  const [deportes, setDeportes] = useState([])
-  const [nivelesDeportes, setNivelesDeportes] = useState({})
+  const [deportes, setDeportes] = useState(previa ? [previa.deporte] : [])
+  const [nivelesDeportes, setNivelesDeportes] = useState(previa ? { [previa.deporte]: previa.nivel } : {})
   const [carreras, setCarreras] = useState([])
-  const [disponibilidadSlots, setDisponibilidadSlots] = useState([])
+  const [disponibilidadSlots, setDisponibilidadSlots] = useState(previa?.disponibilidad || [])
   const [sinLesiones, setSinLesiones] = useState(false)
   const [nuevaCarrera, setNuevaCarrera] = useState({ nombre: '', tipo: '', dia: '', mes: '', anio: '', prioridad: 'A' })
   const [mostrarFormCarrera, setMostrarFormCarrera] = useState(true)
@@ -304,7 +306,8 @@ export default function Onboarding({ userId, onComplete }) {
       setGuardando(false)
       return
     }
-    track('onboarding_complete', { n_deportes: deportes.length, con_carrera: carreras.length > 0 ? 1 : 0 })
+    track('onboarding_complete', { n_deportes: deportes.length, con_carrera: carreras.length > 0 ? 1 : 0, con_semana_previa: previa ? 1 : 0 })
+    olvidarSemana()
     setSubmitted(true)
     setGenerando(true)
     localStorage.setItem('onboarding_just_completed', form.nombre || 'atleta')
@@ -380,7 +383,7 @@ export default function Onboarding({ userId, onComplete }) {
         {step === 1 && (
           <div>
             {heading('Cuéntame de ti')}
-            {subheading('Con esto ya puedo prepararte tu primer plan')}
+            {subheading(previa ? 'Ya tengo lo que elegiste en la web. Dime tu nombre y revísalo' : 'Con esto ya puedo prepararte tu primer plan')}
 
             <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>¿Cómo te llamas?</label>
             <input

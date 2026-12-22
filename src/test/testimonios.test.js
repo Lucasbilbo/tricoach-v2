@@ -68,12 +68,12 @@ describe('function testimonio', () => {
 describe('function pública', () => {
   it('pide solo los aprobados y devuelve lo mínimo', async () => {
     const db = vi.fn(async () => ({ ok: true, data: [{ texto: 'Genial', nombre_publico: 'Ana', deporte: null, user_id: ID }] }))
-    const r = await pub.handler({ httpMethod: 'GET', headers: {} }, {}, db)
+    const r = await pub.manejar({ httpMethod: 'GET', headers: {} }, db)
     expect(db.mock.calls[0][1]).toContain('estado=eq.aprobado')
     expect(JSON.parse(r.body)).toEqual({ testimonios: [{ texto: 'Genial', nombre: 'Ana', deporte: null }] })
   })
   it('si la base falla, lista vacía', async () => {
-    const r = await pub.handler({ httpMethod: 'GET', headers: {} }, {}, async () => ({ ok: false, data: null }))
+    const r = await pub.manejar({ httpMethod: 'GET', headers: {} }, async () => ({ ok: false, data: null }))
     expect(JSON.parse(r.body).testimonios).toEqual([])
   })
 })

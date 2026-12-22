@@ -11,6 +11,8 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
 
+// { ok, filas }: antes se devolvía el JSON aunque Supabase respondiera error, y un pago podía quedarse sin activar
+// el Pro con un 200 a Stripe (que entonces no reintenta).
 function supabasePatch(hostname, path, key, body) {
   const bodyStr = JSON.stringify(body);
   return new Promise((resolve) => {
@@ -30,10 +32,13 @@ function supabasePatch(hostname, path, key, body) {
       let d = '';
       r.on('data', chunk => d += chunk);
       r.on('end', () => {
-        try { resolve(JSON.parse(d)); } catch { resolve(null); }
+        let data = null;
+        try { data = JSON.parse(d); } catch { /* sin cuerpo JSON */ }
+        resolve({ ok: r.statusCode >= 200 && r.statusCode < 300, filas: Array.isArray(data) ? data.length : 0 });
       });
     });
-    req.on('error', () => resolve(null));
+    req.setTimeout(8000, () => { req.destroy(); resolve({ ok: false, filas: 0 }); });
+    req.on('error', () => resolve({ ok: false, filas: 0 }));
     req.write(bodyStr);
     req.end();
   });
@@ -114,6 +119,9 @@ function sendWelcomeEmail(resendKey, to, nombre) {
   });
 }
 
+// 500 → Stripe reintenta el evento durante horas. Los cambios son idempotentes, así que repetirlo es seguro.
+const reintentar = () => ({ statusCode: 500, headers: CORS, body: JSON.stringify({ error: 'No se pudo guardar; reintentar' }) });
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: CORS, body: '' };
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers: CORS, body: 'Method Not Allowed' };
@@ -151,10 +159,13 @@ exports.handler = async (event) => {
         supabaseKey,
         { plan: 'pro', stripe_customer_id: customerId || null }
       );
-      if (patchResult) {
-        console.log('[Stripe] Pro activado para userId:', userId);
-      } else {
+      if (!patchResult.ok || patchResult.filas === 0) {
         console.error('[Stripe] FALLO activación Pro para userId:', userId);
+        await sendAlertEmail(
+          '⚠️ TriCoach: alguien ha pagado y no se ha activado su Pro',
+          `<p>Stripe ha confirmado un pago, pero no se ha podido activar Pro en el perfil <code>${String(userId).replace(/[^a-z0-9-]/gi, '')}</code>. Stripe lo reintentará solo. Si este aviso se repite, actívalo a mano en Supabase (<code>plan = 'pro'</code>).</p>`
+        );
+        return reintentar();
       }
 
       const RESEND_KEY = process.env.RESEND_API_KEY;
@@ -169,16 +180,16 @@ exports.handler = async (event) => {
 
           const emailResult = await sendWelcomeEmail(RESEND_KEY, customerEmail, nombre);
           if (emailResult.status < 300) {
-            console.log('[Stripe] Email enviado a:', customerEmail);
+            console.log('[Stripe] Email de bienvenida enviado');
           } else {
-            console.error('[Stripe] FALLO email — status:', emailResult.status, '| body:', emailResult.body);
+            console.error('[Stripe] FALLO email — status:', emailResult.status);
           }
         } catch (emailErr) {
           console.error('[Stripe] FALLO email — excepción:', emailErr.message);
           // El error de email NO bloquea la activación Pro
         }
       } else {
-        console.warn('[stripe-webhook] Email omitido — RESEND_KEY:', !!RESEND_KEY, '| customerEmail:', customerEmail, '| emailsActivos:', emailsEnabled());
+        console.warn('[stripe-webhook] Email omitido — RESEND_KEY:', !!RESEND_KEY, '| tiene email:', !!customerEmail, '| emailsActivos:', emailsEnabled());
       }
     }
   }
@@ -209,7 +220,9 @@ exports.handler = async (event) => {
   const idCliente = decision.customerId ? encodeURIComponent(decision.customerId) : null;
 
   if (decision.accion === 'reactivar' && idCliente) {
-    await supabasePatch(hostname, `/rest/v1/profiles?stripe_customer_id=eq.${idCliente}`, supabaseKey, { plan: 'pro' });
+    // 0 filas es normal aquí: este evento puede llegar antes que checkout.session.completed.
+    const r = await supabasePatch(hostname, `/rest/v1/profiles?stripe_customer_id=eq.${idCliente}`, supabaseKey, { plan: 'pro' });
+    if (!r.ok) return reintentar();
   }
 
   if (decision.accion === 'revisar_baja' && idCliente) {
@@ -220,7 +233,8 @@ exports.handler = async (event) => {
       console.error('[Stripe] No se pudo comprobar las suscripciones de', decision.customerId);
       await sendAlertEmail('⚠️ TriCoach: baja de suscripción sin verificar', `<p>Stripe notificó el fin de una suscripción del cliente <code>${decision.customerId}</code>, pero no se pudo consultar su estado. No se ha cambiado su plan. Revísalo a mano.</p>`);
     } else if (!quedaSuscripcionViva(subs)) {
-      await supabasePatch(hostname, `/rest/v1/profiles?stripe_customer_id=eq.${idCliente}`, supabaseKey, { plan: 'free' });
+      const r = await supabasePatch(hostname, `/rest/v1/profiles?stripe_customer_id=eq.${idCliente}`, supabaseKey, { plan: 'free' });
+      if (!r.ok) return reintentar();
     }
   }
 

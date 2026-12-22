@@ -375,3 +375,13 @@ Calidad antes que número: 18 cambios con impacto real, sin relleno.
 - 18 carruseles nuevos (lun/mié/vie del 18-ene al 26-feb) con sus 18 Reels (publicación el día siguiente, hasta el 27-feb). Cada uno enlaza a una guía o calculadora existente: cuánto correr, frío y lluvia, ritmo de carrera, fuerza, lesiones, sueño, primer 5K, cadencia, nutrición, recuperación, natación, bici, taper, series, volver tras parar, comparativa entrenador/PDF/app, zonas de pulso y predictor de tiempos.
 - Contenido solo de lo que dicen las guías (sin cifras de usuarios, sin fechas de carreras, sin Strava, sin precios ni oferta: la campaña de enero va por email). Las de salud avisan de que no sustituyen a un profesional sanitario.
 - Cola cubierta hasta el 26-feb; el vigilante avisará cuando queden <4 días. Falta cola desde el 1-mar.
+
+## 2026-12-22 (martes, noche) — Revisión completa orientada a clientes de pago (pedida por Lucas)
+- **Dónde está el atasco**: visitas. Diciembre lleva 0 altas (septiembre 13, octubre 6, noviembre 5). GA4 semana del 14-dic: 10 sesiones. Search Console: 281 impresiones y 0 clics. Instagram publica, pero no trae ninguna visita medida. De las 4 altas con onboarding desde la reactivación (5-nov), las 4 tuvieron plan y 1 pagó (canceló el 9-dic): muestra mínima, pero no apunta al precio ni al pago como primer problema.
+- **Competencia**: Runna está en español desde sep-2025 (19,99 €/mes). «En español» ya no diferencia en carrera; sí triatlón/Hyrox, el chat y el precio.
+- **Construido**: semana de muestra sin registro (landing + página propia + CTA de 52 guías), entrada con email, 2 páginas de intención de compra, landing más corta en móvil (20.100 → 14.800 px).
+- **Arreglado**: `testimonios-publicos` (502 en producción), pago cobrado sin activar Pro en silencio, doble suscripción posible, insignia BETA que tapaba botones y campos, textos del pie montados en todas las guías, onboarding enseñado a quien ya tenía cuenta si fallaba la red.
+- **Medir desde ahora**: `semana_generada` → `semana_a_registro` → `sign_up` (GA4) y `profiles.origen`.
+- **Comprobar tras fusionar**: pedir un código con un email real, `testimonios-publicos` en 200 y la semana de muestra en el móvil.
+- **Pendiente de decidir por Lucas**: si se mantiene 0 € de presupuesto. A este ritmo no se llega a las 25-30 altas al mes del plan.
+- **Aviso legal**: landing y guías cargan GA4 sin pedir consentimiento (la app sí lo pide). No se ha tocado: cambiarlo reduce lo que se mide.

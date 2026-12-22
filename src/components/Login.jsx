@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { invitacionPendiente } from '../lib/invitacion'
+import { origenPendiente } from '../lib/origen'
+import { codigoSemanaPendiente, semanaPendiente } from '../lib/semanaPrevia'
+import { esNavegadorIncrustado } from '../lib/navegadorIncrustado'
 
 const GoogleSVG = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" style={{ flexShrink: 0 }}>
@@ -17,7 +20,112 @@ const PUNTOS = [
   'Running, triatlón y Hyrox, todo en español',
 ]
 
-export default function Login() {
+const INPUT = {
+  width: '100%',
+  height: 52,
+  boxSizing: 'border-box',
+  background: 'var(--input)',
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--radius)',
+  color: 'var(--foreground)',
+  fontFamily: 'var(--font-sans)',
+  fontSize: 16,
+  padding: '0 16px',
+}
+const ENLACE = {
+  background: 'none', border: 'none', color: 'var(--muted-foreground)', fontFamily: 'var(--font-sans)',
+  fontSize: 14, textDecoration: 'underline', cursor: 'pointer', padding: '12px 8px', minHeight: 44,
+}
+
+// Entrar o crear cuenta con un código que llega al email (function enlace-acceso). Sirve también dentro del
+// navegador de Instagram, donde Google no deja iniciar sesión.
+function AccesoEmail({ principal }) {
+  const [email, setEmail] = useState('')
+  const [codigo, setCodigo] = useState('')
+  const [enviado, setEnviado] = useState(false)
+  const [ocupado, setOcupado] = useState(false)
+  const [error, setError] = useState('')
+
+  async function pedir(e) {
+    e.preventDefault()
+    if (ocupado) return
+    setOcupado(true)
+    setError('')
+    try {
+      const { utm_source, utm_medium, utm_campaign } = origenPendiente() || {}
+      const res = await fetch('/.netlify/functions/enlace-acceso', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, params: { utm_source, utm_medium, utm_campaign, inv: invitacionPendiente(), semana: codigoSemanaPendiente() } }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        throw new Error(data?.error || 'No se pudo enviar el código')
+      }
+      setEnviado(true)
+    } catch (e) {
+      console.error('Error al pedir el código:', e)
+      setError(e.message === 'Failed to fetch' ? 'Revisa la conexión e inténtalo de nuevo.' : `${e.message}. Inténtalo de nuevo.`.replace('..', '.'))
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  async function entrar(e) {
+    e.preventDefault()
+    if (ocupado) return
+    setOcupado(true)
+    setError('')
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim().toLowerCase(), token: codigo.replace(/\D/g, ''), type: 'email' })
+      .catch(e => ({ error: e }))
+    // Si va bien, App recibe la sesión y esta pantalla desaparece.
+    if (error) {
+      console.error('Código rechazado:', error)
+      setError('Ese código no vale o ha caducado. Revísalo o pide otro.')
+      setOcupado(false)
+    }
+  }
+
+  const boton = {
+    width: '100%', height: 52, borderRadius: 'var(--radius)', fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600,
+    cursor: 'pointer', marginTop: 10, opacity: ocupado ? 0.7 : 1,
+    background: principal || enviado ? 'var(--primary)' : 'transparent',
+    color: principal || enviado ? 'var(--primary-foreground)' : 'var(--foreground)',
+    border: principal || enviado ? 'none' : '1px solid var(--border)',
+  }
+
+  return (
+    <form onSubmit={enviado ? entrar : pedir} style={{ width: 280, margin: '0 auto' }}>
+      {enviado ? (
+        <>
+          <p style={{ fontSize: 14, lineHeight: 1.5, marginBottom: 12, overflowWrap: 'anywhere' }}>
+            Te hemos enviado un código a <strong>{email.trim()}</strong>. Si no lo ves, mira en spam.
+          </p>
+          <input
+            aria-label="Código" placeholder="Código" inputMode="numeric" autoComplete="one-time-code" autoFocus required maxLength={12}
+            value={codigo} onChange={e => setCodigo(e.target.value)}
+            style={{ ...INPUT, textAlign: 'center', letterSpacing: 4, fontSize: 20 }}
+          />
+          <button type="submit" disabled={ocupado} style={boton}>{ocupado ? 'Entrando…' : 'Entrar'}</button>
+          <button type="button" onClick={() => { setEnviado(false); setCodigo(''); setError('') }} style={ENLACE}>Cambiar el email o pedir otro código</button>
+        </>
+      ) : (
+        <>
+          <input
+            type="email" aria-label="Tu email" placeholder="tu@email.com" autoComplete="email" required
+            value={email} onChange={e => setEmail(e.target.value)} style={INPUT}
+          />
+          <button type="submit" disabled={ocupado} style={boton}>{ocupado ? 'Enviando…' : 'Continuar con email'}</button>
+        </>
+      )}
+      {error && <p role="alert" style={{ color: 'var(--destructive)', fontSize: 13, marginTop: 10, lineHeight: 1.5 }}>{error}</p>}
+    </form>
+  )
+}
+
+export default function Login({ aviso = '' }) {
+  const incrustado = esNavegadorIncrustado(typeof navigator === 'undefined' ? '' : navigator.userAgent)
+  const conSemana = !!semanaPendiente()
   const [hover, setHover] = useState(false)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState(false)
@@ -50,7 +158,7 @@ export default function Login() {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: 'env(safe-area-inset-top, 20px) 24px 0',
+      padding: 'calc(env(safe-area-inset-top, 0px) + 32px) 24px 32px',
     }}>
       {/* Radial gradient decoration — top right */}
       <div style={{
@@ -89,10 +197,12 @@ export default function Login() {
         <p style={{
           color: 'var(--muted-foreground)',
           fontSize: 17,
-          marginBottom: 28,
+          lineHeight: 1.45,
+          maxWidth: 320,
+          margin: '0 auto 28px',
           letterSpacing: '0.01em',
         }}>
-          Tu entrenador personal con IA
+          {conSemana ? 'Tu semana está lista. Entra para que el coach la haga a tu medida.' : 'Tu entrenador personal con IA'}
         </p>
 
         {/* Qué te llevas */}
@@ -116,8 +226,10 @@ export default function Login() {
           ))}
         </ul>
 
-        {/* Google button */}
-        <button
+        {aviso && <p role="alert" style={{ color: 'var(--destructive)', fontSize: 14, margin: '0 auto 16px', maxWidth: 280, lineHeight: 1.5 }}>{aviso}</p>}
+
+        {/* Dentro de Instagram y similares Google bloquea su login: ahí solo se ofrece el email */}
+        {!incrustado && <button
           onClick={handleGoogleLogin}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
@@ -144,13 +256,15 @@ export default function Login() {
           }}
         >
           <GoogleSVG />
-          {cargando ? 'Conectando con Google…' : 'Iniciar sesión con Google'}
-        </button>
+          {cargando ? 'Conectando con Google…' : 'Continuar con Google'}
+        </button>}
         {error && (
           <p role="alert" style={{ color: 'var(--destructive)', fontSize: 13, margin: '12px auto 0', maxWidth: 280 }}>
             No se pudo conectar con Google. Inténtalo de nuevo en unos segundos.
           </p>
         )}
+        {!incrustado && <p style={{ color: 'var(--muted-foreground)', fontSize: 13, margin: '14px 0' }}>o sin Google</p>}
+        <AccesoEmail principal={incrustado} />
 
         <p style={{
           color: 'var(--foreground)',

@@ -8,6 +8,14 @@
 
 - **Seguridad (7-dic)**: auditoría sin fallos graves. Migración 023 (índices + políticas RLS de `messages`/`plans` unificadas + borra `_backup_profiles_20261205`). CSP solo en modo `Report-Only` en netlify.toml: revisar la consola y pasar a bloqueo cuando esté limpia. Leaked-password protection la activa Lucas en Supabase Auth. Las funciones `casa_*` no son de TriCoach: no tocar.
 
+## 🎯 REVISIÓN PARA VENDER (22 diciembre 2026) — detalle en `tasks/ventas-bitacora.md`
+- **Semana de muestra sin registro**: `static/semana.js` (UMD, reglas fijas, sin IA ni datos guardados) se monta en `[data-semana]` en la landing y en `/plan-entrenamiento-personalizado-gratis`. El botón final va a `/app?…&semana=<deporte>_<nivel>_<días 1-7>_<m|t>`; `src/lib/semanaPrevia.js` lo valida, lo guarda y rellena el onboarding. El CTA corto de las guías lleva ahí (`scripts/cta-guias.js`). GA4: `semana_generada`, `semana_a_registro`, `semana_compartida`.
+- **Entrar con email**: function `enlace-acceso` (código + enlace de un solo uso con `generate_link` de Supabase Admin, enviado por Resend con `force`; nunca devuelve el código). `Login` lo verifica con `verifyOtp`; el enlace llega como `/app#acceso=<hash>` y lo canjea `App.jsx`. Dentro de Instagram y similares (`navegadorIncrustado.js`) se oculta Google, que ahí está bloqueado.
+- **App.jsx**: si el perfil no carga se enseña «Reintentar», nunca el onboarding (pisaría datos). Al salir se vacía el estado. Al volver de pagar se relee el perfil hasta ver el Pro.
+- **Pago**: `stripe-webhook` devuelve 500 y avisa si no puede activar Pro (Stripe reintenta); `create-checkout` reutiliza `stripe_customer_id` y devuelve 409 `ya_suscrito` si hay suscripción viva.
+- **Handlers**: `exports.handler` nunca declara un tercer parámetro (Lambda pasa ahí su callback; `testimonios-publicos` daba 502 por eso). Para inyectar dobles, exportar `manejar`.
+- **Web**: sin insignia BETA ni «Próximamente». El `<nav>` del pie anula en línea la regla `nav {sticky; 64px}` de la cabecera. Nuevas guías de compra: `cuanto-cuesta-trainingpeaks` y `mejores-apps-entrenar-running-triatlon` (precios de terceros comprobados en dic-2026: revisarlos cada trimestre).
+
 ## 🚪 MOTIVO DE CANCELACIÓN (7 diciembre 2026)
 - Se cancela en el portal de Stripe. Dos fuentes, una tabla `motivos_baja` (**migración 022, pendiente de aplicar por Lucas**): (1) `stripe-webhook` lee `cancellation_details.feedback/comment` de `customer.subscription.updated/deleted` (una fila por suscripción, el 409 se ignora); (2) paso propio en EditProfile ("Quiero cancelar mi suscripción": motivo + texto libre, opcional) → function `motivo-baja`. Ambos avisan a `ALERT_EMAIL` con el motivo. Lectura: `scripts/motivos-baja.sql`. Lógica pura y test: `lib/motivos-baja.js`, `motivos-baja.test.js`. Sin emails ni nombres en la tabla.
 
@@ -157,7 +165,7 @@ El coach sabe lo que entrena el usuario por el check-in de la sesión (hecho, es
 - Frontend: React + Vite (JavaScript, NO TypeScript)
 - Auth + DB: Supabase (URL: https://luqpjgzpydquqturgjmt.supabase.co) — RLS activado
 - Backend: Netlify Functions (CommonJS — require/exports.handler, NUNCA import/export)
-- Tests: Vitest — **678 tests pasando** (63 archivos, cargan sin .env) + Playwright E2E (3 specs)
+- Tests: Vitest — **823 tests pasando** (75 archivos, cargan sin .env) + Playwright E2E (3 specs)
 - Deploy: Netlify (producción: https://getricoach.com — la app vive en `/app`; `tricoach-v2.netlify.app` sigue como alias)
 - Pagos: Stripe (checkout + webhooks)
 - Email: Resend (coach@getricoach.com)
@@ -266,7 +274,7 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
 
 ### Tests
 - Ejecutar `npm test` al terminar SIEMPRE
-- **678 tests deben pasar** (64 archivos — actualizado 7-dic-2026) — si alguno falla, arreglarlo antes de terminar
+- **Todos los tests deben pasar** (823 en 75 archivos el 22-dic-2026) — si alguno falla, arreglarlo antes de terminar
 - No borrar ni modificar tests existentes sin motivo explícito
 
 ## Estado del proyecto — Fases completadas
@@ -628,7 +636,7 @@ Helpers canónicos en `src/lib/fechas.js` — usar SIEMPRE estos, no reimplement
 Usados en `WeeklyPlan.jsx` y `autoAdjust.js`. `buildSystemPrompt.js` mantiene su copia interna deliberadamente (cubierto por 32 tests, no tocar sin motivo).
 Al abrir `ModalCompletarSesion`, WeeklyPlan adjunta `fecha` a la sesión (`{ ...sesion, fecha: sesionFecha }`) — necesario para el auto-import de Strava del modal.
 
-## Tests — 678 pasando (64 archivos) + 3 specs E2E Playwright
+## Tests — 823 pasando (75 archivos) + 3 specs E2E Playwright
 
 Tests más pesados (referencia rápida):
 - `systemPrompt.test.js` — buildSystemPrompt (32 tests)
