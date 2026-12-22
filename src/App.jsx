@@ -2,7 +2,8 @@ import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { supabase } from './lib/supabase'
 import { getProfile, createProfile, updateProfile } from './lib/profiles'
 import { getPlanActual, getPlanProximaSemana, getHistorialPlanes, generatePlan, completarSesion, getNextWeekStart, esFormatoAntiguo } from './lib/plans'
-import { esCicloCompletado } from './lib/cycles'
+import { esCicloCompletado, semanaDelCiclo } from './lib/cycles'
+import { getHoyMadrid } from './lib/fechas'
 import Login from './components/Login'
 const Onboarding = lazy(() => import('./components/Onboarding'))
 const Chat = lazy(() => import('./components/Chat'))
@@ -24,6 +25,10 @@ import InvitarCard from './components/InvitarCard'
 import TestimonioCard from './components/TestimonioCard'
 import { guardarInvitacion, canjearPendiente } from './lib/invitacion'
 import { recordarOrigen } from './lib/origen'
+import { guardarSemana } from './lib/semanaPrevia'
+
+// Enlace del email de acceso (function enlace-acceso): /app#acceso=<código de un solo uso>
+const codigoAcceso = () => /^#acceso=([\w-]{16,200})$/.exec(window.location.hash)?.[1] || null
 
 function App() {
   const [session, setSession] = useState(null)
@@ -35,6 +40,9 @@ function App() {
   const [planActualizadoPorCoach, setPlanActualizadoPorCoach] = useState(null)
   const [planLoading, setPlanLoading] = useState(true)
   const [loading, setLoading] = useState(true)
+  const [perfilEstado, setPerfilEstado] = useState('cargando') // cargando | listo | error
+  const [accediendo, setAccediendo] = useState(() => !!codigoAcceso())
+  const [avisoAcceso, setAvisoAcceso] = useState('')
   const [currentScreen, setCurrentScreen] = useState('dashboard')
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [upgradeSuccess, setUpgradeSuccess] = useState(false)
@@ -60,9 +68,14 @@ function App() {
     }
     if (!profile) {
       profile = await createProfile(user)
-      if (profile) track('sign_up', { method: 'google' })
+      const method = user.app_metadata?.provider === 'email' ? 'codigo' : 'google'
+      if (profile) track('sign_up', { method })
+      else profile = await getProfile(user.id) // otra carga simultánea ya lo había creado
     }
+    // Sin perfil no se enseña el onboarding: a quien ya tiene cuenta le haría rellenar (y pisar) sus datos por un fallo de red.
+    if (!profile) { setPerfilEstado('error'); return }
     setProfile(profile)
+    setPerfilEstado('listo')
     // El macrociclo se crea cuando el onboarding está hecho (deporte + carreras).
     // Antes se creaba al iniciar sesión con el perfil vacío y salía genérico, sin carrera.
     if (profile?.deporte) loadOrCreateCycle(user.id, profile)
@@ -119,10 +132,7 @@ function App() {
 
   useEffect(() => {
     if (!activeCycle) { setCicloCompletado(false); return }
-    const semanaActual = Math.max(1, Math.round(
-      (new Date() - new Date(activeCycle.fecha_inicio)) / (7 * 24 * 60 * 60 * 1000)
-    ) + 1)
-    setCicloCompletado(esCicloCompletado(activeCycle, semanaActual))
+    setCicloCompletado(esCicloCompletado(activeCycle, semanaDelCiclo(activeCycle.fecha_inicio, getHoyMadrid())))
   }, [activeCycle])
 
   useEffect(() => {
@@ -197,8 +207,9 @@ function App() {
       setUpgradeSuccess(true)
       track('upgrade_success')
       window.history.replaceState({}, '', window.location.pathname)
-      setTimeout(() => setUpgradeSuccess(false), 4000)
+      setTimeout(() => setUpgradeSuccess(false), 12000)
     }
+    if (params.get('semana')) guardarSemana(params.get('semana'))
     // Enlace de invitación: guardar el código antes del login (Google recarga la página)
     if (params.get('inv')) {
       guardarInvitacion(params.get('inv'))
@@ -212,6 +223,30 @@ function App() {
       window.history.replaceState({}, '', window.location.pathname)
     }
   }, [])
+
+  // Entrar con el enlace del email. El código se quita de la URL antes de usarlo.
+  useEffect(() => {
+    const hash = codigoAcceso()
+    if (!hash) return
+    window.history.replaceState({}, '', window.location.pathname)
+    supabase.auth.verifyOtp({ token_hash: hash, type: 'email' })
+      .catch(error => ({ error }))
+      .then(({ error }) => {
+        if (error) {
+          console.error('Enlace de acceso rechazado:', error)
+          setAvisoAcceso('Ese enlace ya se ha usado o ha caducado. Pide un código nuevo.')
+        }
+        setAccediendo(false)
+      })
+  }, [])
+
+  // Al volver de pagar, Stripe puede tardar unos segundos en confirmarlo: se vuelve a leer el perfil hasta ver el Pro.
+  useEffect(() => {
+    if (!upgradeSuccess || !session?.user || profile?.plan === 'pro') return
+    const t = setInterval(() => { loadOrCreateProfile(session.user) }, 3000)
+    const fin = setTimeout(() => clearInterval(t), 20000)
+    return () => { clearInterval(t); clearTimeout(fin) }
+  }, [upgradeSuccess, session?.user?.id, profile?.plan]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Canjear la invitación cuando la cuenta ya ha terminado la configuración
   useEffect(() => {
@@ -284,11 +319,24 @@ function App() {
     let uidActual = null
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(prev => (prev?.user?.id === session?.user?.id && session ? prev : session))
-      if (!session) uidActual = null
+      if (!session) {
+        // Con el código por email se puede salir y entrar con otra cuenta sin recargar: no dejar nada de la anterior.
+        uidActual = null
+        setProfile(null)
+        setPerfilEstado('cargando')
+        setPlan(null)
+        setPlanProximaSemana(null)
+        setHistorialPlanes([])
+        setActiveCycle(null)
+        setCurrentScreen('dashboard')
+        invitacionRef.current = false
+      }
       if (session && session.user.id !== uidActual) {
         uidActual = session.user.id
         loadOrCreateProfile(session.user)
         getPlanActual(session.user.id).then(setPlan).catch(() => {})
+        getPlanProximaSemana(session.user.id).then(setPlanProximaSemana).catch(() => {})
+        getHistorialPlanes(session.user.id).then(setHistorialPlanes).catch(() => {})
       }
     })
     return () => sub?.subscription?.unsubscribe?.()
@@ -323,7 +371,7 @@ function App() {
     return () => { supabase.removeChannel(channel) }
   }, [session?.user?.id])
 
-  if (loading) return (
+  if (loading || (accediendo && !session) || (session && !profile && perfilEstado === 'cargando' && !cuentaEliminada)) return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', color: 'var(--muted-foreground)' }}>
       Cargando...
     </div>
@@ -331,13 +379,24 @@ function App() {
 
   if (cuentaEliminada) return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', padding: 24, textAlign: 'center', color: 'var(--foreground)' }}>
-      <p style={{ fontSize: 40, marginBottom: 16 }}>🗑️</p>
       <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 22, fontWeight: 700, marginBottom: 12 }}>Cuenta eliminada</h2>
       <p style={{ color: 'var(--muted-foreground)', fontSize: 15, maxWidth: 300 }}>Esta cuenta ha sido eliminada y ya no está disponible.</p>
     </div>
   )
 
-  if (!session) return <Login />
+  if (!session) return <Login aviso={avisoAcceso} />
+
+  if (!profile) return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', gap: 16, padding: 24, textAlign: 'center' }}>
+      <p role="alert" style={{ fontSize: 16, maxWidth: 300, lineHeight: 1.5 }}>No hemos podido cargar tu cuenta. Revisa la conexión e inténtalo de nuevo.</p>
+      <button
+        onClick={() => { setPerfilEstado('cargando'); loadOrCreateProfile(session.user) }}
+        style={{ background: 'var(--primary)', color: 'var(--primary-foreground)', border: 'none', borderRadius: 24, minHeight: 44, padding: '10px 24px', fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 700, cursor: 'pointer' }}
+      >
+        Reintentar
+      </button>
+    </div>
+  )
 
   if (!profile?.deporte) {
     return (
@@ -372,7 +431,7 @@ function App() {
           fontFamily: 'var(--font-sans)',
           boxShadow: '0 4px 20px oklch(0 0 0 / 0.3)',
         }}>
-          🏆 ¡Ya eres Pro! Bienvenido/a al plan completo.
+          {profile.plan === 'pro' ? 'Ya eres Pro. Gracias por confiar en tu coach.' : 'Pago recibido. Activando tu Pro…'}
         </div>
       )}
 
@@ -399,7 +458,7 @@ function App() {
           boxShadow: '0 4px 20px oklch(0 0 0 / 0.3)',
           whiteSpace: 'nowrap',
         }}>
-          🔄 ¡Nuevo ciclo iniciado! Semana 1 de 16
+          {`Nuevo ciclo iniciado${activeCycle?.semanas_totales ? `: semana 1 de ${activeCycle.semanas_totales}` : ''}`}
         </div>
       )}
 

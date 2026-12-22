@@ -8,7 +8,7 @@ afterEach(() => cleanup())
 describe('Autenticación', () => {
   it('muestra el botón de login con Google', () => {
     render(<Login />)
-    expect(screen.getByText('Iniciar sesión con Google')).toBeDefined()
+    expect(screen.getByText('Continuar con Google')).toBeDefined()
   })
 
   it('muestra el título de la app', () => {

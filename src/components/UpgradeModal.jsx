@@ -23,11 +23,11 @@ const PRICES = [
 export default function UpgradeModal({ userId, onClose }) {
   useEscape(onClose)
   const [loading, setLoading] = useState(null)
-  const [errorToast, setErrorToast] = useState(false)
+  const [errorToast, setErrorToast] = useState(null)
 
-  function mostrarError() {
-    setErrorToast(true)
-    setTimeout(() => setErrorToast(false), 6000)
+  function mostrarError(texto = 'No se ha podido abrir el pago. Inténtalo de nuevo o escribe a coach@getricoach.com') {
+    setErrorToast(texto)
+    setTimeout(() => setErrorToast(null), 6000)
   }
 
   // El precio lo decide el servidor a partir del plan: el navegador no necesita conocer los ids de Stripe.
@@ -48,7 +48,7 @@ export default function UpgradeModal({ userId, onClose }) {
         return
       }
       console.error('Error al crear checkout:', res.status, data?.error)
-      mostrarError()
+      mostrarError(data?.codigo === 'ya_suscrito' ? data.error : undefined)
     } catch (e) {
       console.error('Error al crear checkout:', e)
       mostrarError()
@@ -99,14 +99,13 @@ export default function UpgradeModal({ userId, onClose }) {
             marginBottom: 16,
             textAlign: 'center',
           }}>
-            No se ha podido abrir el pago. Inténtalo de nuevo o escribe a coach@getricoach.com
+            {errorToast}
           </div>
         )}
 
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
-          <div style={{ fontSize: 36, marginBottom: 8 }}>🏆</div>
           <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 22, fontWeight: 600, marginBottom: 6 }}>
-            Hazte Pro
+            Que el coach siga tu semana de cerca
           </h2>
           <p style={{ color: 'var(--muted-foreground)', fontSize: 14 }}>
             El coach lee todos tus entrenos y ajusta el plan con ellos. Plan nuevo cada lunes, revisión semanal y 20 mensajes al día con el modelo más avanzado
@@ -144,7 +143,7 @@ export default function UpgradeModal({ userId, onClose }) {
                       fontSize: 11,
                       fontWeight: 600,
                     }}>
-                      Más popular
+                      9,92€ al mes
                     </span>
                   )}
                 </div>
@@ -177,6 +176,9 @@ export default function UpgradeModal({ userId, onClose }) {
         >
           Ahora no
         </button>
+        <p style={{ color: 'var(--muted-foreground)', fontSize: 12, textAlign: 'center', lineHeight: 1.5, marginTop: 4 }}>
+          Pago seguro con Stripe. Cancelas tú mismo desde tu perfil, sin permanencia.
+        </p>
       </div>
     </div>
   )

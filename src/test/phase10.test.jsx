@@ -33,7 +33,7 @@ describe('Fase 10: Monetización Stripe', () => {
     render(<UpgradeModal userId="user-123" onClose={vi.fn()} />)
     expect(screen.getByText(/Mensual/i)).toBeDefined()
     expect(screen.getByText(/Anual/i)).toBeDefined()
-    expect(screen.getByText(/Más popular/i)).toBeDefined()
+    expect(screen.getByText(/9,92€ al mes/i)).toBeDefined()
   })
 
   // ─── Test 3: UpgradeModal tiene botón "Ahora no" que llama a onClose ────────

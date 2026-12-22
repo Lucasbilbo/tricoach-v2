@@ -212,12 +212,12 @@ async function setupApp(page, opts = {}) {
 test.describe('FLUJO 1 — Autenticación', () => {
   test('F1-01: muestra pantalla de login sin sesión', async ({ page }) => {
     await page.goto('http://localhost:5173/app/')
-    await expect(page.getByText('Iniciar sesión con Google')).toBeVisible({ timeout: 10000 })
+    await expect(page.getByText('Continuar con Google')).toBeVisible({ timeout: 10000 })
   })
 
   test('F1-02: botón Google es visible y tiene texto correcto', async ({ page }) => {
     await page.goto('http://localhost:5173/app/')
-    const btn = page.getByText('Iniciar sesión con Google')
+    const btn = page.getByText('Continuar con Google')
     await expect(btn).toBeVisible()
     await expect(btn).toBeEnabled()
   })

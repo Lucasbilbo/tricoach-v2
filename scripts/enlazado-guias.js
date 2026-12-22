@@ -63,6 +63,9 @@ const GRUPOS = [
     ['frecuencia-cardiaca-maxima', 'Frecuencia cardíaca máxima'],
     ['objetivos-running-nuevo-ano', 'Objetivos de running para el nuevo año'],
     ['calendario-carreras-a-b-c', 'Calendario de carreras A, B y C'],
+    ['plan-entrenamiento-personalizado-gratis', 'Tu semana de entrenamiento gratis'],
+    ['cuanto-cuesta-trainingpeaks', 'Cuánto cuesta TrainingPeaks'],
+    ['mejores-apps-entrenar-running-triatlon', 'Apps para entrenar running y triatlón'],
     ['entrenador-personal-plan-pdf-o-app-ia', 'Entrenador personal, plan PDF o app de IA'],
     ['guias', 'Todas las guías y herramientas'],
     ['cuanto-correr-por-semana', 'Cuánto correr por semana'],
@@ -98,7 +101,7 @@ function bloque(slug) {
       .map(([s, t]) => `<a href="/${s}" class="footer-link">${t}</a>`).join('');
     return `<div style="min-width:200px;flex:1"><div style="font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white-40);margin-bottom:8px">${titulo}</div><div style="display:flex;flex-direction:column;gap:6px">${links}</div></div>`;
   }).join('');
-  return `${INI}<nav aria-label="Guías y herramientas" style="display:flex;flex-wrap:wrap;gap:20px 28px;justify-content:center;max-width:960px;margin:0 auto 18px;text-align:left">${cols}</nav>${FIN}`;
+  return `${INI}<nav aria-label="Guías y herramientas" style="position:static;height:auto;padding:0;border:0;background:none;backdrop-filter:none;align-items:flex-start;display:flex;flex-wrap:wrap;gap:20px 28px;justify-content:center;max-width:960px;margin:0 auto 18px;text-align:left">${cols}</nav>${FIN}`;
 }
 
 function procesar(slug, html) {

@@ -959,6 +959,39 @@
   status = 200
 
 [[redirects]]
+  from = "/plan-entrenamiento-personalizado-gratis.html"
+  to = "/plan-entrenamiento-personalizado-gratis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plan-entrenamiento-personalizado-gratis"
+  to = "/plan-entrenamiento-personalizado-gratis.html"
+  status = 200
+
+[[redirects]]
+  from = "/cuanto-cuesta-trainingpeaks.html"
+  to = "/cuanto-cuesta-trainingpeaks"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cuanto-cuesta-trainingpeaks"
+  to = "/cuanto-cuesta-trainingpeaks.html"
+  status = 200
+
+[[redirects]]
+  from = "/mejores-apps-entrenar-running-triatlon.html"
+  to = "/mejores-apps-entrenar-running-triatlon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mejores-apps-entrenar-running-triatlon"
+  to = "/mejores-apps-entrenar-running-triatlon.html"
+  status = 200
+
+[[redirects]]
   from = "/calculadora-calorias-correr.html"
   to = "/calculadora-calorias-correr"
   status = 301

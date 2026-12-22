@@ -5,7 +5,7 @@ const BASE = 'http://localhost:5173'
 test.describe('Flujo de autenticación', () => {
   test('muestra el botón de login cuando no hay sesión', async ({ page }) => {
     await page.goto(`${BASE}/app/`)
-    await expect(page.getByText('Iniciar sesión con Google')).toBeVisible({ timeout: 10000 })
+    await expect(page.getByText('Continuar con Google')).toBeVisible({ timeout: 10000 })
   })
 
   test('muestra el título de la app', async ({ page }) => {

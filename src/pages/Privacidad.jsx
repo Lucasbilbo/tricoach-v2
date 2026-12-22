@@ -10,7 +10,7 @@ export default function Privacidad() {
 
       <h2>2. Datos que recogemos</h2>
       <ul>
-        <li>Email y nombre (a través de Google OAuth)</li>
+        <li>Email y nombre (a través de Google, o el email que escribes si entras con un código)</li>
         <li>Datos deportivos que nos das: deporte, nivel, objetivo, carreras, lesiones, disponibilidad y, si quieres, datos de rendimiento (pulso máximo, ritmos, potencia, peso, edad)</li>
         <li>Historial de conversaciones con el coach y planes de entrenamiento generados</li>
         <li>Resultado de tus sesiones: si las has hecho, esfuerzo percibido, notas y los datos que confirmas al completarlas (duración, distancia y pulso medio)</li>
