@@ -1608,5 +1608,143 @@
     ],
     "caption": "Es una estimación orientativa. Funciona en tu navegador y no guarda ningún dato.\n\nLa herramienta está en el enlace de la bio.\n\n¿Qué distancia te gustaría predecir?",
     "hashtags": "#running #prediccion #5k #10k #mediamaraton #maraton #calculadora #corredores #tricoachai"
+  },
+  {
+    "id": "cuestas",
+    "fecha": "2027-03-01",
+    "guia": "entrenamiento-cuestas-running",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · ENTRENAMIENTO",
+        "titulo": "Entrena cuestas",
+        "sub": "Fuerza y velocidad con menos impacto"
+      },
+      {
+        "kicker": "POR QUÉ",
+        "titulo": "Fuerza específica de carrera",
+        "texto": "Subir obliga a empujar más con glúteos y gemelos, con menos impacto que las series en llano."
+      },
+      {
+        "kicker": "LA CUESTA",
+        "titulo": "Pendiente moderada",
+        "texto": "Aproximadamente entre un 4 y un 8 %, de 30 a 90 segundos de subida y con suelo firme."
+      },
+      {
+        "kicker": "LA SESIÓN",
+        "titulo": "4 a 6 repeticiones para empezar",
+        "texto": "Esfuerzo fuerte pero controlado y bajada andando como recuperación."
+      },
+      {
+        "kicker": "TÉCNICA",
+        "titulo": "Pasos cortos y cadencia alta",
+        "texto": "Inclínate desde los tobillos, mira unos metros por delante y relaja hombros y manos."
+      },
+      {
+        "kicker": "PROGRESA",
+        "titulo": "Una variable cada vez",
+        "texto": "Primero repeticiones, luego duración y, mucho después, pendiente. Una sesión semanal basta."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Léela completa",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/entrenamiento-cuestas-running"
+      }
+    ],
+    "caption": "Las cuestas son una sesión de calidad más: no las pongas el día siguiente a unas series.\n\nLa guía está en el enlace de la bio.\n\n¿Tienes una cuesta cerca de casa?",
+    "hashtags": "#running #cuestas #correr #entrenamiento #fuerza #corredores #tricoachai"
+  },
+  {
+    "id": "comer-antes",
+    "fecha": "2027-03-03",
+    "guia": "que-comer-antes-de-correr",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · NUTRICIÓN",
+        "titulo": "Qué comer antes de correr",
+        "sub": "Cuándo, cuánto y qué evitar"
+      },
+      {
+        "kicker": "RODAJE SUAVE",
+        "titulo": "Casi no hace falta nada especial",
+        "texto": "En sesiones de menos de una hora, muchas personas salen bien con su desayuno habitual."
+      },
+      {
+        "kicker": "SESIÓN LARGA O INTENSA",
+        "titulo": "Carbohidratos fáciles de digerir",
+        "texto": "Una comida con arroz, pasta, pan o avena de 2 a 4 horas antes, con poca grasa y fibra."
+      },
+      {
+        "kicker": "ÚLTIMA HORA",
+        "titulo": "Un tentempié ligero",
+        "texto": "Un plátano o una tostada con miel de 30 a 60 minutos antes; mejor líquido si el estómago es sensible."
+      },
+      {
+        "kicker": "EVITA",
+        "titulo": "Platos muy grasos o con mucha fibra",
+        "texto": "Ralentizan la digestión y aumentan el riesgo de molestias durante la sesión."
+      },
+      {
+        "kicker": "LA REGLA",
+        "titulo": "Nada nuevo el día de la carrera",
+        "texto": "Prueba tu rutina en las tiradas largas y anota cómo te sientes."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Léela completa",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/que-comer-antes-de-correr"
+      }
+    ],
+    "caption": "Es una guía general: si tienes una condición médica o una intolerancia, consulta con un profesional sanitario.\n\nLa guía está en el enlace de la bio.\n\n¿Qué desayunas antes de tus tiradas largas?",
+    "hashtags": "#running #nutricion #correr #desayuno #carrera #corredores #tricoachai"
+  },
+  {
+    "id": "calorias",
+    "fecha": "2027-03-05",
+    "guia": "calculadora-calorias-correr",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "HERRAMIENTA · GRATIS",
+        "titulo": "¿Cuántas calorías gastas al correr?",
+        "sub": "Estimación según tu peso y la distancia"
+      },
+      {
+        "kicker": "LA REGLA",
+        "titulo": "Más o menos 1 kcal por kilo y kilómetro",
+        "texto": "Una persona de 70 kg que corre 10 km gasta unas 725 kcal sobre lo que gastaría en reposo."
+      },
+      {
+        "kicker": "QUÉ INFLUYE MÁS",
+        "titulo": "Tu peso y la distancia",
+        "texto": "La velocidad cambia poco el gasto por kilómetro."
+      },
+      {
+        "kicker": "MARGEN",
+        "titulo": "Es una estimación (±15 %)",
+        "texto": "Terreno, viento y técnica cambian la cifra real."
+      },
+      {
+        "kicker": "TU RELOJ",
+        "titulo": "Otra fórmula, otra cifra",
+        "texto": "Cada dispositivo estima a su manera: úsalo para comparar tus sesiones entre sí."
+      },
+      {
+        "kicker": "OJO",
+        "titulo": "No es una cuenta para comer",
+        "texto": "Si tu objetivo es el peso, consúltalo con un dietista-nutricionista."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Pruébalo gratis",
+        "texto": "La herramienta en getricoach.com",
+        "enlace": "getricoach.com/calculadora-calorias-correr"
+      }
+    ],
+    "caption": "Es una estimación orientativa y funciona en tu navegador sin guardar ningún dato.\n\nLa herramienta está en el enlace de la bio.\n\n¿Cuánto crees que gastas en un 10K?",
+    "hashtags": "#running #calorias #calculadora #correr #corredores #tricoachai"
   }
 ]

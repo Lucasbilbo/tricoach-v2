@@ -80,5 +80,8 @@
 - [Ironman para principiantes](https://getricoach.com/ironman-para-principiantes): Cómo preparar un triatlón de distancia completa: requisitos, semanas, horas de entreno, nutrición y estrategia.
 - [Entrenamiento de triatlón en casa](https://getricoach.com/entrenamiento-triatlon-en-casa): Rodillo, cinta, natación en seco y fuerza: qué se puede entrenar en casa y una semana tipo.
 - [Cuestas para correr](https://getricoach.com/entrenamiento-cuestas-running): Guía de entrenamiento de cuestas: pendiente, repeticiones, tres tipos de sesión, una sesión de ejemplo y cómo progresar sin lesionarte.
+- [Qué comer antes de correr](https://getricoach.com/que-comer-antes-de-correr): Qué comer antes de salir a correr: cuánto tiempo antes, ideas de comidas y tentempiés, qué evitar, cafeína y ayunas.
+- [Estiramientos después de correr](https://getricoach.com/estiramientos-despues-de-correr): Qué dice la evidencia sobre estirar, estáticos y dinámicos, y una rutina de siete estiramientos en 8 minutos.
+- [Calorías al correr](https://getricoach.com/calculadora-calorias-correr): Calculadora gratuita de calorías al correr según tu peso y la distancia; estimación orientativa.
 - [Correr en cinta](https://getricoach.com/correr-en-cinta): Guía para correr en cinta: inclinación, de ritmo a km/h, cuatro sesiones y cuándo salir a la calle.
 - [Ritmo, tiempo y distancia](https://getricoach.com/calculadora-ritmo-tiempo-distancia): Calculadora gratuita: tiempo, ritmo o distancia a partir de los otros dos datos.
