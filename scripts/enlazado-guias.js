@@ -70,6 +70,7 @@ const GRUPOS = [
     ['guias', 'Todas las guías y herramientas'],
     ['cuanto-correr-por-semana', 'Cuánto correr por semana'],
     ['que-comer-antes-de-correr', 'Qué comer antes de correr'],
+    ['recuperar-despues-de-un-maraton', 'Recuperar después de un maratón'],
     ['estiramientos-despues-de-correr', 'Estiramientos después de correr'],
   ]],
   ['Calculadoras gratuitas', [

@@ -1001,3 +1001,14 @@
   from = "/calculadora-calorias-correr"
   to = "/calculadora-calorias-correr.html"
   status = 200
+
+[[redirects]]
+  from = "/recuperar-despues-de-un-maraton.html"
+  to = "/recuperar-despues-de-un-maraton"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/recuperar-despues-de-un-maraton"
+  to = "/recuperar-despues-de-un-maraton.html"
+  status = 200
