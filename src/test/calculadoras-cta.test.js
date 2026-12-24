@@ -13,6 +13,9 @@ describe('CTA de las calculadoras', () => {
       const html = readFileSync(join(raiz, f), 'utf8')
       expect(html).toContain('cta-resultado')
       expect(html).toContain('utm_source=calculadora&amp;utm_medium=resultado')
+      // el CTA lleva a la semana de muestra (sin registro) y va etiquetado con la herramienta
+      expect(html).toContain(`href="/plan-entrenamiento-personalizado-gratis?deporte=`)
+      expect(html).toContain(`utm_medium=resultado&amp;utm_campaign=${f.replace('.html', '')}"`)
       expect(html).toMatch(/"@type": ?"WebApplication"/)
       expect(html).not.toMatch(/strava/i)
     })

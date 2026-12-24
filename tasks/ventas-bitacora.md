@@ -2,6 +2,23 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-24 (jueves) — recuperación tras maratón, 3 páginas optimizadas y CTA de calculadoras a la semana de muestra
+**Hecho**
+- Antes de empezar: `git fetch`, bitácora y PRs (ninguno abierto; #79 ya fusionado por Lucas). Siguiendo la decisión del 22-dic: sin funciones nuevas en la app hasta el 15-feb, solo contenido y ajustes de texto.
+- Datos (Search Console, 14 a 20-dic): 0 clics, 281 impresiones. Más impresiones: «entrenamiento para ironman principiantes» (29, pos. 61), `calculadora-conversor-ritmo-velocidad` (39, pos. 14), `entrenamiento-series-running` (29, pos. 21); consultas de calculadora de media maratón y tiempo de maratón en pos. 24-72.
+- Guía nueva: `recuperar-despues-de-un-maraton` (descanso, plan de vuelta, señales, siguiente carrera; 1.600 palabras, FAQ y JSON-LD). Registrada en `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`.
+- Optimizadas: `ironman-para-principiantes` (título «Entrenamiento para Ironman principiantes», semana tipo y 5 FAQ), `calculadora-ritmo-media-maraton` (título «Calculadora de media maratón», ritmos por objetivo y 2 FAQ) y `calculadora-ritmo-maraton` (título «tiempo de maratón»).
+- Conversión: el CTA de resultado de las 14 calculadoras ahora lleva a la semana de muestra sin registro (con `deporte` y `utm_campaign` por herramienta) en lugar de a /app; test `calculadoras-cta.test.js` ampliado. CLAUDE.md actualizado.
+- 826 tests y build en verde. Instagram: cola hasta el 5-mar, sin cambios.
+
+**A medias / pendiente**
+- Instagram sin verificar de extremo a extremo. Mitja de Barcelona sin fecha verificada.
+- Ampliar la cola de Instagram desde el 8-mar durante enero.
+- Mirar en `profiles.origen` / GA4 si el CTA a la semana de muestra (`utm_source=calculadora`) trae `semana_generada`.
+
+**Siguiente (martes 29-dic)**
+- 2 guías + 1 herramienta según Search Console del 21 al 27-dic; 3 carruseles más (8, 10 y 12-mar).
+
 ## 2026-12-22 (martes) — qué comer antes de correr, estiramientos, calculadora de calorías y cola de Instagram hasta el 5-mar
 **Hecho**
 - Antes de empezar: `git fetch`, bitácora de main y PRs; fusionado #77 (informe del 21-dic, solo bitácora).
