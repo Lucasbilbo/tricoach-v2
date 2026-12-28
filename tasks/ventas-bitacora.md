@@ -2,6 +2,13 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-28 (lunes) — informe semanal (solo agregados)
+- Altas últimos 7 días: 0 (semana anterior: 0). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con sesión marcada, 1 Pro de pago. Activos en chat 7 días: 0. Cuentas en prueba Pro: 0. Lista de las guías: 0 suscriptores. `profiles.origen`: sin altas que desglosar.
+- Search Console (21 a 27-dic): 1 clic (`entrenamiento-series-running`, pos. 24), 173 impresiones (semana anterior: 0 y 197). Más impresiones sin clics: `calculadora-conversor-ritmo-velocidad` (29, pos. 16), `escala-rpe-entrenamiento` (17, pos. 4), `maraton-valencia` (15, pos. 59). GA4: 10 sesiones (5 directo, 2 orgánico, 1 social orgánico, 1 referral, 1 sin asignar), igual que la semana anterior; sin eventos clave. Primera sesión de «Organic Social» desde el 30-nov (posible Instagram; sin utm confirmado).
+- Stripe real: 0 cobros, 0 suscripciones vivas, MRR 0.
+- Producción (21 a 28-dic): #77 a #80 fusionados (qué comer antes de correr, estiramientos, calculadora de calorías, cola de Instagram hasta el 5-mar, semana de muestra sin registro, entrada con email, pago fiable, guía de recuperación tras maratón, 3 páginas optimizadas). Sin PRs abiertos al empezar.
+- Criterio de corte 31-ene: 0 altas en 4 semanas.
+
 ## 2026-12-24 (jueves) — recuperación tras maratón, 3 páginas optimizadas y CTA de calculadoras a la semana de muestra
 **Hecho**
 - Antes de empezar: `git fetch`, bitácora y PRs (ninguno abierto; #79 ya fusionado por Lucas). Siguiendo la decisión del 22-dic: sin funciones nuevas en la app hasta el 15-feb, solo contenido y ajustes de texto.
