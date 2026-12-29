@@ -2,6 +2,23 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-29 (martes) — buen tiempo en carrera, pulsaciones en reposo, calculadora de zancada y cola de Instagram hasta el 12-mar
+**Hecho**
+- Antes de empezar: `git fetch`, bitácora y PRs; fusionado #81 (informe del 28-dic, solo bitácora). Sin funciones nuevas en la app (acuerdo del 22-dic), solo contenido.
+- Datos (Search Console, 21 a 27-dic): 1 clic (`entrenamiento-series-running`), 329 impresiones. «entrenamiento para ironman principiantes» sube a 41 impresiones y «entrenamiento triatlón en casa» a 25; conversor 29 (pos. 16), series 21 (pos. 24).
+- Guías nuevas (1.500+ palabras, FAQ y JSON-LD): `buen-tiempo-5k-10k-media-maraton` (tabla de ritmos y tiempos, cómo valorar la marca y fijar objetivo; sin estadísticas inventadas) y `pulsaciones-en-reposo-corredor` (cifras de referencia, medición, subidas, uso en el entrenamiento y cuándo consultar al médico).
+- Herramienta nueva: `calculadora-longitud-zancada` (paso = velocidad ÷ cadencia; lógica pura con test; CTA de resultado a la semana de muestra con UTM y `WebApplication`).
+- Registradas en `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`; `cta-guias`, `enlazado-guias` y `actualizar-lastmod` ejecutados. 839 tests y build en verde.
+- Instagram: 3 carruseles nuevos (recuperar tras maratón 8-mar, buen tiempo 10-mar, zancada 12-mar) con imágenes y Reels; la cola llega al 12-mar.
+
+**A medias / pendiente**
+- Instagram sin verificar de extremo a extremo. Mitja de Barcelona sin fecha verificada.
+- Ampliar la cola desde el 15-mar durante enero.
+- Revisión del 15-feb: 0 altas hasta ahora.
+
+**Siguiente (jueves 31-dic)**
+- 1 guía + optimizar 2 páginas (`entrenamiento-triatlon-en-casa` y `entrenamiento-series-running` / `calculadora-conversor-ritmo-velocidad`, según Search Console) + 1 mejora de conversión (solo texto o enlaces).
+
 ## 2026-12-28 (lunes) — informe semanal (solo agregados)
 - Altas últimos 7 días: 0 (semana anterior: 0). Mes en curso: 0. Total sin coach/atletas: 51 perfiles, 41 onboarding, 38 con plan, 4 con sesión marcada, 1 Pro de pago. Activos en chat 7 días: 0. Cuentas en prueba Pro: 0. Lista de las guías: 0 suscriptores. `profiles.origen`: sin altas que desglosar.
 - Search Console (21 a 27-dic): 1 clic (`entrenamiento-series-running`, pos. 24), 173 impresiones (semana anterior: 0 y 197). Más impresiones sin clics: `calculadora-conversor-ritmo-velocidad` (29, pos. 16), `escala-rpe-entrenamiento` (17, pos. 4), `maraton-valencia` (15, pos. 59). GA4: 10 sesiones (5 directo, 2 orgánico, 1 social orgánico, 1 referral, 1 sin asignar), igual que la semana anterior; sin eventos clave. Primera sesión de «Organic Social» desde el 30-nov (posible Instagram; sin utm confirmado).

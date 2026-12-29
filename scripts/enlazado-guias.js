@@ -70,6 +70,8 @@ const GRUPOS = [
     ['guias', 'Todas las guías y herramientas'],
     ['cuanto-correr-por-semana', 'Cuánto correr por semana'],
     ['que-comer-antes-de-correr', 'Qué comer antes de correr'],
+    ['buen-tiempo-5k-10k-media-maraton', 'Qué es un buen tiempo en carrera'],
+    ['pulsaciones-en-reposo-corredor', 'Pulsaciones en reposo'],
     ['recuperar-despues-de-un-maraton', 'Recuperar después de un maratón'],
     ['estiramientos-despues-de-correr', 'Estiramientos después de correr'],
   ]],
@@ -87,6 +89,7 @@ const GRUPOS = [
     ['calculadora-tiempo-hyrox', 'Tiempo de Hyrox'],
     ['calculadora-progresion-volumen-semanal', 'Progresión de volumen semanal'],
     ['calculadora-ritmo-tiempo-distancia', 'Ritmo, tiempo y distancia'],
+    ['calculadora-longitud-zancada', 'Longitud de zancada y cadencia'],
     ['calculadora-calorias-correr', 'Calorías al correr'],
   ]],
 ];
