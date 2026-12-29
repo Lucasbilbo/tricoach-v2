@@ -1746,5 +1746,143 @@
     ],
     "caption": "Es una estimación orientativa y funciona en tu navegador sin guardar ningún dato.\n\nLa herramienta está en el enlace de la bio.\n\n¿Cuánto crees que gastas en un 10K?",
     "hashtags": "#running #calorias #calculadora #correr #corredores #tricoachai"
+  },
+  {
+    "id": "recuperar-maraton",
+    "fecha": "2027-03-08",
+    "guia": "recuperar-despues-de-un-maraton",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · RECUPERACIÓN",
+        "titulo": "Recuperar tras un maratón",
+        "sub": "Cuánto descansar y cómo volver"
+      },
+      {
+        "kicker": "PRIMEROS DÍAS",
+        "titulo": "Camina, bebe, come y duerme",
+        "texto": "Evita el sofá todo el día y también trotar con las piernas dañadas."
+      },
+      {
+        "kicker": "CUÁNTO DESCANSAR",
+        "titulo": "Maratón: de 5 a 10 días sin correr",
+        "texto": "Media maratón: de 3 a 7 días. Son referencias, no reglas."
+      },
+      {
+        "kicker": "LA VUELTA",
+        "titulo": "Semanas de trotes suaves",
+        "texto": "Tras un maratón, unas 3 o 4 semanas antes de recuperar tu volumen habitual."
+      },
+      {
+        "kicker": "SEÑALES",
+        "titulo": "Dolor que aumenta o cambia tu forma de correr",
+        "texto": "Si aparece, baja un escalón y consulta si persiste."
+      },
+      {
+        "kicker": "LA CABEZA",
+        "titulo": "Es normal sentir un vacío",
+        "texto": "Marca un objetivo pequeño y distinto, sin cronómetro."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Léela completa",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/recuperar-despues-de-un-maraton"
+      }
+    ],
+    "caption": "Son pautas generales: si tienes dolor persistente o un síntoma que te preocupa, consulta con un profesional sanitario.\n\nLa guía está en el enlace de la bio.\n\n¿Cuánto descansaste tú tras tu última carrera larga?",
+    "hashtags": "#running #maraton #mediamaraton #recuperacion #correr #corredores #tricoachai"
+  },
+  {
+    "id": "buen-tiempo",
+    "fecha": "2027-03-10",
+    "guia": "buen-tiempo-5k-10k-media-maraton",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GUÍA · OBJETIVOS",
+        "titulo": "¿Qué es un buen tiempo?",
+        "sub": "5K, 10K y media maratón"
+      },
+      {
+        "kicker": "LA IDEA",
+        "titulo": "No hay un tiempo bueno para todos",
+        "texto": "Depende de tu punto de partida, tu experiencia y el recorrido."
+      },
+      {
+        "kicker": "3 CRITERIOS",
+        "titulo": "Respecto a ti, a tu objetivo y a las condiciones",
+        "texto": "Mejorar tu marca, cumplir lo que te marcaste y tener en cuenta calor y desnivel."
+      },
+      {
+        "kicker": "UN EJEMPLO",
+        "titulo": "A 5:00 por km, un 10K son 50 minutos",
+        "texto": "La tabla de la guía te da más combinaciones de ritmo y tiempo."
+      },
+      {
+        "kicker": "OBJETIVO REALISTA",
+        "titulo": "Parte de una marca reciente",
+        "texto": "Calcula el ritmo necesario y compáralo con lo que haces en tus sesiones de calidad."
+      },
+      {
+        "kicker": "ÚSALO PARA",
+        "titulo": "Compararte contigo",
+        "texto": "Anota cómo te sentiste, no solo el cronómetro."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Léela completa",
+        "texto": "La guía completa en getricoach.com",
+        "enlace": "getricoach.com/buen-tiempo-5k-10k-media-maraton"
+      }
+    ],
+    "caption": "La tabla de ritmos y tiempos está en la guía, en el enlace de la bio.\n\n¿Cuál es tu próximo objetivo?",
+    "hashtags": "#running #5k #10k #mediamaraton #objetivos #correr #corredores #tricoachai"
+  },
+  {
+    "id": "zancada",
+    "fecha": "2027-03-12",
+    "guia": "calculadora-longitud-zancada",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "HERRAMIENTA · GRATIS",
+        "titulo": "Calcula tu zancada",
+        "sub": "A partir de tu ritmo y tu cadencia"
+      },
+      {
+        "kicker": "LA IDEA",
+        "titulo": "Velocidad = cadencia × longitud de paso",
+        "texto": "Para ir más rápido combinas pasos más frecuentes y más largos."
+      },
+      {
+        "kicker": "CÓMO",
+        "titulo": "Ritmo + cadencia",
+        "texto": "Escribe tu ritmo por kilómetro y tus pasos por minuto."
+      },
+      {
+        "kicker": "UN EJEMPLO",
+        "titulo": "5:00 por km y 170 pasos por minuto",
+        "texto": "Cada paso mide unos 1,18 metros."
+      },
+      {
+        "kicker": "OJO",
+        "titulo": "No hay una cadencia perfecta",
+        "texto": "Los 180 pasos por minuto son una referencia popular, no una norma."
+      },
+      {
+        "kicker": "SI QUIERES CAMBIAR",
+        "titulo": "Hazlo poco a poco",
+        "texto": "Un 5 % cada vez, con prudencia y sin forzar."
+      },
+      {
+        "tipo": "cierre",
+        "titulo": "Pruébalo gratis",
+        "texto": "La herramienta en getricoach.com",
+        "enlace": "getricoach.com/calculadora-longitud-zancada"
+      }
+    ],
+    "caption": "Es un cálculo medio y funciona en tu navegador sin guardar ningún dato.\n\nLa herramienta está en el enlace de la bio.\n\n¿Sabes cuál es tu cadencia?",
+    "hashtags": "#running #cadencia #calculadora #tecnica #correr #corredores #tricoachai"
   }
 ]

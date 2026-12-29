@@ -1012,3 +1012,36 @@
   from = "/recuperar-despues-de-un-maraton"
   to = "/recuperar-despues-de-un-maraton.html"
   status = 200
+
+[[redirects]]
+  from = "/buen-tiempo-5k-10k-media-maraton.html"
+  to = "/buen-tiempo-5k-10k-media-maraton"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buen-tiempo-5k-10k-media-maraton"
+  to = "/buen-tiempo-5k-10k-media-maraton.html"
+  status = 200
+
+[[redirects]]
+  from = "/pulsaciones-en-reposo-corredor.html"
+  to = "/pulsaciones-en-reposo-corredor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pulsaciones-en-reposo-corredor"
+  to = "/pulsaciones-en-reposo-corredor.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculadora-longitud-zancada.html"
+  to = "/calculadora-longitud-zancada"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculadora-longitud-zancada"
+  to = "/calculadora-longitud-zancada.html"
+  status = 200
