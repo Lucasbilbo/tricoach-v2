@@ -2,6 +2,23 @@
 
 Registro de lo que se hace en cada sesión del plan `tasks/plan-ventas-2026-11-16.md`. Lo más reciente, arriba. Cada entrada: fecha, qué se hizo (con PR), qué quedó a medias y qué toca después. Solo agregados, sin datos personales.
 
+## 2026-12-31 (jueves) — cómo correr más rápido, 2 páginas optimizadas y enlace de la calculadora de zancada
+**Hecho**
+- Antes de empezar: `git fetch`, bitácora y PRs (ninguno abierto). Sin funciones nuevas en la app (acuerdo del 22-dic), solo contenido.
+- Datos (Search Console, 21 a 27-dic, sin semana nueva todavía): 1 clic y 329 impresiones; «entrenamiento para ironman principiantes» 41 (pos. 61), «entrenamiento triatlón en casa» 25 (pos. 60), `escala-rpe-entrenamiento` 17 impresiones en pos. 3,8 sin clics (título poco claro), conversor 29 (pos. 16).
+- Guía nueva: `como-correr-mas-rapido` (base aeróbica, calidad, fuerza, técnica, descanso, semana tipo, cómo medir el progreso; 1.500+ palabras, FAQ y JSON-LD). Registrada en `GRUPOS`, `guias.html`, landing, redirects, sitemap y `llms.txt`.
+- Optimizadas: `entrenamiento-triatlon-en-casa` (título con «plan semanal», resumen en cinco ideas y 2 FAQ) y `escala-rpe-entrenamiento` (título «tabla del 1 al 10», tabla rápida y 2 FAQ).
+- Conversión: la calculadora de zancada enlaza a la guía nueva (test ampliado). 842 tests y build en verde.
+- Instagram: cola hasta el 12-mar, sin cambios (hay más de 7 días de margen).
+
+**A medias / pendiente**
+- Instagram sin verificar de extremo a extremo. Mitja de Barcelona sin fecha verificada.
+- Ampliar la cola de Instagram desde el 15-mar durante enero.
+- Revisión del 15-feb: 0 altas hasta ahora.
+
+**Siguiente (martes 5-ene)**
+- 2 guías + 1 calculadora + 3 carruseles con Reels (15, 17 y 19-mar), con los datos nuevos de Search Console.
+
 ## 2026-12-29 (martes) — buen tiempo en carrera, pulsaciones en reposo, calculadora de zancada y cola de Instagram hasta el 12-mar
 **Hecho**
 - Antes de empezar: `git fetch`, bitácora y PRs; fusionado #81 (informe del 28-dic, solo bitácora). Sin funciones nuevas en la app (acuerdo del 22-dic), solo contenido.
