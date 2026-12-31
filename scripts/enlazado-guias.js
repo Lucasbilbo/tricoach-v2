@@ -72,6 +72,7 @@ const GRUPOS = [
     ['que-comer-antes-de-correr', 'Qué comer antes de correr'],
     ['buen-tiempo-5k-10k-media-maraton', 'Qué es un buen tiempo en carrera'],
     ['pulsaciones-en-reposo-corredor', 'Pulsaciones en reposo'],
+    ['como-correr-mas-rapido', 'Cómo correr más rápido'],
     ['recuperar-despues-de-un-maraton', 'Recuperar después de un maratón'],
     ['estiramientos-despues-de-correr', 'Estiramientos después de correr'],
   ]],

@@ -27,5 +27,6 @@ describe('calculadora de longitud de zancada', () => {
     expect(html).toMatch(/"@type": ?"WebApplication"/)
     expect(html).toContain('utm_campaign=calculadora-longitud-zancada')
     expect(html).not.toMatch(/strava/i)
+    expect(html).toContain('/como-correr-mas-rapido')
   })
 })

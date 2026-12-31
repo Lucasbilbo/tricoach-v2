@@ -1045,3 +1045,14 @@
   from = "/calculadora-longitud-zancada"
   to = "/calculadora-longitud-zancada.html"
   status = 200
+
+[[redirects]]
+  from = "/como-correr-mas-rapido.html"
+  to = "/como-correr-mas-rapido"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/como-correr-mas-rapido"
+  to = "/como-correr-mas-rapido.html"
+  status = 200
